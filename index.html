@@ -22,7 +22,7 @@
             --bg-hover: #292938; --bg-input: #1A1A24; --border-color: #2C2C3B; --border-strong: #404055;
             --text-main: #F5F6FA; --text-body: #D1D5DB; --text-muted: #9CA3AF; --text-faint: #6B7280;
             --shadow-card: 0 2px 6px rgba(0,0,0,0.42);
-            --shadow-elevated: 0 20px 50px -10px rgba(0,0,0,0.72), 0 4px 14px rgba(0,0,0,0.45); 
+            --shadow-elevated: 0 20px 50px -10px rgba(0,0,0,0.72), 0 4px 14px rgba(0,0,0,0.45);
         }
         /* Paletas con Highlight de Alto Contraste (sin blancos lavados) */
         [data-theme="light"][data-accent="carbon"] { --accent: #1E293B; --accent-hover: #0F172A; --accent-fg: #FFFFFF; --accent-soft: #DBEAFE; --accent-soft-fg: #1E40AF; --accent-border: #93C5FD; --accent-glow: rgba(30,41,59,0.24); --nav-active-bg: #1E293B; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.22); }
@@ -794,6 +794,38 @@
                     <div class="flex flex-col justify-center btn-accent px-3 py-1.5 rounded-xl"><span class="text-[10px] opacity-85 font-medium">Mín. Ajuste (&gt;30d)</span><span id="drawerMinAdjustment" class="text-sm font-bold">$0.00</span></div>
                 </div>
             </div>
+          <!-- Vista Rápida Cash-Out (5% / 8% vs Current Balance) -->
+            <div id="drawerCoQuickCard" class="t-card border rounded-2xl p-3.5 space-y-2.5 tabular-nums">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md badge-accent-soft flex items-center justify-center"><i class="fas fa-hand-holding-dollar text-[10px]"></i></span>
+                        <h3 class="text-xs font-semibold t-text-main">Vista Rápida Cash-Out</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="inline-flex t-subtle p-0.5 rounded-lg border">
+                            <button type="button" id="drawerCoBtn5" onclick="setDrawerCoQuickPct(5)" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-md nav-tab-active transition-all">5%</button>
+                            <button type="button" id="drawerCoBtn8" onclick="setDrawerCoQuickPct(8)" class="px-2.5 py-0.5 text-[11px] font-medium rounded-md t-text-muted transition-all">8%</button>
+                        </div>
+                        <button type="button" onclick="openDrawerCoFullModal()" title="Abrir detalle completo en Cash-Out" class="text-[11px] font-semibold hover:underline" style="color: var(--accent)">Abrir CO →</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="t-subtle border rounded-xl px-2.5 py-2">
+                        <div class="text-[10px] t-text-muted">Current Balance</div>
+                        <div id="drawerCoQuickBalance" class="text-xs font-semibold t-text-main mt-0.5">$0.00</div>
+                    </div>
+                    <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-2">
+                        <div id="drawerCoQuickDiscountLabel" class="text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Descuento (5%)</div>
+                        <div id="drawerCoQuickDiscount" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">-$0.00</div>
+                    </div>
+                    <div class="badge-accent-soft rounded-xl px-2.5 py-2">
+                        <div class="text-[10px] opacity-85 font-medium">Pagaría Hoy</div>
+                        <div id="drawerCoQuickPayoff" class="text-xs font-bold mt-0.5">$0.00</div>
+                    </div>
+                </div>
+                <div id="drawerCoQuickCompare" class="text-[11px] t-text-muted"></div>
+            </div>
+
             <div class="t-card border rounded-2xl p-4 space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <h3 class="text-xs font-semibold t-text-main">Plantilla Profesional</h3>
@@ -1588,6 +1620,38 @@
             ov.classList.add('opacity-0'); dr.classList.add('translate-x-full');
             clearTimeout(ov._hideTimer); ov._hideTimer = setTimeout(() => ov.classList.add('hidden'), 300);
             selectedClientIndex = null;
+        }
+
+	let drawerCoQuickPct = 5;
+        function renderDrawerCoQuickView(acc, forcePct = null) {
+            if (!acc) return;
+            if (forcePct === 5 || forcePct === 8) drawerCoQuickPct = forcePct;
+            const bal = parseCurrency(acc.currentBalance), discAmt = bal * (drawerCoQuickPct / 100), payoff = Math.max(0, bal - discAmt);
+            const b5 = document.getElementById('drawerCoBtn5'), b8 = document.getElementById('drawerCoBtn8');
+            if (b5) b5.className = drawerCoQuickPct === 5 ? 'px-2.5 py-0.5 text-[11px] font-semibold rounded-md nav-tab-active transition-all' : 'px-2.5 py-0.5 text-[11px] font-medium rounded-md t-text-muted transition-all';
+            if (b8) b8.className = drawerCoQuickPct === 8 ? 'px-2.5 py-0.5 text-[11px] font-semibold rounded-md nav-tab-active transition-all' : 'px-2.5 py-0.5 text-[11px] font-medium rounded-md t-text-muted transition-all';
+            document.getElementById('drawerCoQuickBalance').innerText = formatUSD(bal);
+            document.getElementById('drawerCoQuickDiscountLabel').innerText = `Descuento (${drawerCoQuickPct}%)`;
+            document.getElementById('drawerCoQuickDiscount').innerText = `-${formatUSD(discAmt)}`;
+            document.getElementById('drawerCoQuickPayoff').innerText = formatUSD(payoff);
+            document.getElementById('drawerCoQuickCompare').innerText = bal > 0
+                ? `Comparativa: ahorra ${formatUSD(discAmt)} frente a su Current Balance (${formatUSD(bal)} → ${formatUSD(payoff)}).`
+                : 'Sin balance pendiente para aplicar descuento Cash-Out.';
+        }
+        function setDrawerCoQuickPct(pct) {
+            if (selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex]; if (!acc) return;
+            drawerCoQuickPct = pct;
+            acc.coDiscount = pct;
+            saveAllToStorage();
+            renderDrawerCoQuickView(acc, pct);
+            renderCoSection();
+        }
+        function openDrawerCoFullModal() {
+            if (selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex]; if (!acc) return;
+            closeDrawer();
+            setTimeout(() => openCoDetailModal(acc), 180);
         }
         function recalcDrawerEligibility(auto = true) {
             if (selectedClientIndex === null) return;
