@@ -6,6 +6,7 @@
     <title>Ascendant Holidays | CRM Centralizado Multi-Agente</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -862,7 +863,7 @@
     </aside>
 
     <script>
-        const STORAGE_KEY = 'ascendant_crm_central_v3', PREFS_KEY = 'ascendant_crm_prefs_v3';
+        const STORAGE_KEY = 'ascendant_crm_central_v4', PREFS_KEY = 'ascendant_crm_prefs_v3';
         const COMMISSION_TIERS = [{ pct:78, payout:750, badgeId:'tierBadge78' }, { pct:86, payout:1250, badgeId:'tierBadge86' }, { pct:91, payout:1500, badgeId:'tierBadge91' }, { pct:95, payout:2000, badgeId:'tierBadge95' }];
         const META_TARGETS = [78, 80, 86, 91, 96];
         const CERTIFICATES_RULES = [{ name:'Las Vegas Certificate Strat', min:3500 }, { name:'Las Vegas Certificate 3 Options', min:4000 }, { name:'Caribbean Cruise Certificate', min:5000 }, { name:'4/3 - 48 Continental States', min:5000 }, { name:'Carribean all-inclusive', min:5000 }, { name:'4/3 - Vista Cay Certificate', min:6000 }];
@@ -2304,13 +2305,9 @@
             loadPrefs();
             setupDragAndDrop();
             loadAllFromStorage();
-            if (!portfolio.length && !coProspectsList.length && !reservationsList.length && localStorage.getItem('ascendant_cleared_manually') !== '1') {
-                loadDemoData(false);
-            } else {
-                refreshAllUI();
-                const firstCo = portfolio.find(isAccountCurrent);
-                if (firstCo) loadContractIntoPrincipalCalc(firstCo);
-            }
+            refreshAllUI();
+            const firstCo = portfolio.find(isAccountCurrent);
+            if (firstCo) loadContractIntoPrincipalCalc(firstCo);
         });
     </script>
 </body>
