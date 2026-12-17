@@ -286,8 +286,17 @@
                     <select id="balanceChangeFilterType" onchange="renderBalanceChanges()" class="t-input border text-xs font-medium px-2.5 py-1.5 rounded-lg outline-none">
                         <option value="ALL">Todos los cambios</option><option value="PAYOFF">Solo Liquidados ($0 / Salió)</option><option value="DECREASE">Solo Reducciones</option><option value="INCREASE">Solo Aumentos</option>
                     </select>
+                    <select id="balanceChangeSortBy" onchange="renderBalanceChanges()" class="t-input border text-xs font-medium px-2.5 py-1.5 rounded-lg outline-none">
+                        <option value="diff_desc">Cambio: Mayor a Menor</option>
+                        <option value="diff_asc">Cambio: Menor a Mayor</option>
+                        <option value="new_desc">Balance Nuevo: Mayor a Menor</option>
+                        <option value="new_asc">Balance Nuevo: Menor a Mayor</option>
+                        <option value="prev_desc">Balance Anterior: Mayor a Menor</option>
+                        <option value="name_asc">Cliente: A → Z</option>
+                    </select>
                     <button onclick="copyBalanceChangeRefs()" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg"><i class="far fa-copy mr-1"></i> Copiar VC-</button>
                     <button onclick="exportBalanceChangesExcel()" class="btn-accent text-xs font-medium px-3 py-1.5 rounded-lg"><i class="fas fa-arrow-down mr-1 text-[10px]"></i> Exportar</button>
+                    <button onclick="clearBalanceChangesList()" title="Limpiar listado de cambios de balance" class="btn-ghost text-xs font-semibold text-rose-600 dark:text-rose-400 px-3 py-1.5 rounded-lg"><i class="fas fa-trash-alt mr-1 text-[10px]"></i> Limpiar</button>
                     <button onclick="toggleBalanceChangesPanel(false)" class="text-xs t-text-muted p-1.5 rounded-lg"><i class="fas fa-times"></i></button>
                 </div>
             </div>
@@ -484,7 +493,7 @@
                                 <div><label class="block text-[11px] font-medium t-text-muted mb-1">Balance ($)</label><input type="number" id="coCalcBalance" step="0.01" oninput="recalcPrincipalComparison()" placeholder="0.00" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-semibold outline-none"></div>
                                 <div><label class="block text-[11px] font-medium t-text-muted mb-1">Cuota ($)</label><input type="number" id="coCalcPmt" step="0.01" oninput="recalcPrincipalComparison()" placeholder="0.00" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-semibold outline-none"></div>
                                 <div><label class="block text-[11px] font-medium t-text-muted mb-1">Cuotas Rest.</label><input type="number" id="coCalcLeft" step="1" oninput="recalcPrincipalComparison()" placeholder="0" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-semibold outline-none"></div>
-                                <div><label class="block text-[11px] font-medium t-text-muted mb-1">Interés (%)</label><input type="number" id="coCalcRate" step="0.1" value="17.9" oninput="recalcPrincipalComparison()" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-semibold outline-none"></div>
+                                <div><label class="block text-[11px] font-medium t-text-muted mb-1">Interés (%)</label><input type="number" id="coCalcRate" step="0.1" value="17.5" oninput="recalcPrincipalComparison()" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-semibold outline-none"></div>
                             </div>
                             <div class="pt-2 border-t t-border space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1012,7 +1021,13 @@
                     </div>
                 </div>
                 <div><label class="block text-[11px] font-medium t-text-muted mb-1">Nueva Nota (fecha automática al final)</label><textarea id="drawerNewNote" rows="2" placeholder="Escribe la gestión realizada..." class="w-full px-3 py-2 t-input border rounded-xl text-xs outline-none"></textarea></div>
-                <div><label class="block text-[11px] font-medium t-text-muted mb-1.5">Historial de Notas</label><div id="drawerNotesHistory" class="t-subtle border rounded-xl p-3 text-xs t-text-body max-h-32 overflow-y-auto whitespace-pre-line">Sin notas previas.</div></div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-[11px] font-medium t-text-muted">Historial de Notas</label>
+                        <button type="button" id="drawerClearAllNotesBtn" onclick="clearAllDrawerNotes()" class="hidden text-[10px] font-semibold text-rose-500 hover:underline">Borrar todas</button>
+                    </div>
+                    <div id="drawerNotesHistory" class="t-subtle border rounded-xl p-2.5 text-xs t-text-body max-h-48 overflow-y-auto space-y-2">Sin notas previas.</div>
+                </div>
             </div>
         </div>
         <div class="p-4 t-card border-t flex justify-end gap-2.5 shrink-0">
@@ -2166,7 +2181,7 @@
                     phone: map.phone ? String(row[map.phone]||'').trim() : '', email: map.email ? String(row[map.email]||'').trim() : '',
                     lang: '', nextDue, dpd, agingBaseDate: getTodayISO(), lastDelinquentDpd: dpd > 0 ? dpd : 0, markedCurrentDate: dpd <= 0 ? getTodayISO() : '',
                     currentBalance: map.balance ? parseCurrency(row[map.balance]) : 0, prevBalance: undefined,
-                    monthlyPayment: pmt, interestRate: map.interestRate ? parseCurrency(row[map.interestRate]) : 17.9,
+                    monthlyPayment: pmt, interestRate: map.interestRate ? normalizeInterestRate(row[map.interestRate], 17.5) : 17.5,
                     paymentLeft: map.paymentLeft ? parseInt(parseCurrency(row[map.paymentLeft]),10) : 0,
                     lateFee: getDynamicLateFee(dpd, pmt), crmStatus: dpd <= 0 ? 'Al Día / Pagado' : 'Pendiente', ptpDate: '',
                     notes: map.notes ? String(row[map.notes]||'').trim() : '', isNew: false
@@ -2226,7 +2241,7 @@
                 }
                 inc.agent = inc.agent || prev.agent || ''; inc.phone = inc.phone || prev.phone || ''; inc.email = inc.email || prev.email || ''; inc.lang = prev.lang || inc.lang || '';
                 inc.ptpDate = prev.ptpDate || ''; inc.notes = prev.notes || inc.notes || '';
-                inc.monthlyPayment = inc.monthlyPayment || prev.monthlyPayment || 0; inc.interestRate = inc.interestRate || prev.interestRate || 17.9;
+                inc.monthlyPayment = inc.monthlyPayment || prev.monthlyPayment || 0; inc.interestRate = inc.interestRate || prev.interestRate || 17.5;
                 inc.paymentLeft = inc.paymentLeft || prev.paymentLeft || 0; inc.coDiscount = prev.coDiscount || inc.coDiscount; inc.co10Approved = prev.co10Approved || inc.co10Approved;
                 inc.nextDue = inc.nextDue || prev.nextDue || '';
                 inc.markedCurrentDate = (inc.nextDue && prev.nextDue && inc.nextDue !== prev.nextDue) ? '' : (prev.markedCurrentDate || '');
@@ -2266,16 +2281,19 @@
             if (pendingUploadFileMeta) {
                 const currCount = portfolio.filter(isAccountCurrent).length;
                 const newMeta = {
+                    id: generateUniqueId(),
                     ...pendingUploadFileMeta,
                     totalAccounts: portfolio.length,
                     currentCount: currCount,
                     delinquentCount: portfolio.length - currCount,
-                    balanceChangesCount: balanceChanges.length
+                    balanceChangesCount: balanceChanges.length,
+                    snapshotPortfolio: JSON.parse(JSON.stringify(portfolio)),
+                    snapshotBalanceChanges: JSON.parse(JSON.stringify(balanceChanges))
                 };
-                if (currentFileMeta) previousFileMeta = { ...currentFileMeta };
-                currentFileMeta = newMeta;
+                if (currentFileMeta) previousFileMeta = { id: currentFileMeta.id, fileName: currentFileMeta.fileName, loadedAt: currentFileMeta.loadedAt, totalAccounts: currentFileMeta.totalAccounts };
+                currentFileMeta = { id: newMeta.id, fileName: newMeta.fileName, fileSizeKB: newMeta.fileSizeKB, loadedAt: newMeta.loadedAt, loadedISO: newMeta.loadedISO, totalAccounts: newMeta.totalAccounts, currentCount: newMeta.currentCount, delinquentCount: newMeta.delinquentCount, balanceChangesCount: newMeta.balanceChangesCount };
                 importHistory.unshift(newMeta);
-                if (importHistory.length > 10) importHistory = importHistory.slice(0, 10);
+                if (importHistory.length > 5) importHistory = importHistory.slice(0, 5);
                 pendingUploadFileMeta = null;
             }
             saveAllToStorage(); refreshAllUI(); showToast(`Cartera cargada: ${portfolio.length} contratos${exclNote}.`, 'success');
@@ -2322,13 +2340,34 @@
             }).join('');
         }
         function toggleBalanceChangesPanel(f) { const p=document.getElementById('balanceChangesSection'); if(!p)return; p.classList.toggle('hidden', typeof f==='boolean'?!f:!p.classList.contains('hidden')); if(!p.classList.contains('hidden')) renderBalanceChanges(); }
+        function clearBalanceChangesList() {
+            if (!balanceChanges.length) return;
+            captureUndoSnapshot();
+            balanceChanges = [];
+            saveAllToStorage();
+            toggleBalanceChangesPanel(false);
+            renderBalanceChanges();
+            showToast('Listado de cambios de balance limpiado.', 'info', true);
+        }
         function renderBalanceChanges() {
             document.getElementById('balanceChangesBadge').innerText = balanceChanges.length;
             const ct = document.getElementById('balanceChangesCountTitle'); if (ct) ct.innerText = `${balanceChanges.length} detectados`;
             document.getElementById('balanceChangesBtn')?.classList.toggle('hidden', !balanceChanges.length);
             const tb = document.getElementById('balanceChangesBody'); if (!tb) return;
             const ft = document.getElementById('balanceChangeFilterType')?.value || 'ALL';
-            const list = balanceChanges.filter(c => ft === 'ALL' || c.changeType === ft);
+            const sortBy = document.getElementById('balanceChangeSortBy')?.value || 'diff_desc';
+            const list = balanceChanges.filter(c => Math.abs(parseCurrency(c.diff)) >= 0.01 && (ft === 'ALL' || c.changeType === ft));
+
+            list.sort((a, b) => {
+                if (sortBy === 'diff_desc') return Math.abs(parseCurrency(b.diff)) - Math.abs(parseCurrency(a.diff));
+                if (sortBy === 'diff_asc') return Math.abs(parseCurrency(a.diff)) - Math.abs(parseCurrency(b.diff));
+                if (sortBy === 'new_desc') return parseCurrency(b.newBalance) - parseCurrency(a.newBalance);
+                if (sortBy === 'new_asc') return parseCurrency(a.newBalance) - parseCurrency(b.newBalance);
+                if (sortBy === 'prev_desc') return parseCurrency(b.prevBalance) - parseCurrency(a.prevBalance);
+                if (sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''));
+                return 0;
+            });
+
             tb.innerHTML = list.length ? list.map(ch => `<tr class="t-row"><td class="py-2 px-4"><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(ch.refNumber)}')" class="vc-copy-pill">${escapeHTML(ch.refNumber)} <i class="far fa-copy text-[9px] opacity-70"></i></button></td><td class="py-2 px-3">${escapeHTML(ch.name)}</td><td class="py-2 px-3">${escapeHTML(ch.portfolioName)}</td><td class="py-2 px-3 text-right">${formatUSD(ch.prevBalance)}</td><td class="py-2 px-3 text-right font-semibold">${formatUSD(ch.newBalance)}</td><td class="py-2 px-3 text-right ${ch.diff<0?'text-emerald-600':'text-amber-600'}">${formatUSD(ch.diff)}</td><td class="py-2 px-4">${escapeHTML(ch.reason)}</td></tr>`).join('') : `<tr><td colspan="7" class="py-4 text-center t-text-muted">Sin cambios detectados.</td></tr>`;
         }
         function copyBalanceChangeRefs() { const r = balanceChanges.map(c=>c.refNumber).filter(Boolean); copyTextFallback(r.join('\n')); showToast(`${r.length} VC- copiados.`, 'success'); }
@@ -2637,7 +2676,7 @@
                     <td class="py-2.5 px-4 text-right whitespace-nowrap">
                         <div class="inline-flex gap-1">
                             ${!isCurr?`<button onclick="quickLogCallAction(${index},'NO_ANSWER')" title="No Contesta (1 clic)" class="px-2 py-1 text-[11px] btn-ghost rounded-lg"><i class="fas fa-phone-slash text-[10px]"></i></button>`:''}
-                            ${isCurr?`<button onclick="markAccountDelinquentQuick(${index})" class="px-2 py-1 text-[11px] btn-ghost rounded-lg">En Atraso</button>`:`<button onclick="markAccountCurrentQuick(${index})" class="px-2 py-1 text-[11px] text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 rounded-lg hover:bg-emerald-500/10">Al Día</button>`}
+                            ${isCurr?`<button onclick="markAccountDelinquentQuick(${index})" class="px-2 py-1 text-[11px] btn-ghost rounded-lg">En Atraso</button>`:`<button onclick="openPartialPaymentMenu(event,${index})" title="Aplicar pago parcial (1, 2 o 3 cuotas)" class="px-2 py-1 text-[11px] text-amber-600 dark:text-amber-400 border border-amber-500/35 rounded-lg hover:bg-amber-500/10">Parcial</button><button onclick="markAccountCurrentQuick(${index})" class="px-2 py-1 text-[11px] text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 rounded-lg hover:bg-emerald-500/10">Al Día</button>`}
                             <button onclick="openDrawer(${index})" class="px-2.5 py-1 text-[11px] btn-accent rounded-lg font-medium">Gestionar</button>
                         </div>
                     </td>
@@ -2686,6 +2725,111 @@
             saveAllToStorage(); refreshAllUI(); showToast(`${acc.name} devuelta a En Atraso.`, 'info', true);
         }
 
+        function addMonthsISO(iso, monthsToAdd) {
+            if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+            const [y, m, d] = iso.split('-').map(Number);
+            const totalMonths = (y * 12 + (m - 1)) + monthsToAdd;
+            const newY = Math.floor(totalMonths / 12);
+            const newM = (totalMonths % 12) + 1;
+            const maxDay = new Date(Date.UTC(newY, newM, 0)).getUTCDate();
+            return `${newY}-${String(newM).padStart(2, '0')}-${String(Math.min(d, maxDay)).padStart(2, '0')}`;
+        }
+
+        function diffDaysBetweenISO(fromISO, toISO) {
+            if (!fromISO || !toISO) return 0;
+            const [y1, m1, d1] = fromISO.split('-').map(Number);
+            const [y2, m2, d2] = toISO.split('-').map(Number);
+            return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+        }
+
+        function calcPartialPaymentPreview(acc, quotas) {
+            const curDpd = getEffectiveDpd(acc);
+            const hasValidNd = Boolean(acc.nextDue && /^\d{4}-\d{2}-\d{2}$/.test(acc.nextDue));
+            let newNextDue = acc.nextDue || '';
+            let daysSubtracted = quotas * 30;
+
+            if (hasValidNd) {
+                newNextDue = addMonthsISO(acc.nextDue, quotas);
+                daysSubtracted = Math.max(28, diffDaysBetweenISO(acc.nextDue, newNextDue));
+            } else {
+                // Sin NextDue: usar días reales retrocediendo desde hoy
+                const base = getTodayISO();
+                const shifted = addMonthsISO(base, quotas);
+                daysSubtracted = Math.max(28, diffDaysBetweenISO(base, shifted));
+            }
+            const newDpd = Math.max(0, curDpd - daysSubtracted);
+            return { curDpd, newDpd, daysSubtracted, newNextDue };
+        }
+
+        function openPartialPaymentMenu(e, idx) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            const acc = portfolio[idx]; if (!acc) return;
+            const m = document.getElementById('customContextMenu'); if (!m) return;
+
+            const opts = [1, 2, 3].map(q => {
+                const pv = calcPartialPaymentPreview(acc, q);
+                return `<button type="button" onclick="hideContextMenu();applyPartialPayment(${idx},${q})" class="w-full text-left px-3 py-2 t-row flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-semibold t-text-main">${q} ${q === 1 ? 'Cuota' : 'Cuotas'} <span class="text-amber-600 dark:text-amber-400">(-${pv.daysSubtracted}d)</span></div>
+                        <div class="text-[10px] t-text-muted">${pv.curDpd}d → <strong>${pv.newDpd}d</strong>${pv.newNextDue ? ` · NextDue: ${pv.newNextDue}` : ''}</div>
+                    </div>
+                    <i class="fas fa-chevron-right text-[9px] t-text-faint"></i>
+                </button>`;
+            }).join('');
+
+            m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">Pago Parcial · ${escapeHTML(acc.name)}</div>${opts}`;
+            m.classList.remove('hidden');
+            const rect = e.currentTarget.getBoundingClientRect();
+            const menuRect = m.getBoundingClientRect();
+            m.style.left = `${Math.min(Math.max(10, rect.left - menuRect.width + rect.width), window.innerWidth - menuRect.width - 10)}px`;
+            m.style.top = `${Math.min(rect.bottom + 6, window.innerHeight - menuRect.height - 10)}px`;
+        }
+
+        function applyPartialPayment(idx, quotas) {
+            const acc = portfolio[idx]; if (!acc) return;
+            captureUndoSnapshot();
+            const pv = calcPartialPaymentPreview(acc, quotas);
+            const pmt = parseCurrency(acc.monthlyPayment);
+            const prevGrp = pv.curDpd <= 30 ? '-30' : (pv.curDpd <= 60 ? '+31' : '+61');
+
+            acc.dpd = pv.newDpd;
+            acc.agingBaseDate = getTodayISO();
+            if (pv.newNextDue) acc.nextDue = pv.newNextDue;
+            acc.lateFee = getDynamicLateFee(pv.newDpd, pmt);
+
+            if (pv.newDpd <= 0) {
+                acc.crmStatus = 'Al Día / Pagado';
+                acc.markedCurrentDate = getTodayISO();
+                recoveredTodayCount++;
+            } else {
+                acc.crmStatus = 'Abono Parcial';
+                acc.lastDelinquentDpd = pv.newDpd;
+                acc.markedCurrentDate = '';
+            }
+
+            acc.notes = (acc.notes ? acc.notes + '\n' : '') + `Pago parcial (${quotas} ${quotas === 1 ? 'cuota' : 'cuotas'}, -${pv.daysSubtracted}d): Aging ${pv.curDpd}d → ${pv.newDpd}d${pv.newNextDue ? ` · NextDue: ${pv.newNextDue}` : ''} — [${getShortTimestamp()}]`;
+
+            cuadroCobroRows.unshift({
+                id: generateUniqueId(),
+                bucketGroup: prevGrp,
+                date: getTodayISO(),
+                account: acc.accountId || '',
+                contractNumber: acc.refNumber || acc.accountId,
+                memberName: acc.name,
+                typeOfPayment: 'MP',
+                daysDelinquent: pv.curDpd,
+                amountUsd: Number((pmt * quotas).toFixed(2)),
+                additionalMp: quotas > 1 ? Number((pmt * (quotas - 1)).toFixed(2)) : 0,
+                invoice: '',
+                regularMp: pmt,
+                comments: `${quotas}MP`
+            });
+
+            saveAllToStorage();
+            refreshAllUI();
+            showToast(`${acc.name}: pago parcial de ${quotas} ${quotas === 1 ? 'cuota' : 'cuotas'} aplicado (${pv.curDpd}d → ${pv.newDpd}d) y registrado en Cuadro de Cobro.`, 'success', true);
+        }
+
         // Drawer lateral con animación iOS
         function openDrawer(idx) {
             const acc = portfolio[idx]; if (!acc) return; selectedClientIndex = idx;
@@ -2707,8 +2851,8 @@
             document.getElementById('drawerAgingInput').value = dpd;
             document.getElementById('drawerPtpDate').value = acc.ptpDate || '';
             document.getElementById('drawerNewNote').value = '';
-            const cleanDrawerNotes = acc.notes ? String(acc.notes).replace(/^\([^)]+\)\s*/gm, '').trim() : '';
-            document.getElementById('drawerNotesHistory').innerText = cleanDrawerNotes || 'Sin notas previas.';
+            editingDrawerNoteIdx = null;
+            renderDrawerNotesHistory();
 
             const alerts = getContractCrossAlerts(acc), cb = document.getElementById('drawerCrossAlertsBox'), cl = document.getElementById('drawerCrossAlertsList');
             if (cb && cl) {
@@ -2728,6 +2872,112 @@
             ov.classList.add('opacity-0'); dr.classList.add('translate-x-full');
             clearTimeout(ov._hideTimer); ov._hideTimer = setTimeout(() => ov.classList.add('hidden'), 300);
             selectedClientIndex = null;
+            editingDrawerNoteIdx = null;
+        }
+
+        let editingDrawerNoteIdx = null;
+
+        function getAccountNoteLines(acc) {
+            if (!acc || !acc.notes) return [];
+            return String(acc.notes)
+                .split('\n')
+                .map(line => line.replace(/^\([^)]+\)\s*/, '').trim())
+                .filter(Boolean);
+        }
+
+        function renderDrawerNotesHistory() {
+            const box = document.getElementById('drawerNotesHistory');
+            const clearAllBtn = document.getElementById('drawerClearAllNotesBtn');
+            if (!box || selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex];
+            const lines = getAccountNoteLines(acc);
+            if (clearAllBtn) clearAllBtn.classList.toggle('hidden', lines.length === 0);
+
+            if (!lines.length) {
+                box.innerHTML = `<div class="t-text-faint text-center py-2">Sin notas previas.</div>`;
+                return;
+            }
+
+            box.innerHTML = lines.map((line, i) => {
+                if (editingDrawerNoteIdx === i) {
+                    return `<div class="t-card border rounded-xl p-2 space-y-2">
+                        <textarea id="drawerInlineNoteInput" rows="2" class="w-full px-2.5 py-1.5 t-input border rounded-lg text-xs outline-none">${escapeHTML(line)}</textarea>
+                        <div class="flex justify-end gap-1.5">
+                            <button type="button" onclick="cancelEditDrawerNote()" class="btn-ghost px-2.5 py-1 rounded-lg text-[10px] font-medium">Cancelar</button>
+                            <button type="button" onclick="saveEditDrawerNote(${i})" class="btn-accent px-2.5 py-1 rounded-lg text-[10px] font-semibold">Guardar</button>
+                        </div>
+                    </div>`;
+                }
+                return `<div class="t-card border rounded-xl px-2.5 py-2 flex items-start justify-between gap-2">
+                    <div class="text-xs t-text-body leading-snug break-words flex-grow">${escapeHTML(line)}</div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="startEditDrawerNote(${i})" title="Editar nota" class="p-1 rounded-md t-text-muted hover:t-text-main hover:bg-black/5 dark:hover:bg-white/10"><i class="fas fa-pen text-[10px]"></i></button>
+                        <button type="button" onclick="deleteDrawerNote(${i})" title="Borrar nota" class="p-1 rounded-md text-rose-500 hover:bg-rose-500/10"><i class="fas fa-trash-alt text-[10px]"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function startEditDrawerNote(noteIdx) {
+            editingDrawerNoteIdx = noteIdx;
+            renderDrawerNotesHistory();
+            setTimeout(() => {
+                const inp = document.getElementById('drawerInlineNoteInput');
+                if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+            }, 20);
+        }
+
+        function cancelEditDrawerNote() {
+            editingDrawerNoteIdx = null;
+            renderDrawerNotesHistory();
+        }
+
+        function saveEditDrawerNote(noteIdx) {
+            if (selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex];
+            const newText = (document.getElementById('drawerInlineNoteInput')?.value || '').trim();
+            const lines = getAccountNoteLines(acc);
+            if (noteIdx < 0 || noteIdx >= lines.length) return;
+
+            captureUndoSnapshot();
+            if (newText) lines[noteIdx] = newText;
+            else lines.splice(noteIdx, 1);
+
+            acc.notes = lines.join('\n');
+            editingDrawerNoteIdx = null;
+            saveAllToStorage();
+            renderDrawerNotesHistory();
+            renderTable();
+            showToast('Nota actualizada.', 'success', true);
+        }
+
+        function deleteDrawerNote(noteIdx) {
+            if (selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex];
+            const lines = getAccountNoteLines(acc);
+            if (noteIdx < 0 || noteIdx >= lines.length) return;
+
+            captureUndoSnapshot();
+            lines.splice(noteIdx, 1);
+            acc.notes = lines.join('\n');
+            if (editingDrawerNoteIdx === noteIdx) editingDrawerNoteIdx = null;
+            saveAllToStorage();
+            renderDrawerNotesHistory();
+            renderTable();
+            showToast('Nota eliminada.', 'info', true);
+        }
+
+        function clearAllDrawerNotes() {
+            if (selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex];
+            if (!acc || !acc.notes) return;
+            captureUndoSnapshot();
+            acc.notes = '';
+            editingDrawerNoteIdx = null;
+            saveAllToStorage();
+            renderDrawerNotesHistory();
+            renderTable();
+            showToast('Todas las notas de esta cuenta fueron borradas.', 'info', true);
         }
 
 	function subtractOneMonthISO(iso) {
@@ -2739,9 +2989,16 @@
             return `${y}-${String(m).padStart(2, '0')}-${String(Math.min(d, maxDay)).padStart(2, '0')}`;
         }
 
+        function normalizeInterestRate(raw, fallback = 17.5) {
+            const n = parseCurrency(raw);
+            if (!n || n <= 0) return fallback;
+            // Si Excel entrega el porcentaje como decimal (ej. 0.109 = 10.90%), convertir a porcentaje real
+            return n < 1 ? Number((n * 100).toFixed(2)) : Number(n.toFixed(2));
+        }
+
         function getCoBalanceBreakdown(acc, overrideBalance = null) {
             const principal = overrideBalance !== null ? Math.max(0, Number(overrideBalance) || 0) : Math.max(0, parseCurrency(acc?.currentBalance));
-            const rate = parseFloat(acc?.interestRate) || 17.9;
+            const rate = normalizeInterestRate(acc?.interestRate, 17.5);
             const prevDueDate = subtractOneMonthISO(acc?.nextDue || '');
             const days = (prevDueDate && getTodayISO() > prevDueDate) ? getDaysElapsedSince(prevDueDate) : 0;
             const perDiem = (rate / 100 / 360) * principal;
@@ -2818,8 +3075,49 @@
             const totalTxt = formatUSD(minAdj);
             const isEN = lang === 'EN';
 
-            // 1. Aging 0 a 10 días: Muy amigable y profesional (en gracia)
-            if (dpd <= 10) {
+            // 1A. Aging exactamente 10 días: Último día sin late fee
+            if (dpd === 10) {
+                return isEN ? {
+                    subject: `Final Day to Pay Without Late Fees (${ref})`,
+                    body: `Dear Member,
+
+This is a friendly reminder that today is the final day to submit your payment without additional fees.
+
+Please note that our office will be closed on Monday due to the holiday, therefore today is the last day to avoid late fees before we resume operations.
+
+Payments will be accepted today until 6:00 PM (ET). If payment is not received by that time, a late fee starting at $25 will be applied, and your account will be marked as past due.
+
+Please take action today.
+
+💳 Reply “YES” to proceed with payment.
+📞 Reply “CALL” if you need assistance or need to update your payment method.
+
+Thank you for your prompt attention.
+
+Best regards,`
+                } : {
+                    subject: `Último Día para Pagar Sin Cargos por Mora (${ref})`,
+                    body: `Estimado/a Socio/a,
+
+Este es un cordial recordatorio de que hoy es el último día para realizar su pago sin cargos adicionales.
+
+Por favor tenga en cuenta que nuestra oficina permanecerá cerrada el lunes por motivo del feriado, por lo que hoy es el último día para evitar cargos por mora (late fees) antes de retomar operaciones.
+
+Se recibirán pagos hoy hasta las 6:00 PM (ET). Si el pago no se recibe antes de esa hora, se aplicará un cargo por mora a partir de $25 y su cuenta quedará marcada como vencida.
+
+Por favor tome acción hoy mismo.
+
+💳 Responda “SÍ” para proceder con el pago.
+📞 Responda “LLAMAR” si necesita asistencia o actualizar su método de pago.
+
+Gracias por su pronta atención.
+
+Atentamente,`
+                };
+            }
+
+            // 1B. Aging 0 a 9 días: Muy amigable y profesional (en gracia)
+            if (dpd < 10) {
                 return isEN ? {
                     subject: `Friendly Reminder: Your Ascendant Holidays Account (${ref})`,
                     body: `Dear ${acc.name},\n\nWe hope you are doing wonderfully! This is a friendly courtesy reminder regarding your Ascendant Holidays account (${ref})${dpd > 0 ? `, which is currently ${dpd} day${dpd === 1 ? '' : 's'} past due` : ''}.\n\nYour account is still within the grace period and no late fee has been applied yet. Submitting your regular monthly payment${pmt > 0 ? ` of ${pmtTxt}` : ''} soon will keep your account in great standing and help you avoid any additional charges.\n\nIf you have already made your payment, please disregard this message. Otherwise, we will be happy to assist you whenever it is convenient for you.`
@@ -2829,25 +3127,75 @@
                 };
             }
 
-            // 2. Aging 11 a 30 días: Un poco más urgente, profesional y amigable, detallando el Late Fee ya agregado
+            // 2. Aging 11 a 30 días: Cortesía especial antes de 30 días + incentivo de remoción del Late Fee
             if (dpd <= 30) {
                 return isEN ? {
-                    subject: `Payment Reminder: Past-Due Balance & Late Fee Applied (${ref})`,
-                    body: `Dear ${acc.name},\n\nWe hope this message finds you well. We are reaching out regarding your Ascendant Holidays account (${ref}), which is now ${dpd} days past due.\n\nPlease note that because the grace period has passed, a late fee of ${feeTxt} has already been added to your account${pmt > 0 ? ` (Monthly Payment: ${pmtTxt} + Late Fee: ${feeTxt} = ${totalTxt})` : ''}.\n\nWe kindly encourage you to submit your payment as soon as possible to bring your account current and avoid any further charges or escalation. Please reply to this email or give us a call so we can assist you today.`
+                    subject: `Special Courtesy: Bring Your Account Current Before 30 Days (${ref})`,
+                    body: `Dear Member,
+
+Your Ascendant Holidays account (${ref}) is currently ${dpd} days past due, and a late fee of ${feeTxt} has already been applied (current total due: ${totalTxt}).
+
+We want to help you bring your account back to current status before it reaches 30 days past due, when delinquency can begin impacting your credit report and accumulating additional charges.
+
+🎁 Courtesy Incentive: If you submit your payment today, we will gladly remove the ${feeTxt} late fee, allowing you to bring your account current with just your regular monthly payment of ${pmtTxt}.
+
+Let’s get your account back on track today.
+
+💳 Reply “YES” to process your payment and have the late fee waived.
+📞 Reply “CALL” if you need assistance or would like to update your payment method.`
                 } : {
-                    subject: `Recordatorio de Pago: Saldo Vencido y Late Fee Aplicado (${ref})`,
-                    body: `Estimado/a ${acc.name},\n\nEsperamos que se encuentre bien. Nos comunicamos con usted respecto a su cuenta de Ascendant Holidays (${ref}), la cual cuenta actualmente con ${dpd} días de atraso.\n\nLe informamos de manera cordial que, al haber transcurrido el periodo de gracia, ya se ha agregado un cargo por mora (Late Fee) de ${feeTxt} a su cuenta${pmt > 0 ? ` (Cuota Mensual: ${pmtTxt} + Late Fee: ${feeTxt} = ${totalTxt})` : ''}.\n\nLe invitamos a regularizar su pago a la mayor brevedad posible para poner su cuenta al día y evitar cargos adicionales. Por favor responda a este correo o comuníquese con nosotros para asistirle hoy mismo.`
+                    subject: `Cortesía Especial: Ponga su Cuenta al Día Antes de 30 Días (${ref})`,
+                    body: `Estimado/a Socio/a,
+
+Su cuenta de Ascendant Holidays (${ref}) presenta actualmente ${dpd} días de atraso y ya cuenta con un cargo por mora (Late Fee) de ${feeTxt} aplicado (total vencido actual: ${totalTxt}).
+
+Queremos ayudarle a poner su cuenta al día antes de llegar a los 30 días de atraso, momento en el que la mora puede comenzar a afectar su reporte de crédito y generar cargos adicionales.
+
+🎁 Incentivo de Cortesía: Si realiza su pago hoy mismo, con gusto le removeremos el Late Fee de ${feeTxt}, permitiéndole poner su cuenta al día pagando únicamente su cuota mensual regular de ${pmtTxt}.
+
+Pongamos su cuenta al día hoy mismo.
+
+💳 Responda “SÍ” para procesar su pago con la remoción del late fee.
+📞 Responda “LLAMAR” si necesita asistencia o desea actualizar su método de pago.`
                 };
             }
 
-            // 3. Aging 31 a 60 días: Más firme, mencionando impacto en crédito y acumulación de cargos extra
+            // 3. Aging 31 a 60 días: Impacto al crédito y revisión de reporte crediticio
             if (dpd <= 60) {
                 return isEN ? {
-                    subject: `Important Notice: Account ${dpd} Days Past Due – Credit Impact Warning (${ref})`,
-                    body: `Dear ${acc.name},\n\nThis is an important notice regarding your Ascendant Holidays account (${ref}), which is currently ${dpd} days past due.\n\nPlease be advised that continued delinquency beyond 30 days negatively impacts your credit profile and causes additional late fees and extra charges to continue accumulating on your balance.\n\nTo prevent further credit impact and additional fees, prompt payment is required (current minimum payment to address delinquency: ${totalTxt}, corresponding to 1 monthly payment of ${pmtTxt} + 1 late fee of ${feeTxt}).\n\nPlease contact our Collections Department immediately so we can resolve this matter without delay.`
+                    subject: `Important Notice: Your Credit Report & Account Status (${ref})`,
+                    body: `Dear Member,
+
+We want to ensure you have all the necessary information about your financial situation. We invite you to check your credit report so you can see how missing payments on your membership may be affecting your credit and limiting your financial opportunities.
+
+Your credit score is crucial for securing financing, renting properties, and accessing certain benefits. We recommend reviewing your credit report through any of these reliable and free websites:
+
+🔹 AnnualCreditReport.com – Official report from all three credit bureaus (Equifax, Experian, and TransUnion).
+🔹 Credit Karma – Free access to TransUnion and Equifax reports with monitoring tools.
+🔹 Credit Sesame – Free summary of your credit score and personalized recommendations.
+🔹 Experian Free Credit Report – View your FICO score and detailed credit history.
+🔹 WalletHub – Free credit monitoring and in-depth analysis.
+
+We encourage you to check your credit and take action as soon as possible to prevent further impact. If you’d like to discuss a solution to bring your account current, we’re here to help.
+
+Please reply to this email with the best time for us to call you, and we’ll work together to find the best option for you.`
                 } : {
-                    subject: `Aviso Importante: Cuenta con ${dpd} Días de Atraso – Afectación de Crédito (${ref})`,
-                    body: `Estimado/a ${acc.name},\n\nLe enviamos un aviso importante respecto a su cuenta de Ascendant Holidays (${ref}), la cual registra actualmente ${dpd} días de atraso.\n\nLe advertimos que mantener su cuenta en atraso por más de 30 días afecta directamente su historial crediticio y continúa generando cargos extra y late fees adicionales sobre su saldo.\n\nPara evitar mayor afectación a su crédito y la acumulación de más cargos, requerimos regularizar su cuenta de inmediato (pago mínimo de regularización: ${totalTxt}, equivalente a 1 cuota mensual de ${pmtTxt} + 1 late fee de ${feeTxt}).\n\nPor favor comuníquese hoy mismo con nuestro Departamento de Cobranzas para atender esta situación sin demora.`
+                    subject: `Aviso Importante: Su Reporte de Crédito y Estado de Cuenta (${ref})`,
+                    body: `Estimado/a Socio/a,
+
+Queremos asegurarnos de que cuente con toda la información necesaria sobre su situación financiera. Le invitamos a revisar su reporte de crédito para que pueda ver cómo los pagos atrasados en su membresía pueden estar afectando su crédito y limitando sus oportunidades financieras.
+
+Su puntaje de crédito es fundamental para obtener financiamiento, alquilar propiedades y acceder a diversos beneficios. Le recomendamos revisar su reporte de crédito a través de cualquiera de estos sitios confiables y gratuitos:
+
+🔹 AnnualCreditReport.com – Reporte oficial de los tres burós de crédito (Equifax, Experian y TransUnion).
+🔹 Credit Karma – Acceso gratuito a reportes de TransUnion y Equifax con herramientas de monitoreo.
+🔹 Credit Sesame – Resumen gratuito de su puntaje de crédito y recomendaciones personalizadas.
+🔹 Experian Free Credit Report – Consulte su puntaje FICO e historial crediticio detallado.
+🔹 WalletHub – Monitoreo gratuito de crédito y análisis detallado.
+
+Le animamos a revisar su crédito y tomar acción lo antes posible para evitar un mayor impacto. Si desea conversar sobre una solución para poner su cuenta al día, estamos aquí para ayudarle.
+
+Por favor responda a este correo indicándonos el mejor horario para llamarle y juntos encontraremos la mejor opción para usted.`
                 };
             }
 
@@ -2951,7 +3299,7 @@
             document.getElementById('coCalcBalance').value = coInfo.coBalance || 0;
             document.getElementById('coCalcPmt').value = parseCurrency(acc.monthlyPayment)||0;
             document.getElementById('coCalcLeft').value = acc.paymentLeft || Math.max(1, Math.round((coInfo.coBalance||0)/Math.max(1, parseCurrency(acc.monthlyPayment)||250)));
-            document.getElementById('coCalcRate').value = acc.interestRate || 17.9;
+            document.getElementById('coCalcRate').value = normalizeInterestRate(acc.interestRate, 17.5);
             recalcPrincipalComparison();
         }
         function applyQuickPrincipalPreset(type, val) {
@@ -2964,7 +3312,7 @@
             if (!raw) { showToast('Escribe un número de contrato, VC- o nombre.', 'warning'); return; }
             const hit = portfolio.find(a => normalizeText(`${a.refNumber} ${a.accountId} ${a.name}`).includes(normalizeText(raw)));
             if (hit) { loadContractIntoPrincipalCalc(hit); openCoDetailModal(hit); }
-            else openCoDetailModal({ uniqueKey:`manual_${generateUniqueId()}`, refNumber:raw.toUpperCase().startsWith('VC')?raw.toUpperCase():'', accountId:raw, name:raw, email:'', phone:'', currentBalance:parseFloat(document.getElementById('coCalcBalance').value)||5000, monthlyPayment:parseFloat(document.getElementById('coCalcPmt').value)||250, paymentLeft:parseInt(document.getElementById('coCalcLeft').value,10)||24, interestRate:parseFloat(document.getElementById('coCalcRate').value)||17.9, dpd:0 });
+            else openCoDetailModal({ uniqueKey:`manual_${generateUniqueId()}`, refNumber:raw.toUpperCase().startsWith('VC')?raw.toUpperCase():'', accountId:raw, name:raw, email:'', phone:'', currentBalance:parseFloat(document.getElementById('coCalcBalance').value)||5000, monthlyPayment:parseFloat(document.getElementById('coCalcPmt').value)||250, paymentLeft:parseInt(document.getElementById('coCalcLeft').value,10)||24, interestRate:parseFloat(document.getElementById('coCalcRate').value)||17.5, dpd:0 });
         }
         function simulateLoanAmortization(principal, annualRatePct, monthlyPayment, maxCap = 360) {
             let bal = Math.max(0, Number(principal)||0); const pmt = Number(monthlyPayment)||0, r = Math.max(0, Number(annualRatePct)||0)/100/12;
@@ -3053,7 +3401,7 @@
                     </td>
                     <td class="py-2.5 px-3 text-right font-mono">${formatUSD(a.monthlyPayment)}</td>
                     <td class="py-2.5 px-3 text-center">${a.paymentLeft||'—'}</td>
-                    <td class="py-2.5 px-3 text-center">${a.interestRate||17.9}%</td>
+                    <td class="py-2.5 px-3 text-center">${normalizeInterestRate(a.interestRate, 17.5)}%</td>
                     <td class="py-2.5 px-3 text-center"><select onchange="updateCoRowDiscount('${sk}',this.value)" class="t-input border rounded-lg px-1.5 py-1 text-xs font-medium"><option value="5" ${d==5?'selected':''}>5%</option><option value="8" ${d==8?'selected':''}>8%</option><option value="10" ${d==10?'selected':''}>10% (Aprob.)</option></select></td>
                     <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">${formatUSD(bal*(1-d/100))}</td>
                     <td class="py-2.5 px-4 text-right"><button onclick="openCoDetailModalByKey('${sk}')" class="btn-accent px-2.5 py-1 rounded-lg text-[11px] font-medium">Pitch / Detalle</button></td></tr>`;
@@ -3065,7 +3413,7 @@
         function openCoDetailModalForProspect(id) {
             const p = coProspectsList.find(x => x.id === id); if (!p) return;
             const hit = portfolio.find(a => normalizeText(a.refNumber) === normalizeText(p.refNumber) || normalizeText(a.accountId) === normalizeText(p.accountId));
-            openCoDetailModal(hit || { uniqueKey:`prospect_${p.id}`, refNumber:p.refNumber, accountId:p.accountId||p.refNumber, name:p.name, email:p.email||'', phone:p.phone||'', currentBalance:p.balance||0, monthlyPayment:250, paymentLeft:Math.max(1, Math.round((p.balance||0)/250)), interestRate:17.9, dpd:0 });
+            openCoDetailModal(hit || { uniqueKey:`prospect_${p.id}`, refNumber:p.refNumber, accountId:p.accountId||p.refNumber, name:p.name, email:p.email||'', phone:p.phone||'', currentBalance:p.balance||0, monthlyPayment:250, paymentLeft:Math.max(1, Math.round((p.balance||0)/250)), interestRate:17.5, dpd:0 });
         }
         function openCoDetailModal(acc) {
             activeCoModalContract = acc;
@@ -3128,10 +3476,32 @@
             });
 
             document.getElementById('coModalCertificatesList').innerHTML = CERTIFICATES_RULES.map(c => `<span class="px-2.5 py-1 rounded-lg text-[11px] border ${payoff>=c.min?'badge-accent-soft font-semibold':'t-card opacity-50'}">${payoff>=c.min?'✓':'✕'} ${c.name} ($${c.min.toLocaleString()}+)</span>`).join('');
-            const interestLine = coInfo.accruedInterest > 0
-                ? `- Current Balance: ${formatUSD(coInfo.principal)}\n- Daily Accrued Interest (${coInfo.days} days): +${formatUSD(coInfo.accruedInterest)}\n- Payoff Base Balance: ${formatUSD(bal)}\n`
-                : `- Current Balance: ${formatUSD(bal)}\n`;
-            document.getElementById('coModalPitchBox').value = `Dear ${acc.name},\n\nAs a valued Ascendant Holidays member in good standing (Contract ${acc.refNumber||acc.accountId}), you qualify for our Cash-Out Payoff Program with a ${disc}% promotional discount (${formatUSD(discDollar)} OFF)${disc===10&&!ok10?' (pending manager approval)':''}.\n\n${interestLine}- Promotional Discount (${disc}%): -${formatUSD(discDollar)}\n- Payoff Amount Today: ${formatUSD(payoff)}\n- Remaining Scheduled Payments (${left} x ${formatUSD(pmt)}): ${formatUSD(totFin)}\n- Total Savings: ${formatUSD(sav)}\n\nPlus complimentary travel certificates included with your payoff!`;
+            const refCode = acc.refNumber || acc.accountId || '';
+            document.getElementById('coModalPitchBox').value = `Dear Member(s): ${acc.name},
+
+You're currently on track to pay over ${formatUSD(totFin)} — but today, you have an opportunity to close everything for significantly less. ${refCode}
+
+🔹 Current Balance: ${formatUSD(bal)}
+
+🔹 Remaining Plan: ${left} payments × ${formatUSD(pmt)} = ${formatUSD(totFin)}
+
+🔹 Special Offer: Settle your account for just ${formatUSD(payoff)}
+
+🔹 Your Savings: ${formatUSD(sav)} in interest Plus Discount Applied.
+
+
+✅ Account paid in full
+
+✅ No more monthly payments
+
+🎁 Free 4-day / 3-night vacation certificate for two
+
+📩 Paid-in-full letter issued the same day
+
+
+This is a limited-time opportunity designed to help you resolve your account faster, save money, and eliminate future obligations.
+
+To move forward, simply reply to this email`;
         }
         function sendCoModalEmail() {
             if (!activeCoModalContract) return;
@@ -3177,7 +3547,7 @@
                 <td class="py-2.5 px-3 text-right font-mono font-semibold">${formatUSD(p.balance)}</td>
                 <td class="py-2.5 px-3">${getFollowupBadge(p.followupDate)}</td>
                 <td class="py-2.5 px-3"><input type="date" value="${escapeHTML(p.followupDate||'')}" onchange="updateCoProspectField(${p.id},'followupDate',this.value)" class="px-2 py-1 t-input border rounded-lg text-xs"></td>
-                <td class="py-2.5 px-3"><input type="text" value="${escapeHTML(p.note||'')}" onchange="updateCoProspectField(${p.id},'note',this.value)" class="w-full px-2 py-1 t-input border rounded-lg text-xs"></td>
+                <td class="py-2.5 px-3"><div class="flex items-center gap-1"><input type="text" value="${escapeHTML(p.note||'')}" onchange="updateCoProspectField(${p.id},'note',this.value)" placeholder="Sin nota..." class="w-full px-2 py-1 t-input border rounded-lg text-xs">${p.note ? `<button type="button" onclick="updateCoProspectField(${p.id},'note','')" title="Borrar nota" class="p-1 text-rose-500 hover:bg-rose-500/10 rounded-md shrink-0"><i class="fas fa-times text-[10px]"></i></button>` : ''}</div></td>
                 <td class="py-2.5 px-4 text-right whitespace-nowrap"><div class="inline-flex gap-2"><button onclick="openCoDetailModalForProspect(${p.id})" class="btn-ghost px-2 py-1 rounded-lg text-[11px]">Detalle</button><button onclick="removeCoProspect(${p.id})" class="text-rose-500 hover:underline text-[11px]">Quitar</button></div></td></tr>`).join('') : `<tr><td colspan="7" class="py-8 text-center t-text-muted">No hay prospectos CO en este filtro.</td></tr>`;
         }
         function updateCoProspectField(id, f, v) { const x = coProspectsList.find(p=>p.id===id); if(x){ x[f]=v; saveAllToStorage(); updateAgendaBadge(); renderCoProspectsTable(); } }
@@ -3800,15 +4170,91 @@
             const tbody = document.getElementById('importHistoryTableBody');
             if (tbody) {
                 tbody.innerHTML = importHistory.length
-                    ? importHistory.slice(0, 5).map((item, idx) => `
-                        <span title="${escapeHTML(item.fileName)} · ${escapeHTML(item.loadedAt)} · Curr: ${item.currentCount} / Delq: ${item.delinquentCount} · Cambios: ${item.balanceChangesCount || 0}"
-                              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border whitespace-nowrap text-[10px] ${idx === 0 ? 'badge-accent-soft font-semibold' : 't-subtle t-text-muted'}">
-                            <span>${idx === 0 ? '●' : `#${idx + 1}`}</span>
-                            <span class="max-w-[110px] truncate">${escapeHTML(item.fileName)}</span>
-                            <span class="opacity-75">(${item.totalAccounts})</span>
-                        </span>`).join('')
+                    ? importHistory.slice(0, 5).map((item, idx) => {
+                        if (!item.id) item.id = generateUniqueId() + idx;
+                        const isActive = currentFileMeta && (currentFileMeta.id ? currentFileMeta.id === item.id : idx === 0);
+                        return `<span class="inline-flex items-center rounded-lg border whitespace-nowrap text-[10px] overflow-hidden ${isActive ? 'badge-accent-soft font-semibold' : 't-subtle t-text-muted hover:opacity-90'}">
+                            <button type="button" onclick="switchToImportHistoryVersion(${item.id})"
+                                title="${isActive ? 'Cartera activa actual' : 'Clic para volver a esta cartera'} · ${escapeHTML(item.fileName)} (${escapeHTML(item.loadedAt)}) · Curr: ${item.currentCount} / Delq: ${item.delinquentCount}"
+                                class="inline-flex items-center gap-1 px-2 py-0.5 text-left cursor-pointer">
+                                <span>${isActive ? '●' : `#${idx + 1}`}</span>
+                                <span class="max-w-[110px] truncate">${escapeHTML(item.fileName)}</span>
+                                <span class="opacity-75">(${item.totalAccounts})</span>
+                            </button>
+                            <button type="button" onclick="removeImportHistoryVersion(event,${item.id})"
+                                title="Quitar esta cartera específica"
+                                class="px-1.5 py-0.5 hover:bg-rose-500/20 hover:text-rose-600 dark:hover:text-rose-400 border-l border-current/15 cursor-pointer">
+                                <i class="fas fa-times text-[8px]"></i>
+                            </button>
+                        </span>`;
+                    }).join('')
                     : `<span class="text-[10px] t-text-faint whitespace-nowrap">Sin historial aún</span>`;
             }
+        }
+
+        function switchToImportHistoryVersion(id) {
+            const idx = importHistory.findIndex(x => x.id === id);
+            if (idx < 0) return;
+            const target = importHistory[idx];
+            if (currentFileMeta && currentFileMeta.id === target.id) {
+                showToast(`Ya estás viendo "${target.fileName}".`, 'info');
+                return;
+            }
+            if (!Array.isArray(target.snapshotPortfolio)) {
+                showToast('Esta versión se cargó antes de activar copias por versión. Las nuevas cargas sí se podrán restaurar con 1 clic.', 'warning');
+                return;
+            }
+            captureUndoSnapshot();
+            if (currentFileMeta) {
+                previousFileMeta = { id: currentFileMeta.id, fileName: currentFileMeta.fileName, loadedAt: currentFileMeta.loadedAt, totalAccounts: currentFileMeta.totalAccounts };
+            }
+            portfolio = JSON.parse(JSON.stringify(target.snapshotPortfolio));
+            balanceChanges = Array.isArray(target.snapshotBalanceChanges) ? JSON.parse(JSON.stringify(target.snapshotBalanceChanges)) : [];
+            currentFileMeta = { id: target.id, fileName: target.fileName, fileSizeKB: target.fileSizeKB, loadedAt: target.loadedAt, loadedISO: target.loadedISO, totalAccounts: portfolio.length, currentCount: portfolio.filter(isAccountCurrent).length, delinquentCount: portfolio.length - portfolio.filter(isAccountCurrent).length, balanceChangesCount: balanceChanges.length };
+
+            // Mover la versión seleccionada al principio del historial
+            importHistory.splice(idx, 1);
+            importHistory.unshift(target);
+
+            saveAllToStorage();
+            refreshAllUI();
+            showToast(`Cartera cambiada a "${target.fileName}" (${portfolio.length} cuentas).`, 'success', true);
+        }
+
+        function removeImportHistoryVersion(e, id) {
+            if (e) e.stopPropagation();
+            const idx = importHistory.findIndex(x => x.id === id);
+            if (idx < 0) return;
+            const removed = importHistory[idx];
+            const wasActive = currentFileMeta && (currentFileMeta.id ? currentFileMeta.id === removed.id : idx === 0);
+
+            captureUndoSnapshot();
+            importHistory.splice(idx, 1);
+
+            if (wasActive) {
+                const fallback = importHistory.find(x => Array.isArray(x.snapshotPortfolio)) || importHistory[0] || null;
+                if (fallback && Array.isArray(fallback.snapshotPortfolio)) {
+                    portfolio = JSON.parse(JSON.stringify(fallback.snapshotPortfolio));
+                    balanceChanges = Array.isArray(fallback.snapshotBalanceChanges) ? JSON.parse(JSON.stringify(fallback.snapshotBalanceChanges)) : [];
+                    currentFileMeta = { id: fallback.id, fileName: fallback.fileName, fileSizeKB: fallback.fileSizeKB, loadedAt: fallback.loadedAt, loadedISO: fallback.loadedISO, totalAccounts: portfolio.length, currentCount: portfolio.filter(isAccountCurrent).length, delinquentCount: portfolio.length - portfolio.filter(isAccountCurrent).length, balanceChangesCount: balanceChanges.length };
+                    const nextPrev = importHistory[1] || null;
+                    previousFileMeta = nextPrev ? { id: nextPrev.id, fileName: nextPrev.fileName, loadedAt: nextPrev.loadedAt, totalAccounts: nextPrev.totalAccounts } : null;
+                    showToast(`Se quitó "${removed.fileName}" y se restauró la cartera anterior "${fallback.fileName}".`, 'success', true);
+                } else {
+                    portfolio = [];
+                    balanceChanges = [];
+                    currentFileMeta = null;
+                    previousFileMeta = null;
+                    showToast(`Se quitó "${removed.fileName}". Los demás módulos del CRM permanecen intactos.`, 'info', true);
+                }
+            } else {
+                const nextPrev = importHistory[1] || null;
+                previousFileMeta = nextPrev ? { id: nextPrev.id, fileName: nextPrev.fileName, loadedAt: nextPrev.loadedAt, totalAccounts: nextPrev.totalAccounts } : null;
+                showToast(`Se quitó "${removed.fileName}" del historial.`, 'info', true);
+            }
+
+            saveAllToStorage();
+            refreshAllUI();
         }
         function refreshAllUI() {
             try {
@@ -3866,27 +4312,27 @@
             detectedAgents = ['Sandy Gomez', 'Carlos Rivera', 'Daniela Cruz', 'Marco Polo'];
 
             portfolio = [
-                { uniqueKey:'vc-10421', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-88412', refNumber:'VC-10421', name:'Carlos Mendoza', phone:'+1 (305) 555-0142', email:'cmendoza@example.com', lang:'ES', dpd:8, agingBaseDate:today, lastDelinquentDpd:8, currentBalance:6420.50, prevBalance:6670.50, monthlyPayment:245.00, interestRate:17.9, paymentLeft:32, lateFee:0, crmStatus:'Pendiente', ptpDate:'', notes:`(Pendiente) Primer recordatorio enviado por correo — [${getShortTimestamp()}]`, isNew:false },
-                { uniqueKey:'vc-10588', portfolioName:'Concord', agent:'Carlos Rivera', accountId:'CC-44109', refNumber:'VC-10588', name:'Jennifer Brooks', phone:'+1 (407) 555-0198', email:'j.brooks@example.com', lang:'EN', dpd:22, agingBaseDate:today, lastDelinquentDpd:22, currentBalance:8150.00, monthlyPayment:310.00, interestRate:17.9, paymentLeft:34, lateFee:31.00, crmStatus:'Promesa de Pago', ptpDate:today, notes:`(Promesa de Pago) Prometió pagar cuota + late fee hoy antes de las 5pm — [${getShortTimestamp()}]`, isNew:false },
+                { uniqueKey:'vc-10421', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-88412', refNumber:'VC-10421', name:'Carlos Mendoza', phone:'+1 (305) 555-0142', email:'cmendoza@example.com', lang:'ES', dpd:8, agingBaseDate:today, lastDelinquentDpd:8, currentBalance:6420.50, prevBalance:6670.50, monthlyPayment:245.00, interestRate:17.5, paymentLeft:32, lateFee:0, crmStatus:'Pendiente', ptpDate:'', notes:`(Pendiente) Primer recordatorio enviado por correo — [${getShortTimestamp()}]`, isNew:false },
+                { uniqueKey:'vc-10588', portfolioName:'Concord', agent:'Carlos Rivera', accountId:'CC-44109', refNumber:'VC-10588', name:'Jennifer Brooks', phone:'+1 (407) 555-0198', email:'j.brooks@example.com', lang:'EN', dpd:22, agingBaseDate:today, lastDelinquentDpd:22, currentBalance:8150.00, monthlyPayment:310.00, interestRate:17.5, paymentLeft:34, lateFee:31.00, crmStatus:'Promesa de Pago', ptpDate:today, notes:`(Promesa de Pago) Prometió pagar cuota + late fee hoy antes de las 5pm — [${getShortTimestamp()}]`, isNew:false },
                 { uniqueKey:'vc-10892', portfolioName:'Monterey', agent:'Daniela Cruz', accountId:'MT-20934', refNumber:'VC-10892', name:'Roberto Silva', phone:'+1 (786) 555-0174', email:'rsilva.travel@example.com', lang:'ES', dpd:46, agingBaseDate:today, lastDelinquentDpd:46, currentBalance:9840.00, monthlyPayment:340.00, interestRate:18.5, paymentLeft:38, lateFee:34.00, crmStatus:'Contactado', ptpDate:d(2), notes:`(Contactado) Se explicó regla >30d: mínimo 1 cuota + 1 late fee ($374.00) — [${getShortTimestamp()}]`, isNew:false },
-                { uniqueKey:'vc-11205', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-90122', refNumber:'VC-11205', name:'Amanda Thornton', phone:'+1 (214) 555-0163', email:'athornton@example.com', lang:'EN', dpd:74, agingBaseDate:today, lastDelinquentDpd:74, currentBalance:11290.00, monthlyPayment:385.00, interestRate:17.9, paymentLeft:41, lateFee:38.50, crmStatus:'En Disputa', ptpDate:d(-2), notes:`(En Disputa) Solicita revisión de cancelación por tema financiero — [${getShortTimestamp()}]`, isNew:false },
-                { uniqueKey:'vc-11540', portfolioName:'Concord', agent:'Marco Polo', accountId:'CC-51903', refNumber:'VC-11540', name:'Miguel Ángel Torres', phone:'+1 (954) 555-0115', email:'matorres@example.com', lang:'ES', dpd:108, agingBaseDate:today, lastDelinquentDpd:108, currentBalance:7320.00, monthlyPayment:275.00, interestRate:17.9, paymentLeft:36, lateFee:27.50, crmStatus:'No Contesta', ptpDate:'', notes:`(No Contesta) Se dejó voicemail y correo de seguimiento — [${getShortTimestamp()}]`, isNew:false },
+                { uniqueKey:'vc-11205', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-90122', refNumber:'VC-11205', name:'Amanda Thornton', phone:'+1 (214) 555-0163', email:'athornton@example.com', lang:'EN', dpd:74, agingBaseDate:today, lastDelinquentDpd:74, currentBalance:11290.00, monthlyPayment:385.00, interestRate:17.5, paymentLeft:41, lateFee:38.50, crmStatus:'En Disputa', ptpDate:d(-2), notes:`(En Disputa) Solicita revisión de cancelación por tema financiero — [${getShortTimestamp()}]`, isNew:false },
+                { uniqueKey:'vc-11540', portfolioName:'Concord', agent:'Marco Polo', accountId:'CC-51903', refNumber:'VC-11540', name:'Miguel Ángel Torres', phone:'+1 (954) 555-0115', email:'matorres@example.com', lang:'ES', dpd:108, agingBaseDate:today, lastDelinquentDpd:108, currentBalance:7320.00, monthlyPayment:275.00, interestRate:17.5, paymentLeft:36, lateFee:27.50, crmStatus:'No Contesta', ptpDate:'', notes:`(No Contesta) Se dejó voicemail y correo de seguimiento — [${getShortTimestamp()}]`, isNew:false },
 
-                { uniqueKey:'vc-20101', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-71001', refNumber:'VC-20101', name:'Sarah Jenkins', phone:'+1 (312) 555-0181', email:'sjenkins@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:7450.00, monthlyPayment:290.00, interestRate:17.9, paymentLeft:32, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Interesada en oferta Cash-Out 8% con certificado.', isNew:false, coDiscount:8 },
-                { uniqueKey:'vc-20144', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-71044', refNumber:'VC-20144', name:'Luis Fernando Castillo', phone:'+1 (305) 555-0129', email:'lcastillo@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:5600.00, monthlyPayment:230.00, interestRate:17.9, paymentLeft:29, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Cuenta al día con reserva próxima.', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20101', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-71001', refNumber:'VC-20101', name:'Sarah Jenkins', phone:'+1 (312) 555-0181', email:'sjenkins@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:7450.00, monthlyPayment:290.00, interestRate:17.5, paymentLeft:32, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Interesada en oferta Cash-Out 8% con certificado.', isNew:false, coDiscount:8 },
+                { uniqueKey:'vc-20144', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-71044', refNumber:'VC-20144', name:'Luis Fernando Castillo', phone:'+1 (305) 555-0129', email:'lcastillo@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:5600.00, monthlyPayment:230.00, interestRate:17.5, paymentLeft:29, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Cuenta al día con reserva próxima.', isNew:false, coDiscount:5 },
                 { uniqueKey:'vc-20219', portfolioName:'Equiant', agent:'Carlos Rivera', accountId:'EQ-71119', refNumber:'VC-20219', name:'Patricia Gómez', phone:'+1 (407) 555-0156', email:'pgomez@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:4180.00, monthlyPayment:195.00, interestRate:16.9, paymentLeft:25, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20302', portfolioName:'Equiant', agent:'Daniela Cruz', accountId:'EQ-71202', refNumber:'VC-20302', name:'David Miller', phone:'+1 (615) 555-0133', email:'dmiller@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:12500.00, monthlyPayment:420.00, interestRate:17.9, paymentLeft:40, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Candidato fuerte a liquidación total con Vista Cay.', isNew:false, coDiscount:10, co10Approved:true },
-                { uniqueKey:'vc-20388', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-71288', refNumber:'VC-20388', name:'Elena Morales', phone:'+1 (786) 555-0190', email:'emorales@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:18, currentBalance:3890.00, monthlyPayment:180.00, interestRate:17.9, paymentLeft:26, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Recuperada esta semana.', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20415', portfolioName:'Concord', agent:'Carlos Rivera', accountId:'CC-32015', refNumber:'VC-20415', name:'Michael Vance', phone:'+1 (512) 555-0177', email:'mvance@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:6250.00, monthlyPayment:260.00, interestRate:17.9, paymentLeft:30, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20490', portfolioName:'Concord', agent:'Daniela Cruz', accountId:'CC-32090', refNumber:'VC-20490', name:'Valeria Herrera', phone:'+1 (305) 555-0166', email:'vherrera@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:5320.00, monthlyPayment:215.00, interestRate:17.9, paymentLeft:31, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Pidió cotización de abono a principal.', isNew:false, coDiscount:8 },
-                { uniqueKey:'vc-20531', portfolioName:'Concord', agent:'Marco Polo', accountId:'CC-32131', refNumber:'VC-20531', name:'Christopher Hall', phone:'+1 (704) 555-0148', email:'chall@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:8900.00, monthlyPayment:330.00, interestRate:17.9, paymentLeft:35, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20302', portfolioName:'Equiant', agent:'Daniela Cruz', accountId:'EQ-71202', refNumber:'VC-20302', name:'David Miller', phone:'+1 (615) 555-0133', email:'dmiller@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:12500.00, monthlyPayment:420.00, interestRate:17.5, paymentLeft:40, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Candidato fuerte a liquidación total con Vista Cay.', isNew:false, coDiscount:10, co10Approved:true },
+                { uniqueKey:'vc-20388', portfolioName:'Equiant', agent:'Sandy Gomez', accountId:'EQ-71288', refNumber:'VC-20388', name:'Elena Morales', phone:'+1 (786) 555-0190', email:'emorales@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:18, currentBalance:3890.00, monthlyPayment:180.00, interestRate:17.5, paymentLeft:26, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Recuperada esta semana.', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20415', portfolioName:'Concord', agent:'Carlos Rivera', accountId:'CC-32015', refNumber:'VC-20415', name:'Michael Vance', phone:'+1 (512) 555-0177', email:'mvance@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:6250.00, monthlyPayment:260.00, interestRate:17.5, paymentLeft:30, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20490', portfolioName:'Concord', agent:'Daniela Cruz', accountId:'CC-32090', refNumber:'VC-20490', name:'Valeria Herrera', phone:'+1 (305) 555-0166', email:'vherrera@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:5320.00, monthlyPayment:215.00, interestRate:17.5, paymentLeft:31, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Pidió cotización de abono a principal.', isNew:false, coDiscount:8 },
+                { uniqueKey:'vc-20531', portfolioName:'Concord', agent:'Marco Polo', accountId:'CC-32131', refNumber:'VC-20531', name:'Christopher Hall', phone:'+1 (704) 555-0148', email:'chall@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:8900.00, monthlyPayment:330.00, interestRate:17.5, paymentLeft:35, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
                 { uniqueKey:'vc-20612', portfolioName:'Concord', agent:'Sandy Gomez', accountId:'CC-32212', refNumber:'VC-20612', name:'Sofía Navarro', phone:'+1 (954) 555-0184', email:'snavarro@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:4650.00, monthlyPayment:205.00, interestRate:16.9, paymentLeft:27, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20704', portfolioName:'Concord', agent:'Carlos Rivera', accountId:'CC-32304', refNumber:'VC-20704', name:'Brian Cooper', phone:'+1 (404) 555-0121', email:'bcooper@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:6780.00, monthlyPayment:270.00, interestRate:17.9, paymentLeft:31, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20704', portfolioName:'Concord', agent:'Carlos Rivera', accountId:'CC-32304', refNumber:'VC-20704', name:'Brian Cooper', phone:'+1 (404) 555-0121', email:'bcooper@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:6780.00, monthlyPayment:270.00, interestRate:17.5, paymentLeft:31, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
                 { uniqueKey:'vc-20811', portfolioName:'Monterey', agent:'Daniela Cruz', accountId:'MT-15011', refNumber:'VC-20811', name:'Andrés Ramírez', phone:'+1 (786) 555-0139', email:'aramirez@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:9120.00, monthlyPayment:345.00, interestRate:18.5, paymentLeft:36, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:8 },
-                { uniqueKey:'vc-20855', portfolioName:'Monterey', agent:'Marco Polo', accountId:'MT-15055', refNumber:'VC-20855', name:'Rachel Adams', phone:'+1 (602) 555-0192', email:'radams@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:5150.00, monthlyPayment:225.00, interestRate:17.9, paymentLeft:28, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20903', portfolioName:'Monterey', agent:'Sandy Gomez', accountId:'MT-15103', refNumber:'VC-20903', name:'Jorge Delgado', phone:'+1 (305) 555-0170', email:'jdelgado@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:3740.00, monthlyPayment:175.00, interestRate:17.9, paymentLeft:25, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20948', portfolioName:'Monterey', agent:'Carlos Rivera', accountId:'MT-15148', refNumber:'VC-20948', name:'Kimberly Wright', phone:'+1 (813) 555-0118', email:'kwright@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:7850.00, monthlyPayment:295.00, interestRate:17.9, paymentLeft:34, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
-                { uniqueKey:'vc-20999', portfolioName:'Monterey', agent:'Daniela Cruz', accountId:'MT-15199', refNumber:'VC-20999', name:'Diego Vargas', phone:'+1 (407) 555-0161', email:'dvargas@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:35, currentBalance:5980.00, monthlyPayment:250.00, interestRate:17.9, paymentLeft:29, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Ajuste aplicado el mes pasado.', isNew:false, coDiscount:5 }
+                { uniqueKey:'vc-20855', portfolioName:'Monterey', agent:'Marco Polo', accountId:'MT-15055', refNumber:'VC-20855', name:'Rachel Adams', phone:'+1 (602) 555-0192', email:'radams@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:5150.00, monthlyPayment:225.00, interestRate:17.5, paymentLeft:28, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20903', portfolioName:'Monterey', agent:'Sandy Gomez', accountId:'MT-15103', refNumber:'VC-20903', name:'Jorge Delgado', phone:'+1 (305) 555-0170', email:'jdelgado@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:3740.00, monthlyPayment:175.00, interestRate:17.5, paymentLeft:25, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20948', portfolioName:'Monterey', agent:'Carlos Rivera', accountId:'MT-15148', refNumber:'VC-20948', name:'Kimberly Wright', phone:'+1 (813) 555-0118', email:'kwright@example.com', lang:'EN', dpd:0, agingBaseDate:today, lastDelinquentDpd:0, currentBalance:7850.00, monthlyPayment:295.00, interestRate:17.5, paymentLeft:34, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'', isNew:false, coDiscount:5 },
+                { uniqueKey:'vc-20999', portfolioName:'Monterey', agent:'Daniela Cruz', accountId:'MT-15199', refNumber:'VC-20999', name:'Diego Vargas', phone:'+1 (407) 555-0161', email:'dvargas@example.com', lang:'ES', dpd:0, agingBaseDate:today, lastDelinquentDpd:35, currentBalance:5980.00, monthlyPayment:250.00, interestRate:17.5, paymentLeft:29, lateFee:0, crmStatus:'Al Día / Pagado', ptpDate:'', notes:'Ajuste aplicado el mes pasado.', isNew:false, coDiscount:5 }
             ];
 
             balanceChanges = [
