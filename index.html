@@ -993,12 +993,20 @@
                 <h3 class="text-xs font-semibold t-text-main">Registrar Gestión y Promesa de Pago</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-medium t-text-muted mb-1"><i class="fas fa-phone text-[10px] mr-1"></i>Teléfono</label>
+                        <label class="block text-[11px] font-medium t-text-muted mb-1"><i class="fas fa-phone text-[10px] mr-1"></i>Teléfono 1</label>
                         <input type="text" id="drawerPhoneInput" oninput="syncDrawerContactPreview()" placeholder="Ej: +1 (305) 555-0142" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-mono outline-none">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-medium t-text-muted mb-1"><i class="fas fa-envelope text-[10px] mr-1"></i>Correo Electrónico</label>
-                        <input type="email" id="drawerEmailInput" oninput="syncDrawerContactPreview()" placeholder="correo@cliente.com" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none">
+                        <label class="block text-[11px] font-medium t-text-muted mb-1"><i class="fas fa-phone text-[10px] mr-1"></i>Teléfono 2</label>
+                        <input type="text" id="drawerPhoneInput2" oninput="syncDrawerContactPreview()" placeholder="Teléfono secundario..." class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-mono outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium t-text-muted mb-1"><i class="fas fa-envelope text-[10px] mr-1"></i>Correo 1</label>
+                        <input type="email" id="drawerEmailInput" oninput="syncDrawerContactPreview()" placeholder="correo1@cliente.com" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium t-text-muted mb-1"><i class="fas fa-envelope text-[10px] mr-1"></i>Correo 2</label>
+                        <input type="email" id="drawerEmailInput2" oninput="syncDrawerContactPreview()" placeholder="correo2@cliente.com" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1122,12 +1130,46 @@
                 if (!ok && navigator.clipboard?.writeText) navigator.clipboard.writeText(t).catch(()=>{});
             } catch(e){}
         }
+        function mergeUniqueEmails(...values) {
+            const seen = new Set(), list = [];
+            values.forEach(val => {
+                if (!val) return;
+                String(val).split(/[,;\s\/]+/).forEach(part => {
+                    const clean = part.trim();
+                    const key = clean.toLowerCase();
+                    if (clean && clean.includes('@') && !seen.has(key)) {
+                        seen.add(key);
+                        list.push(clean);
+                    }
+                });
+            });
+            return list.join(', ');
+        }
+
+        function mergeUniquePhones(...values) {
+            const seen = new Set(), list = [];
+            values.forEach(val => {
+                if (!val) return;
+                String(val).split(/[\/;|]+/).forEach(part => {
+                    const clean = part.trim();
+                    const digits = clean.replace(/\D/g, '');
+                    if (clean && digits.length >= 7 && !seen.has(digits)) {
+                        seen.add(digits);
+                        list.push(clean);
+                    }
+                });
+            });
+            return list.join(' / ');
+        }
+
         function triggerSafeMailto(email, subject, body) {
             try {
-                if (!email) { copyTextFallback(`${subject}\n\n${body}`); showToast('Sin correo; plantilla copiada al portapapeles.', 'warning'); return; }
-                const a = document.createElement('a'); a.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                const emailList = mergeUniqueEmails(email).split(', ').filter(Boolean);
+                if (!emailList.length) { copyTextFallback(`${subject}\n\n${body}`); showToast('Sin correo; plantilla copiada al portapapeles.', 'warning'); return; }
+                const toField = emailList.map(e => encodeURIComponent(e)).join(',');
+                const a = document.createElement('a'); a.href = `mailto:${toField}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                 a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 150);
-                copyTextFallback(body); showToast(`Abriendo correo para ${email}.`, 'success');
+                copyTextFallback(body); showToast(`Abriendo correo para ${emailList.join(', ')}.`, 'success');
             } catch(e) { copyTextFallback(`${subject}\n\n${body}`); showToast('Correo copiado al portapapeles.', 'info'); }
         }
 
@@ -2138,8 +2180,10 @@
                 name: find(['name','full name','client name','member name','nombre'], ['full name','client','member','nombre']),
                 firstName: find(['first name','firstname'], ['first name']), lastName: find(['last name','lastname'], ['last name']),
                 balance: find(['current balance','curr balance','principal balance','balance','saldo'], ['current bal','balance','saldo']),
-                phone: find(['phone','phone number','cell','mobile','telefono'], ['phone','tel','cell']),
-                email: find(['email','emails','e-mail','correo'], ['email','correo']),
+                phone: find(['phone','phone 1','phone1','phone number','cell','mobile','telefono'], ['phone','tel','cell','mobile','home','work']),
+                phoneCols: nh.filter(i => ['phone','tel','cell','mobile','movil','home','work','contacto'].some(k => i.norm.includes(k)) && !['email','correo','address','direccion','state','city','zip'].some(ex => i.norm.includes(ex))).map(i => i.raw),
+                email: find(['email','email 1','email1','emails','e-mail','correo'], ['email','e-mail','mail','correo']),
+                emailCols: nh.filter(i => ['email','e-mail','mail','correo'].some(k => i.norm.includes(k))).map(i => i.raw),
                 monthlyPayment: find(['monthly payment','payment amount','monthly pmt','pmt','cuota'], ['payment','monthly','pmt']),
                 interestRate: find(['intereses','interest','interest rate','apr','rate'], ['interes','interest','rate']),
                 paymentLeft: find(['payment left','payments left','remaining payments','cuotas restantes'], ['payment left','payments left','remaining']),
@@ -2178,7 +2222,8 @@
                     uniqueKey: refNumber ? normalizeText(refNumber) : `${normalizeText(sheetName)}::${normalizeText(accountId||fullName)}::${idx}`,
                     portfolioName: sheetName, accountId: accountId || refNumber || `ROW-${idx+1}`, refNumber: refNumber || '',
                     name: fullName || 'Sin Nombre', agent: map.collector ? String(row[map.collector]||'').trim() : '',
-                    phone: map.phone ? String(row[map.phone]||'').trim() : '', email: map.email ? String(row[map.email]||'').trim() : '',
+                    phone: mergeUniquePhones(...(map.phoneCols?.length ? map.phoneCols.map(c => row[c]) : [map.phone ? row[map.phone] : ''])),
+                    email: mergeUniqueEmails(...(map.emailCols?.length ? map.emailCols.map(c => row[c]) : [map.email ? row[map.email] : ''])),
                     lang: '', nextDue, dpd, agingBaseDate: getTodayISO(), lastDelinquentDpd: dpd > 0 ? dpd : 0, markedCurrentDate: dpd <= 0 ? getTodayISO() : '',
                     currentBalance: map.balance ? parseCurrency(row[map.balance]) : 0, prevBalance: undefined,
                     monthlyPayment: pmt, interestRate: map.interestRate ? normalizeInterestRate(row[map.interestRate], 17.5) : 17.5,
@@ -2312,7 +2357,14 @@
                             rows.forEach(row => {
                                 const ref = extractVcRefFromRow(row, map) || (map.accountId ? String(row[map.accountId]||'').trim() : ''); if (!ref) return;
                                 const k = normalizeText(ref), prev = csvMap.get(k) || {};
-                                csvMap.set(k, { email:(map.email?String(row[map.email]||'').trim():'')||prev.email||'', phone:(map.phone?String(row[map.phone]||'').trim():'')||prev.phone||'', nextDue:(map.nextDue?parseDateToISO(row[map.nextDue]):'')||prev.nextDue||'', monthlyPayment:(map.monthlyPayment?parseCurrency(row[map.monthlyPayment]):0)||prev.monthlyPayment||0, interestRate:(map.interestRate?parseCurrency(row[map.interestRate]):0)||prev.interestRate||0, paymentLeft:(map.paymentLeft?parseInt(parseCurrency(row[map.paymentLeft]),10):0)||prev.paymentLeft||0, lang:fl||prev.lang||'' });
+                                const allRowEmailsFound = [];
+                                Object.values(row).forEach(cellVal => {
+                                    const matches = String(cellVal || '').match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g);
+                                    if (matches) allRowEmailsFound.push(...matches);
+                                });
+                                const rowEmails = mergeUniqueEmails(...allRowEmailsFound, ...(map.emailCols?.length ? map.emailCols.map(c => row[c]) : [map.email ? row[map.email] : '']));
+                                const rowPhones = mergeUniquePhones(...(map.phoneCols?.length ? map.phoneCols.map(c => row[c]) : [map.phone ? row[map.phone] : '']));
+                                csvMap.set(k, { email: mergeUniqueEmails(prev.email, rowEmails), phone: mergeUniquePhones(prev.phone, rowPhones), nextDue:(map.nextDue?parseDateToISO(row[map.nextDue]):'')||prev.nextDue||'', monthlyPayment:(map.monthlyPayment?parseCurrency(row[map.monthlyPayment]):0)||prev.monthlyPayment||0, interestRate:(map.interestRate?normalizeInterestRate(row[map.interestRate], 0):0)||prev.interestRate||0, paymentLeft:(map.paymentLeft?parseInt(parseCurrency(row[map.paymentLeft]),10):0)||prev.paymentLeft||0, lang:fl||prev.lang||'' });
                             });
                         });
                     } catch(err){} res();	
@@ -2323,7 +2375,7 @@
             let matched = 0;
             portfolio.forEach(a => {
                 const f = csvMap.get(normalizeText(a.refNumber)) || csvMap.get(normalizeText(a.accountId));
-                if (f) { if(f.email) a.email=f.email; if(f.phone) a.phone=f.phone; if(f.nextDue) a.nextDue=f.nextDue; if(f.monthlyPayment) a.monthlyPayment=f.monthlyPayment; if(f.interestRate) a.interestRate=f.interestRate; if(f.paymentLeft) a.paymentLeft=f.paymentLeft; if(f.lang) a.lang=f.lang; matched++; }
+                if (f) { if(f.email) a.email=mergeUniqueEmails(a.email, f.email); if(f.phone) a.phone=mergeUniquePhones(a.phone, f.phone); if(f.nextDue) a.nextDue=f.nextDue; if(f.monthlyPayment) a.monthlyPayment=f.monthlyPayment; if(f.interestRate) a.interestRate=f.interestRate; if(f.paymentLeft) a.paymentLeft=f.paymentLeft; if(f.lang) a.lang=f.lang; matched++; }
             });
             saveAllToStorage(); closeDataSourcesModal(); refreshAllUI(); showToast(`CSV vinculado: ${matched} contratos enriquecidos.`, 'success'); event.target.value = '';
         }
@@ -2654,7 +2706,19 @@
                         </div>
                         ${alerts.length?`<div class="flex flex-wrap gap-1 mt-1.5">${alerts.map(al=>`<button type="button" onclick="jumpToCrossAlert('${al.targetSection}','${al.subTab||''}')" class="inline-flex items-center gap-1 px-1.5 rounded text-[9px] font-semibold border ${al.cls}"><i class="fas ${al.icon} text-[8px]"></i>${escapeHTML(al.label)}</button>`).join('')}</div>`:''}
                     </td>
-                    <td class="py-2.5 px-2.5 max-w-[180px]"><div class="truncate text-[11px]">${acc.email?escapeHTML(acc.email):'<span class="t-text-faint">Sin correo</span>'}</div><div class="text-[11px] font-mono t-text-muted">${acc.phone?escapeHTML(acc.phone):'Sin tel.'}</div></td>
+                    <td class="py-2.5 px-2.5 max-w-[210px]">
+                        ${(() => {
+                            const emails = mergeUniqueEmails(acc.email).split(', ').filter(Boolean);
+                            const phones = mergeUniquePhones(acc.phone).split(' / ').filter(Boolean);
+                            const emailHtml = emails.length
+                                ? emails.map(em => `<div class="truncate text-[11px]" title="${escapeHTML(em)}">${escapeHTML(em)}</div>`).join('')
+                                : '<div class="text-[11px] t-text-faint">Sin correo</div>';
+                            const phoneHtml = phones.length
+                                ? phones.map(ph => `<div class="text-[11px] font-mono t-text-muted truncate" title="${escapeHTML(ph)}">${escapeHTML(ph)}</div>`).join('')
+                                : '<div class="text-[11px] font-mono t-text-faint">Sin tel.</div>';
+                            return emailHtml + phoneHtml;
+                        })()}
+                    </td>
                     <td class="py-2.5 px-2.5 font-mono font-semibold">${formatUSD(acc.currentBalance)}</td>
                     <td class="py-2.5 px-2.5 font-mono font-semibold ${dpd>60?'text-rose-500':(dpd>0?'':'text-emerald-500')}">${dpd}d</td>
                     <td class="py-2.5 px-2.5"><span class="inline-flex items-center gap-1.5 text-[11px]"><span class="w-1.5 h-1.5 rounded-full ${bucket.dot}"></span>${bucket.label}</span></td>
@@ -2839,12 +2903,18 @@
             document.getElementById('drawerBucketBadge').innerText = getAgingBucket(dpd).label;
             document.getElementById('drawerClientName').innerText = acc.name;
             document.getElementById('drawerCurrentBalance').innerText = formatUSD(acc.currentBalance);
-            document.getElementById('drawerPhoneText').innerText = acc.phone || 'Sin teléfono';
-            document.getElementById('drawerEmailText').innerText = acc.email || 'Sin correo';
+            const phonesArr = mergeUniquePhones(acc.phone).split(' / ').filter(Boolean);
+            const emailsArr = mergeUniqueEmails(acc.email).split(', ').filter(Boolean);
+            document.getElementById('drawerPhoneText').innerText = phonesArr.length ? phonesArr.join(' / ') : 'Sin teléfono';
+            document.getElementById('drawerEmailText').innerText = emailsArr.length ? emailsArr.join(', ') : 'Sin correo';
             const phoneInp = document.getElementById('drawerPhoneInput');
+            const phoneInp2 = document.getElementById('drawerPhoneInput2');
             const emailInp = document.getElementById('drawerEmailInput');
-            if (phoneInp) phoneInp.value = acc.phone || '';
-            if (emailInp) emailInp.value = acc.email || '';
+            const emailInp2 = document.getElementById('drawerEmailInput2');
+            if (phoneInp) phoneInp.value = phonesArr[0] || '';
+            if (phoneInp2) phoneInp2.value = phonesArr[1] || '';
+            if (emailInp) emailInp.value = emailsArr[0] || '';
+            if (emailInp2) emailInp2.value = emailsArr[1] || '';
             document.getElementById('drawerMonthlyPmt').value = acc.monthlyPayment || '';
             document.getElementById('drawerLateFee').value = getDynamicLateFee(dpd, acc.monthlyPayment).toFixed(2);
             document.getElementById('drawerStatusSelect').value = acc.crmStatus || 'Pendiente';
@@ -2859,7 +2929,8 @@
                 if (alerts.length) { cl.innerHTML = alerts.map(al => `<button type="button" onclick="jumpToCrossAlert('${al.targetSection}','${al.subTab||''}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${al.cls}"><i class="fas ${al.icon} text-[10px]"></i><span>${escapeHTML(al.label)}</span><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-70"></i></button>`).join(''); cb.classList.remove('hidden'); }
                 else cb.classList.add('hidden');
             }
-            const ph = String(acc.phone||'').replace(/[^\d+]/g,''); document.getElementById('drawerCallBtn').href = ph ? `tel:${ph}` : '#';
+            const firstPhone = String(acc.phone||'').split(/[\/;|,]+/)[0] || '';
+            const ph = firstPhone.replace(/[^\d+]/g,''); document.getElementById('drawerCallBtn').href = ph ? `tel:${ph}` : '#';
             scriptLang = acc.lang === 'ES' ? 'ES' : 'EN'; recalcDrawerEligibility(true); renderDrawerCoQuickView(acc, acc.coDiscount === 8 ? 8 : 5); setScriptLang(scriptLang);
 
             const ov = document.getElementById('drawerOverlay'), dr = document.getElementById('clientDrawer');
@@ -3059,11 +3130,15 @@
             generateDrawerScript();
         }
         function syncDrawerContactPreview() {
-            const phoneVal = (document.getElementById('drawerPhoneInput')?.value || '').trim();
-            const emailVal = (document.getElementById('drawerEmailInput')?.value || '').trim();
-            document.getElementById('drawerPhoneText').innerText = phoneVal || 'Sin teléfono';
-            document.getElementById('drawerEmailText').innerText = emailVal || 'Sin correo';
-            const phClean = phoneVal.replace(/[^\d+]/g, '');
+            const p1 = (document.getElementById('drawerPhoneInput')?.value || '').trim();
+            const p2 = (document.getElementById('drawerPhoneInput2')?.value || '').trim();
+            const e1 = (document.getElementById('drawerEmailInput')?.value || '').trim();
+            const e2 = (document.getElementById('drawerEmailInput2')?.value || '').trim();
+            const combinedPhone = mergeUniquePhones(p1, p2) || [p1, p2].filter(Boolean).join(' / ');
+            const combinedEmail = mergeUniqueEmails(e1, e2) || [e1, e2].filter(Boolean).join(', ');
+            document.getElementById('drawerPhoneText').innerText = combinedPhone || 'Sin teléfono';
+            document.getElementById('drawerEmailText').innerText = combinedEmail || 'Sin correo';
+            const phClean = (p1 || p2).replace(/[^\d+]/g, '');
             const callBtn = document.getElementById('drawerCallBtn');
             if (callBtn) callBtn.href = phClean ? `tel:${phClean}` : '#';
         }
@@ -3239,7 +3314,9 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             const tpl = buildAgingEmailTemplate(acc, dpd, pmt, fee, scriptLang);
             document.getElementById('drawerScriptBox').value = tpl.body;
             document.getElementById('drawerEmailBtn').onclick = () => {
-                const liveEmail = (document.getElementById('drawerEmailInput')?.value || acc.email || '').trim();
+                const e1 = (document.getElementById('drawerEmailInput')?.value || '').trim();
+                const e2 = (document.getElementById('drawerEmailInput2')?.value || '').trim();
+                const liveEmail = mergeUniqueEmails(e1, e2) || acc.email || '';
                 triggerSafeMailto(liveEmail, tpl.subject, document.getElementById('drawerScriptBox').value);
             };
         }
@@ -3251,10 +3328,12 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             const st = document.getElementById('drawerStatusSelect').value;
             let dpd = parseInt(document.getElementById('drawerAgingInput').value,10)||0;
             if (st === 'Al Día / Pagado' || st === 'Ajuste Pre-Aprobado') { dpd = 0; acc.markedCurrentDate = getTodayISO(); } else { acc.markedCurrentDate = ''; }
-            const phoneInp = document.getElementById('drawerPhoneInput');
-            const emailInp = document.getElementById('drawerEmailInput');
-            if (phoneInp) acc.phone = phoneInp.value.trim();
-            if (emailInp) acc.email = emailInp.value.trim();
+            const p1 = (document.getElementById('drawerPhoneInput')?.value || '').trim();
+            const p2 = (document.getElementById('drawerPhoneInput2')?.value || '').trim();
+            const e1 = (document.getElementById('drawerEmailInput')?.value || '').trim();
+            const e2 = (document.getElementById('drawerEmailInput2')?.value || '').trim();
+            acc.phone = mergeUniquePhones(p1, p2) || [p1, p2].filter(Boolean).join(' / ');
+            acc.email = mergeUniqueEmails(e1, e2) || [e1, e2].filter(Boolean).join(', ');
             acc.crmStatus = st; acc.dpd = dpd; acc.agingBaseDate = getTodayISO(); acc.ptpDate = document.getElementById('drawerPtpDate').value || '';
             acc.monthlyPayment = parseFloat(document.getElementById('drawerMonthlyPmt').value)||0; acc.lateFee = parseFloat(document.getElementById('drawerLateFee').value)||0;
             const note = (document.getElementById('drawerNewNote')?.value || '').trim();
