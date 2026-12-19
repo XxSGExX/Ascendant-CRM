@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ascendant Holidays | CRM Centralizado Multi-Agente</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E293B'/%3E%3Cpath d='M7.5 22.5L16 8.5L24.5 22.5' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 18L16 12.2L20.5 18' fill='none' stroke='%23FFFFFF' stroke-opacity='0.65' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F6E3C5'/%3E%3Cstop offset='55%25' stop-color='%23D6A463'/%3E%3Cstop offset='100%25' stop-color='%239C652B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%235C1916'/%3E%3Cpath d='M5.5 21.5C10.5 16.5 14 7.5 18.5 7.5C21.5 7.5 22.5 11.5 23.5 14.5' fill='none' stroke='url(%23g)' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M8.5 19.5C13.5 16.5 21 16.5 24 21.5C25.2 23.5 23.8 26 22 25.2C20.5 24.5 19.5 21.8 18.5 19.5' fill='none' stroke='url(%23g)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
@@ -33,7 +33,10 @@
         [data-theme="light"][data-accent="indigo"] { --bg-app: #F3F2FC; --bg-subtle: #E8E7FA; --border-color: #D6D4F6; --accent: #4F46E5; --accent-hover: #4338CA; --accent-fg: #FFFFFF; --accent-soft: #E0E7FF; --accent-soft-fg: #3730A3; --accent-border: #818CF8; --accent-glow: rgba(79,70,229,0.28); --nav-active-bg: #4F46E5; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
         [data-theme="light"][data-accent="emerald"] { --bg-app: #F0F9F4; --bg-subtle: #E2F5EB; --border-color: #C7EBD9; --accent: #059669; --accent-hover: #047857; --accent-fg: #FFFFFF; --accent-soft: #D1FAE5; --accent-soft-fg: #065F46; --accent-border: #34D399; --accent-glow: rgba(5,150,105,0.28); --nav-active-bg: #059669; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
         [data-theme="light"][data-accent="amber"] { --bg-app: #FBF8F1; --bg-subtle: #F7EEDB; --border-color: #EDD9B4; --accent: #D97706; --accent-hover: #B45309; --accent-fg: #FFFFFF; --accent-soft: #FEF3C7; --accent-soft-fg: #92400E; --accent-border: #F59E0B; --accent-glow: rgba(217,119,6,0.28); --nav-active-bg: #D97706; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
-        [data-theme="light"][data-accent="rose"] { --bg-app: #FBF2F4; --bg-subtle: #F8E3E8; --border-color: #F0C9D2; --accent: #E11D48; --accent-hover: #BE123C; --accent-fg: #FFFFFF; --accent-soft: #FFE4E6; --accent-soft-fg: #9F1239; --accent-border: #FB7185; --accent-glow: rgba(225,29,72,0.28); --nav-active-bg: #E11D48; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
+        [data-theme="light"][data-accent="rose"] { --bg-app: #FAF7F4; --bg-subtle: #F3EBE4; --border-color: #E5D6C8; --accent: #6B1E1A; --accent-hover: #521512; --accent-fg: #FFFFFF; --accent-soft: #F7ECE6; --accent-soft-fg: #6B1E1A; --accent-border: #D6B28A; --accent-glow: rgba(107,30,26,0.24); --nav-active-bg: #6B1E1A; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.22); }
+        .brand-logo-wrap { display: inline-flex; align-items: center; background: transparent; border: none; padding: 0; }
+        .brand-logo-img { height: 36px; width: auto; object-fit: contain; object-position: left center; clip-path: inset(0 8px 0 0); display: block; mix-blend-mode: multiply; }
+        [data-theme="dark"] .brand-logo-img { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) brightness(1.18) contrast(1.06); }
         [data-theme="dark"][data-accent="carbon"] { --accent: #0A84FF; --accent-hover: #3399FF; --accent-fg: #FFFFFF; --accent-soft: rgba(10,132,255,0.20); --accent-soft-fg: #7CC4FF; --accent-border: rgba(10,132,255,0.52); --accent-glow: rgba(10,132,255,0.34); --nav-active-bg: #0A84FF; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
         [data-theme="dark"][data-accent="stripe"] { --bg-app: #070D19; --bg-card: #0E172A; --bg-subtle: #162442; --border-color: #213763; --accent: #3B82F6; --accent-hover: #2563EB; --accent-fg: #FFFFFF; --accent-soft: rgba(59,130,246,0.22); --accent-soft-fg: #93C5FD; --accent-border: rgba(96,165,250,0.55); --accent-glow: rgba(59,130,246,0.36); --nav-active-bg: #2563EB; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
         [data-theme="dark"][data-accent="indigo"] { --bg-app: #090817; --bg-card: #121129; --bg-subtle: #1D1B40; --border-color: #2E2A63; --accent: #6366F1; --accent-hover: #4F46E5; --accent-fg: #FFFFFF; --accent-soft: rgba(99,102,241,0.24); --accent-soft-fg: #A5B4FC; --accent-border: rgba(129,140,248,0.55); --accent-glow: rgba(99,102,241,0.36); --nav-active-bg: #6366F1; --nav-active-fg: #FFFFFF; --nav-active-badge-bg: rgba(255,255,255,0.24); }
@@ -97,6 +100,33 @@
         @keyframes iosToastIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes iosToastOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(0.96); } }
         @keyframes iosCopyPop { 0% { transform: scale(0.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        /* Acabado Apple / macOS para selects y tablas */
+        select.t-input {
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            padding-right: 1.75rem !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 0.55rem center; background-size: 11px;
+            cursor: pointer;
+        }
+        [data-theme="dark"] select.t-input {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        }
+        [data-theme="light"] { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }
+        select option { background-color: var(--bg-card); color: var(--text-main); }
+        input[type="date"].t-input, input[type="month"].t-input {
+            background-color: var(--bg-card);
+            border-color: var(--border-strong);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        input[type="date"].t-input::-webkit-calendar-picker-indicator,
+        input[type="month"].t-input::-webkit-calendar-picker-indicator { opacity: 0.85; cursor: pointer; transition: opacity 0.15s ease; }
+        input[type="date"].t-input::-webkit-calendar-picker-indicator:hover,
+        input[type="month"].t-input::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+        [data-theme="dark"] input[type="date"].t-input::-webkit-calendar-picker-indicator,
+        [data-theme="dark"] input[type="month"].t-input::-webkit-calendar-picker-indicator { filter: invert(0.9); }
+        .apple-sticky-thead { position: sticky; top: 0; z-index: 15; backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
 </head>
@@ -117,19 +147,22 @@
         <div class="w-full px-4 sm:px-6 py-2.5 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-2.5">
                 <button onclick="toggleHorizontalNav()" title="Mostrar / Ocultar menú de módulos" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center"><i class="fas fa-bars text-xs"></i></button>
-                <button type="button" onclick="navigateHomeCartera()" title="Volver a la pantalla principal (Cartera)" class="group flex items-center gap-2.5 text-left rounded-xl px-1.5 py-1 -my-1 hover:bg-black/5 dark:hover:bg-white/5 transition ios-press">
-                    <div class="w-8 h-8 rounded-xl btn-accent flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <svg viewBox="0 0 32 32" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M5 24L16 6L27 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M10.5 18.5L16 11.5L21.5 18.5" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                <button type="button" onclick="navigateHomeCartera()" title="Volver a la pantalla principal (Cartera)" class="group flex items-center gap-3 text-left rounded-xl px-1.5 py-1 -my-1 hover:bg-black/5 dark:hover:bg-white/5 transition ios-press">
+                    <div class="brand-logo-wrap shrink-0">
+                        <img src="logo-ascendant.png" alt="Ascendant Holidays" class="brand-logo-img"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #6B1E1A, #4A1210);">
+                            <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5.5 21.5C10.5 16.5 14 7.5 18.5 7.5C21.5 7.5 22.5 11.5 23.5 14.5" stroke="#E5B97E" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M8.5 19.5C13.5 16.5 21 16.5 24 21.5C25.2 23.5 23.8 26 22 25.2C20.5 24.5 19.5 21.8 18.5 19.5" stroke="#C59150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-sm font-semibold tracking-tight t-text-main">Ascendant Holidays</h1>
+                    <div class="border-l t-border pl-2.5">
+                        <div class="flex items-center gap-1.5">
                             <span class="text-[10px] font-semibold badge-accent-soft px-1.5 py-0.5 rounded-md">CRM</span>
                         </div>
-                        <p id="headerAgentSubtitle" class="text-[11px] t-text-muted">Equipo · Collections & Operations</p>
+                        <p id="headerAgentSubtitle" class="text-[11px] t-text-muted mt-0.5">Equipo · Collections & Operations</p>
                     </div>
                 </button>
             </div>
@@ -143,50 +176,68 @@
                     <i class="fas fa-bell text-amber-500 text-[11px]"></i><span>Agenda Hoy</span>
                     <span id="agendaTodayBadge" class="t-subtle border font-semibold text-[10px] px-1.5 rounded-md tabular-nums">0</span>
                 </button>
-                <button type="button" onclick="toggleBrowserNotifications()" data-notif-btn="true" title="Activar o desactivar recordatorios del navegador" class="btn-ghost text-xs font-medium px-2.5 py-1.5 rounded-lg flex items-center gap-1.5">
-                    <i class="fas fa-bell-slash t-text-muted text-[11px]" data-notif-icon="true"></i>
-                    <span class="hidden md:inline" data-notif-label="true">Recordatorios</span>
-                </button>
                 <div id="quickAgentWrapper" class="hidden items-center gap-1.5 t-subtle px-2.5 py-1.5 rounded-lg border">
                     <i class="fas fa-user-check t-text-muted text-[11px]"></i>
                     <select id="quickAgentSelect" onchange="handleQuickAgentSwitch(this.value)" class="bg-transparent text-xs font-medium t-text-main outline-none cursor-pointer"></select>
                 </div>
-                <button onclick="openProfileModal()" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fas fa-id-badge t-text-muted text-[11px]"></i><span class="hidden sm:inline">Perfil</span></button>
-                <div class="relative">
-                    <button onclick="toggleThemePopover()" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fas fa-palette t-text-muted text-[11px]"></i><span class="hidden sm:inline">Tema</span></button>
-                    <div id="themePopover" class="hidden absolute right-0 mt-2 w-60 ios-glass-menu border rounded-2xl p-3.5 z-50 space-y-3">
-                        <div>
-                            <div class="text-[11px] font-semibold t-text-muted mb-1.5">Apariencia</div>
-                            <div class="grid grid-cols-2 gap-1.5">
-                                <button onclick="setThemeMode('light')" id="modeBtnLight" class="py-1.5 px-2.5 rounded-lg text-xs font-medium border t-border flex items-center justify-center gap-1.5"><i class="fas fa-sun text-amber-500"></i> Claro</button>
-                                <button onclick="setThemeMode('dark')" id="modeBtnDark" class="py-1.5 px-2.5 rounded-lg text-xs font-medium border t-border flex items-center justify-center gap-1.5"><i class="fas fa-moon text-indigo-400"></i> Oscuro</button>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="text-[11px] font-semibold t-text-muted mb-1.5">Color de Acento</div>
-                            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-medium">
-                                <button onclick="setAccentColor('carbon')" data-accent-btn="carbon" class="py-1.5 px-2 rounded-lg border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-400"></span> Carbón</button>
-                                <button onclick="setAccentColor('stripe')" data-accent-btn="stripe" class="py-1.5 px-2 rounded-lg border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Azul</button>
-                                <button onclick="setAccentColor('indigo')" data-accent-btn="indigo" class="py-1.5 px-2 rounded-lg border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Índigo</button>
-                                <button onclick="setAccentColor('emerald')" data-accent-btn="emerald" class="py-1.5 px-2 rounded-lg border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Verde</button>
-                                <button onclick="setAccentColor('amber')" data-accent-btn="amber" class="py-1.5 px-2 rounded-lg border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Ámbar</button>
-                                <button onclick="setAccentColor('rose')" data-accent-btn="rose" class="py-1.5 px-2 rounded-lg border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Vino</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="openDataSourcesModal()" title="Cargar Excel, cruzar CSV, respaldos JSON o datos demo" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                    <i class="fas fa-cloud-upload-alt text-[11px]" style="color: var(--accent)"></i><span>Fuentes</span><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                </button>
                 <div id="sheetSelectorWrapper" class="hidden items-center gap-1.5 t-subtle px-2.5 py-1.5 rounded-lg border">
                     <i class="fas fa-layer-group t-text-muted text-[11px]"></i>
                     <select id="sheetSelector" onchange="handleSheetChange()" class="bg-transparent text-xs t-text-main font-medium outline-none cursor-pointer"></select>
                 </div>
-                <button id="remapBtn" onclick="toggleDiagnosticsPanel()" class="hidden btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fas fa-sliders-h t-text-muted text-[11px]"></i> Diagnóstico</button>
                 <button id="balanceChangesBtn" onclick="toggleBalanceChangesPanel()" class="hidden btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Cambios</span>
                     <span id="balanceChangesBadge" class="badge-accent-soft font-semibold text-[10px] px-1.5 py-0.5 rounded-md tabular-nums">0</span>
                 </button>
+                <button onclick="openDataSourcesModal()" title="Cargar Excel, cruzar CSV, respaldos JSON o datos demo" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                    <i class="fas fa-cloud-upload-alt text-[11px]" style="color: var(--accent)"></i><span>Fuentes</span><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                </button>
+                <!-- Centro de Control estilo macOS (Perfil, Recordatorios, Diagnóstico y Tema) -->
+                <div class="relative">
+                    <button onclick="toggleThemePopover()" title="Ajustes, Perfil, Recordatorios y Tema" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-sliders-h t-text-muted text-xs"></i>
+                    </button>
+                    <div id="themePopover" class="hidden absolute right-0 mt-2 w-64 ios-glass-menu border rounded-2xl p-3.5 z-50 space-y-3">
+                        <div class="space-y-1.5 pb-2.5 border-b t-border">
+                            <div class="text-[10px] font-semibold uppercase tracking-wider t-text-muted">Control Rápido</div>
+                            <button type="button" onclick="toggleThemePopover(); openProfileModal();" class="w-full py-1.5 px-2.5 rounded-xl text-xs font-medium btn-ghost flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fas fa-id-badge t-text-muted text-[11px]"></i> Perfil y Firma</span>
+                                <i class="fas fa-chevron-right text-[9px] t-text-faint"></i>
+                            </button>
+                            <button type="button" onclick="toggleBrowserNotifications()" data-notif-btn="true" class="w-full py-1.5 px-2.5 rounded-xl text-xs font-medium btn-ghost flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fas fa-bell-slash t-text-muted text-[11px]" data-notif-icon="true"></i><span data-notif-label="true">Recordatorios</span></span>
+                            </button>
+                            <button type="button" id="remapBtn" onclick="toggleThemePopover(); toggleDiagnosticsPanel();" class="hidden w-full py-1.5 px-2.5 rounded-xl text-xs font-medium btn-ghost flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fas fa-table t-text-muted text-[11px]"></i> Diagnóstico Excel</span>
+                                <i class="fas fa-chevron-right text-[9px] t-text-faint"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-semibold uppercase tracking-wider t-text-muted mb-1.5">Idioma / Language</div>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="setUiLanguage('ES')" id="uiLangBtnES" class="py-1.5 px-2.5 rounded-xl text-xs font-medium border t-border flex items-center justify-center gap-1.5">Español</button>
+                                <button type="button" onclick="setUiLanguage('EN')" id="uiLangBtnEN" class="py-1.5 px-2.5 rounded-xl text-xs font-medium border t-border flex items-center justify-center gap-1.5">English</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-semibold uppercase tracking-wider t-text-muted mb-1.5">Apariencia</div>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button onclick="setThemeMode('light')" id="modeBtnLight" class="py-1.5 px-2.5 rounded-xl text-xs font-medium border t-border flex items-center justify-center gap-1.5"><i class="fas fa-sun text-amber-500"></i> Claro</button>
+                                <button onclick="setThemeMode('dark')" id="modeBtnDark" class="py-1.5 px-2.5 rounded-xl text-xs font-medium border t-border flex items-center justify-center gap-1.5"><i class="fas fa-moon text-indigo-400"></i> Oscuro</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-semibold uppercase tracking-wider t-text-muted mb-1.5">Color de Acento</div>
+                            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-medium">
+                                <button onclick="setAccentColor('carbon')" data-accent-btn="carbon" class="py-1.5 px-2 rounded-xl border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-400"></span> Carbón</button>
+                                <button onclick="setAccentColor('stripe')" data-accent-btn="stripe" class="py-1.5 px-2 rounded-xl border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Azul</button>
+                                <button onclick="setAccentColor('indigo')" data-accent-btn="indigo" class="py-1.5 px-2 rounded-xl border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Índigo</button>
+                                <button onclick="setAccentColor('emerald')" data-accent-btn="emerald" class="py-1.5 px-2 rounded-xl border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Verde</button>
+                                <button onclick="setAccentColor('amber')" data-accent-btn="amber" class="py-1.5 px-2 rounded-xl border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Ámbar</button>
+                                <button onclick="setAccentColor('rose')" data-accent-btn="rose" class="py-1.5 px-2 rounded-xl border t-border flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Vino</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <button onclick="exportUpdatedExcel()" class="btn-accent text-xs font-medium px-3.5 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fas fa-arrow-down text-[10px]"></i><span>Exportar</span></button>
             </div>
         </div>
@@ -195,7 +246,7 @@
         <nav id="horizontalModuleNav" class="border-t t-border px-4 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
             <div class="inline-flex items-center gap-1 p-1 rounded-xl t-subtle border shrink-0">
                 <button onclick="switchSection('cartera')" id="navBtn_cartera" class="nav-tab-btn nav-tab-active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"><i class="fas fa-wallet text-[11px]"></i><span>Cartera</span><span id="navBadge_cartera" class="nav-tab-badge text-[10px] font-semibold px-1.5 rounded-md tabular-nums">0</span></button>
-                <button onclick="switchSection('cashout')" id="navBtn_cashout" class="nav-tab-btn nav-tab-idle px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"><i class="fas fa-hand-holding-dollar text-[11px]"></i><span>Cash-out (CO)</span><span id="navBadge_cashout" class="nav-tab-badge text-[10px] font-semibold px-1.5 rounded-md tabular-nums">0</span></button>
+                <button onclick="switchSection('cashout')" id="navBtn_cashout" class="nav-tab-btn nav-tab-idle px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"><i class="fas fa-hand-holding-dollar text-[11px]"></i><span>Cash-out</span><span id="navBadge_cashout" class="nav-tab-badge text-[10px] font-semibold px-1.5 rounded-md tabular-nums">0</span></button>
                 <button onclick="switchSection('reservaciones')" id="navBtn_reservaciones" class="nav-tab-btn nav-tab-idle px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"><i class="fas fa-calendar-check text-[11px]"></i><span>Reservaciones</span><span id="navBadge_reservaciones" class="nav-tab-badge text-[10px] font-semibold px-1.5 rounded-md tabular-nums">0</span></button>
                 <button onclick="switchSection('cancelcases')" id="navBtn_cancelcases" class="nav-tab-btn nav-tab-idle px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"><i class="fas fa-shield-alt text-[11px]"></i><span>Cancellation & Cases</span><span id="navBadge_cancelcases" class="nav-tab-badge text-[10px] font-semibold px-1.5 rounded-md tabular-nums">0</span></button>
                 <button onclick="switchSection('cuadrocobro')" id="navBtn_cuadrocobro" class="nav-tab-btn nav-tab-idle px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"><i class="fas fa-table text-[11px]"></i><span>Cuadro de Cobro</span><span id="navBadge_cuadrocobro" class="nav-tab-badge text-[10px] font-semibold px-1.5 rounded-md tabular-nums">0</span></button>
@@ -204,7 +255,6 @@
                 <div class="hidden xl:flex items-center gap-2 text-[11px] t-text-muted">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span id="activeAgentFilterPill">Agente: <strong class="font-semibold t-text-main">Todos</strong></span>
-                    <span>·</span><span>Solo Active (sin HOLD) · Late Fee &gt;10d</span>
                 </div>
                 <button onclick="toggleHorizontalNav()" title="Colapsar barra" class="text-[11px] t-text-muted hover:t-text-main px-2 py-1 rounded-lg t-subtle border"><i class="fas fa-chevron-up text-[10px]"></i></button>
             </div>
@@ -355,20 +405,36 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-3 pt-4 border-t t-border tabular-nums">
-                        <div><div class="text-[11px] t-text-muted flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Current (Al Día)</div><div class="flex items-baseline gap-1.5 mt-1"><span id="kpiCurrentCount" class="text-xl font-bold t-text-main">0</span><span id="kpiTotalCount" class="text-xs t-text-muted">/ 0 total</span></div></div>
+                        <div><div class="text-[11px] t-text-muted flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Current</div><div class="flex items-baseline gap-1.5 mt-1"><span id="kpiCurrentCount" class="text-xl font-bold t-text-main">0</span><span id="kpiTotalCount" class="text-xs t-text-muted">/ 0 total</span></div></div>
                         <div class="border-l t-border pl-3"><div class="text-[11px] t-text-muted flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Delinquent</div><div class="flex items-baseline gap-1.5 mt-1"><span id="kpiDelinquentCount" class="text-xl font-bold t-text-main">0</span><span class="text-xs t-text-muted">en atraso</span></div></div>
                         <div class="border-l t-border pl-3"><div class="text-[11px] t-text-muted">Faltan para próximo tier</div><div class="flex items-baseline gap-1.5 mt-1"><span id="kpiNeededNextTier" class="text-xl font-bold t-text-main">0</span><span class="text-xs t-text-muted">cuentas</span></div></div>
                     </div>
                     <div class="mt-4 pt-3.5 border-t t-border">
-                        <div class="text-[11px] font-medium t-text-muted mb-2 flex items-center justify-between"><span>Restante para meta</span><span class="text-[10px] t-text-faint">Negativo = superada · Positivo = faltantes</span></div>
+                        <div class="text-[11px] font-medium t-text-muted mb-2"><span>Restante para meta</span></div>
                         <div id="metaRemainingGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 tabular-nums"></div>
                     </div>
                 </div>
                 <div class="xl:col-span-4 grid grid-cols-2 gap-3 tabular-nums">
-                    <div id="kpiCard_ptp_today" onclick="quickFilter('ptp_today')" class="cursor-pointer t-card kpi-card-interactive rounded-2xl p-4 border flex flex-col justify-between ios-press"><div class="flex justify-between items-center"><span class="kpi-label text-xs font-medium t-text-muted">Promesas Hoy</span><i class="far fa-calendar t-text-faint text-xs"></i></div><div class="mt-3"><div id="kpiPtpToday" class="text-2xl font-bold t-text-main">0</div><p class="text-[11px] t-text-faint mt-1">Clic para filtrar</p></div></div>
-                    <div id="kpiCard_critical" onclick="quickFilter('critical')" class="cursor-pointer t-card kpi-card-interactive rounded-2xl p-4 border flex flex-col justify-between ios-press"><div class="flex justify-between items-center"><span class="kpi-label text-xs font-medium t-text-muted">Mora Crítica (+60d)</span><span class="w-2 h-2 rounded-full bg-rose-500"></span></div><div class="mt-3"><div id="kpiCriticalCount" class="text-2xl font-bold t-text-main">0</div><p class="text-[11px] t-text-faint mt-1">Prioridad alta</p></div></div>
-                    <div id="kpiCard_over30" onclick="quickFilter('over30')" class="cursor-pointer t-card kpi-card-interactive rounded-2xl p-4 border flex flex-col justify-between ios-press"><div class="flex justify-between items-center"><span class="kpi-label text-xs font-medium t-text-muted">Regla Ajuste (&gt;30d)</span><span class="w-2 h-2 rounded-full bg-amber-500"></span></div><div class="mt-3"><div id="kpiOver30Count" class="text-2xl font-bold t-text-main">0</div><p class="text-[11px] t-text-faint mt-1">1 Cuota + 1 Late Fee</p></div></div>
-                    <div class="t-card rounded-2xl p-4 border flex flex-col justify-between"><div class="flex justify-between items-center"><span class="text-xs font-medium t-text-muted">Recuperadas Hoy</span><span class="w-2 h-2 rounded-full bg-emerald-500"></span></div><div class="mt-3"><div id="kpiRecoveredSession" class="text-2xl font-bold t-text-main">0</div><p class="text-[11px] t-text-faint mt-1">Puestas al día</p></div></div>
+                    <div id="kpiCard_ptp_today" onclick="quickFilter('ptp_today')" class="cursor-pointer t-card kpi-card-interactive rounded-2xl p-4 border flex flex-col justify-between ios-press">
+                        <div class="flex justify-between items-center"><span class="kpi-label text-xs font-medium t-text-muted">Promesas Hoy</span><i class="far fa-calendar t-text-faint text-xs"></i></div>
+                        <div class="mt-4"><div id="kpiPtpToday" class="text-3xl font-bold tracking-tight t-text-main">0</div><p class="text-[11px] t-text-faint mt-1">Clic para filtrar</p></div>
+                    </div>
+                    <div id="kpiCard_critical" onclick="quickFilter('critical')" class="cursor-pointer t-card kpi-card-interactive rounded-2xl p-4 border flex flex-col justify-between ios-press">
+                        <div class="flex justify-between items-center"><span class="kpi-label text-xs font-medium t-text-muted">Mora Crítica (+60d)</span><span class="w-2 h-2 rounded-full bg-rose-500"></span></div>
+                        <div class="mt-4"><div id="kpiCriticalCount" class="text-3xl font-bold tracking-tight t-text-main">0</div><p class="text-[11px] t-text-faint mt-1">Prioridad alta</p></div>
+                    </div>
+                    <div class="col-span-2 t-card rounded-2xl p-5 border flex items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-xs font-medium t-text-muted">Recuperadas Hoy</span></div>
+                            <div class="flex items-baseline gap-2.5 mt-2">
+                                <div id="kpiRecoveredSession" class="text-3xl font-bold tracking-tight t-text-main">0</div>
+                                <span class="text-xs t-text-faint">cuentas puestas al día</span>
+                            </div>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fas fa-arrow-trend-up text-base"></i>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -388,6 +454,16 @@
                         <select id="quickSortSelect" onchange="applyQuickSort(this.value)" class="px-2.5 py-1.5 t-input border rounded-xl text-xs font-medium outline-none">
                             <option value="default:desc">Orden: Prioridad Mora</option><option value="dpd:asc">Aging: Menor a Mayor</option><option value="dpd:desc">Aging: Mayor a Menor</option><option value="balance:asc">Balance: Menor a Mayor</option><option value="balance:desc">Balance: Mayor a Menor</option><option value="minAdj:asc">Mín. Ajuste: Menor a Mayor</option><option value="minAdj:desc">Mín. Ajuste: Mayor a Menor</option><option value="name:asc">Cliente: A → Z</option><option value="name:desc">Cliente: Z → A</option><option value="ptp:asc">PTP: Más próxima</option>
                         </select>
+                        <div id="tagFilterBar" class="inline-flex items-center gap-1 px-2 py-1 t-input border rounded-xl text-[11px]" title="Filtrar por Tag de color">
+                            <span class="t-text-muted text-[10px] font-medium mr-0.5">Tag:</span>
+                            <button type="button" onclick="setTagFilter('red')" data-tag-filter="red" title="Rojo" class="tag-filter-dot w-3.5 h-3.5 rounded-full bg-rose-500 transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="setTagFilter('orange')" data-tag-filter="orange" title="Naranja" class="tag-filter-dot w-3.5 h-3.5 rounded-full bg-orange-500 transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="setTagFilter('yellow')" data-tag-filter="yellow" title="Amarillo" class="tag-filter-dot w-3.5 h-3.5 rounded-full bg-amber-400 transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="setTagFilter('green')" data-tag-filter="green" title="Verde" class="tag-filter-dot w-3.5 h-3.5 rounded-full bg-emerald-500 transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="setTagFilter('blue')" data-tag-filter="blue" title="Azul" class="tag-filter-dot w-3.5 h-3.5 rounded-full bg-blue-500 transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="setTagFilter('ANY')" data-tag-filter="ANY" title="Todos los marcados" class="px-1.5 py-0.5 rounded-md text-[10px] font-medium t-text-muted hover:t-text-main">Marcados</button>
+                            <button type="button" id="clearTagFilterBtn" onclick="setTagFilter('ALL')" title="Quitar filtro de Tag" class="hidden text-[10px] text-rose-500 px-1 hover:opacity-80"><i class="fas fa-times"></i></button>
+                        </div>
                         <button id="toggleColFiltersBtn" onclick="toggleColumnFiltersRow()" class="px-2.5 py-1.5 btn-ghost rounded-xl text-xs font-medium flex items-center gap-1.5"><i class="fas fa-filter text-[10px]"></i><span>Filtros por columna</span></button>
                         <button onclick="resetFilters()" class="px-2.5 py-1.5 text-xs font-medium t-text-muted hover:t-text-main rounded-xl">Limpiar</button>
                     </div>
@@ -412,30 +488,32 @@
                             <button id="showLenderSidebarBtn" onclick="toggleLenderSidebar()" class="hidden items-center gap-1.5 text-xs font-medium btn-ghost px-2.5 py-1 rounded-lg"><i class="fas fa-columns text-[11px]"></i> Lenders</button>
                             <h3 class="text-sm font-semibold t-text-main flex items-center gap-2"><span id="activeLenderTitle">Todos los Lenders</span><span id="showingCountBadge" class="text-[11px] font-semibold badge-accent-soft px-2 py-0.5 rounded-md tabular-nums">0 cuentas</span></h3>
                         </div>
-                        <span class="text-[11px] t-text-muted">Clic izq. en VC- para copiar · Clic der. para menú rápido</span>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div class="overflow-x-auto max-h-[74vh] overflow-y-auto">
                         <table class="w-full text-left border-collapse">
-                            <thead>
+                            <thead class="apple-sticky-thead">
                                 <tr class="t-subtle border-b text-[11px] font-medium t-text-muted select-none">
-                                    <th onclick="toggleSort('name')" class="py-2.5 px-4 cursor-pointer"><div class="flex items-center gap-1">Cliente · Ref <i id="sortIcon_name" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('contact')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Contacto <i id="sortIcon_contact" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('balance')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Balance <i id="sortIcon_balance" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('dpd')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Aging <i id="sortIcon_dpd" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('bucket')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Rango <i id="sortIcon_bucket" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('nextDue')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">NextDue <i id="sortIcon_nextDue" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('status')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Estado <i id="sortIcon_status" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('minAdj')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Mín. Ajuste <i id="sortIcon_minAdj" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('ptp')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">PTP <i id="sortIcon_ptp" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th onclick="toggleSort('notes')" class="py-2.5 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Nota <i id="sortIcon_notes" class="fas fa-sort text-[10px]"></i></div></th>
-                                    <th class="py-2.5 px-4 text-right">Acciones</th>
+                                    <th onclick="toggleSort('name')" class="py-3 px-4 cursor-pointer"><div class="flex items-center gap-1">Cliente · Ref <i id="sortIcon_name" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('contact')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Contacto <i id="sortIcon_contact" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('balance')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Balance <i id="sortIcon_balance" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('dpd')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Aging · Rango <i id="sortIcon_dpd" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('nextDue')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">NextDue <i id="sortIcon_nextDue" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('status')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Estado <i id="sortIcon_status" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('minAdj')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Mín. Ajuste <i id="sortIcon_minAdj" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('ptp')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">PTP <i id="sortIcon_ptp" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th onclick="toggleSort('notes')" class="py-3 px-2.5 cursor-pointer"><div class="flex items-center gap-1">Nota <i id="sortIcon_notes" class="fas fa-sort text-[10px]"></i></div></th>
+                                    <th class="py-3 px-4 text-right">Acciones</th>
                                 </tr>
                                 <tr id="columnFiltersRow" class="hidden t-subtle border-b text-xs">
                                     <th class="py-2 px-4"><input type="text" id="colFilterClient" oninput="renderTable()" placeholder="Cliente, VC-..." class="w-full px-2 py-1 t-input border rounded-md text-[11px] outline-none"></th>
                                     <th class="py-2 px-2.5"><input type="text" id="colFilterContact" oninput="renderTable()" placeholder="Correo o tel..." class="w-full px-2 py-1 t-input border rounded-md text-[11px] outline-none"></th>
                                     <th class="py-2 px-2.5"><select id="colFilterPortfolio" onchange="renderTable();renderPortfolioBreakdown();" class="w-full px-1.5 py-1 t-input border rounded-md text-[11px] outline-none"><option value="ALL">Lender: Todos</option></select></th>
-                                    <th class="py-2 px-2.5"><select id="colFilterAging" onchange="renderTable()" class="w-full px-1.5 py-1 t-input border rounded-md text-[11px] outline-none"><option value="ALL">Todos</option><option value="0">0 (Curr)</option><option value="GT0">&gt; 0</option><option value="GT30">&gt; 30d</option><option value="GT60">&gt; 60d</option><option value="GT90">&gt; 90d</option></select></th>
-                                    <th class="py-2 px-2.5"><select id="colFilterBucket" onchange="renderTable()" class="w-full px-1.5 py-1 t-input border rounded-md text-[11px] outline-none"><option value="ALL">Todos</option><option value="CURRENT">Al Día</option><option value="1-30">1-30d</option><option value="31-60">31-60d</option><option value="61-90">61-90d</option><option value="90+">+90d</option></select></th>
+                                    <th class="py-2 px-2.5">
+                                        <div class="flex flex-col gap-1">
+                                            <select id="colFilterAging" onchange="renderTable()" class="w-full px-1.5 py-0.5 t-input border rounded-md text-[10px] outline-none"><option value="ALL">Aging: Todos</option><option value="0">0 (Curr)</option><option value="GT0">&gt; 0</option><option value="GT30">&gt; 30d</option><option value="GT60">&gt; 60d</option><option value="GT90">&gt; 90d</option></select>
+                                            <select id="colFilterBucket" onchange="renderTable()" class="w-full px-1.5 py-0.5 t-input border rounded-md text-[10px] outline-none"><option value="ALL">Rango: Todos</option><option value="CURRENT">Al Día</option><option value="1-30">1-30d</option><option value="31-60">31-60d</option><option value="61-90">61-90d</option><option value="90+">+90d</option></select>
+                                        </div>
+                                    </th>
                                     <th class="py-2 px-2.5">
                                         <button type="button" id="nextDueFilterTriggerBtn" onclick="toggleNextDueFilterPopover(event)" class="w-full px-2 py-1 t-input border rounded-md text-[11px] font-medium flex items-center justify-between gap-1 text-left">
                                             <span id="nextDueFilterBtnLabel" class="truncate">Todos</span>
@@ -531,9 +609,8 @@
                 <!-- Tabla Contratos Elegibles CO -->
                 <div class="t-card rounded-2xl border overflow-hidden">
                     <div class="px-4 py-3 border-b t-border flex flex-wrap justify-between items-center gap-3">
-                        <div class="flex items-center gap-2"><h3 class="text-sm font-semibold t-text-main">Contratos Elegibles Cash-out (Aging = 0)</h3><span id="coEligibleCountBadge" class="text-[11px] font-semibold badge-accent-soft px-2 py-0.5 rounded-md tabular-nums">0</span></div>
+                        <div class="flex items-center gap-2"><span id="coEligibleCountBadge" class="text-[11px] font-semibold badge-accent-soft px-2 py-0.5 rounded-md tabular-nums">0</span></div>
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-[11px] t-text-muted hidden md:inline">Clic izq. en VC- copia · Clic der. abre detalles</span>
                             <select id="coSortSelect" onchange="handleCoSortChange(this.value)" class="px-2.5 py-1.5 t-input border rounded-xl text-xs font-medium outline-none">
                                 <option value="default:desc">Orden: Predeterminado</option>
                                 <option value="balance:desc">Balance: Mayor a Menor</option>
@@ -593,7 +670,6 @@
                 <div class="t-card rounded-2xl border overflow-hidden">
                     <div class="px-4 py-2.5 border-b t-border flex justify-between items-center">
                         <span class="text-xs font-semibold t-text-main">Seguimiento CO Prospect</span>
-                        <span class="text-[11px] t-text-muted">Clic izq. en VC- copia · Clic der. abre detalles del contrato</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs tabular-nums">
@@ -623,19 +699,21 @@
                         <div><label class="block text-[11px] t-text-muted mb-1">Amount of People</label><input type="number" id="resPeopleInput" min="1" value="2" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none"></div>
                         <div><label class="block text-[11px] t-text-muted mb-1">Hook (Yes / No)</label><select id="resHookSelect" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none"><option value="No">No (Solo Reserva: $5)</option><option value="Yes">Yes (Asistió Hook: +$30)</option></select></div>
                         <div><label class="block text-[11px] t-text-muted mb-1">Date of Hook</label><input type="date" id="resHookDateInput" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none"></div>
-                        <div><label class="block text-[11px] t-text-muted mb-1">¿Cerró Venta?</label><select id="resSaleSelect" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none"><option value="No">No</option><option value="Yes">Yes (+$50 Venta)</option></select></div>
+                        <div><label class="block text-[11px] t-text-muted mb-1">¿Cerró Venta?</label><select id="resSaleSelect" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none"><option value="No">No</option><option value="Yes">Yes</option></select></div>
                         <div>
                             <label class="block text-[11px] t-text-muted mb-1">Agent (Base de Datos)</label>
                             <select id="resAgentInput" onchange="handleResAgentSelectChange(this.value)" class="w-full px-2.5 py-1.5 t-input border rounded-xl text-xs font-medium outline-none"></select>
                             <input type="text" id="resAgentCustomInput" placeholder="Nombre del agente..." class="hidden mt-1.5 w-full px-2.5 py-1.5 t-input border rounded-xl text-xs outline-none">
                         </div>
                     </div>
-                    <button onclick="saveReservation()" class="w-full btn-accent py-2 rounded-xl text-xs font-semibold">Guardar Reservación</button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="resCancelEditBtn" onclick="cancelEditReservation()" class="hidden btn-ghost px-3.5 py-2 rounded-xl text-xs font-medium shrink-0">Cancelar</button>
+                        <button type="button" id="resSaveBtn" onclick="saveReservation()" class="w-full btn-accent py-2 rounded-xl text-xs font-semibold">Guardar Reservación</button>
+                    </div>
                 </div>
                 <div class="lg:col-span-7 t-card rounded-2xl border p-4 flex flex-col justify-between">
                     <div>
                         <h3 class="text-sm font-semibold t-text-main">Desglose de Bonos Hook</h3>
-                        <p class="text-xs t-text-muted mt-0.5">Hacer reservación = $5 · Asistir al Hook = $30 · Venta = $50 (Total máximo por ciclo = $80)</p>
                         <div id="resHookStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 tabular-nums"></div>
                     </div>
                     <div class="pt-3 border-t t-border mt-4 flex flex-wrap gap-2">
@@ -658,9 +736,9 @@
         <div id="section_cancelcases" class="crm-module-section hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
             <div class="xl:col-span-6 t-card rounded-2xl border overflow-hidden">
                 <div class="px-4 py-3 border-b t-border flex justify-between items-center">
-                    <div><h3 class="text-sm font-semibold t-text-main">Cancelaciones (Wants to Cancel)</h3><p class="text-[11px] t-text-muted">Enviadas con clic derecho desde Cartera o registradas aquí.</p></div>
+                    <div><h3 class="text-sm font-semibold t-text-main">Cancellation</h3><p class="text-[11px] t-text-muted">Enviadas con clic derecho desde Cartera o registradas aquí.</p></div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="toggleBrowserNotifications()" data-notif-btn="true" title="Recordatorios del navegador para Cancelaciones y Cases" class="btn-ghost text-[11px] font-medium px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+                        <button type="button" onclick="toggleBrowserNotifications()" data-notif-btn="true" title="Recordatorios del navegador para Cancellation y Cases" class="btn-ghost text-[11px] font-medium px-2.5 py-1.5 rounded-lg flex items-center gap-1">
                             <i class="fas fa-bell-slash text-[10px]" data-notif-icon="true"></i>
                             <span data-notif-label="true">Recordatorios</span>
                         </button>
@@ -671,7 +749,7 @@
             </div>
             <div class="xl:col-span-6 t-card rounded-2xl border overflow-hidden">
                 <div class="px-4 py-3 border-b t-border flex justify-between items-center">
-                    <div><h3 class="text-sm font-semibold t-text-main">Cases & Escalaciones</h3><p class="text-[11px] t-text-muted">Servicios, Chargeback, Financial Hardship, BBB/AG Complaint.</p></div>
+                    <div><h3 class="text-sm font-semibold t-text-main">Cases & Escalation</h3><p class="text-[11px] t-text-muted">Servicios, Chargeback, Financial Hardship, BBB/AG Complaint.</p></div>
                     <button onclick="addManualCase()" class="btn-accent text-xs font-medium px-3 py-1.5 rounded-lg">+ Nuevo Case</button>
                 </div>
                 <div id="casesListContainer" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto"></div>
@@ -681,8 +759,18 @@
         <!-- MÓDULO 5: CUADRO DE COBRO -->
         <div id="section_cuadrocobro" class="crm-module-section hidden space-y-5">
             <div class="t-card rounded-2xl border p-4 flex flex-wrap justify-between items-center gap-3">
-                <div><h3 class="text-sm font-semibold t-text-main">Cuadro de Cobro Operativo</h3><p class="text-xs t-text-muted">Se alimenta automáticamente cuando cuentas en atraso pasan a Al Día y desde liquidaciones Cash-out.</p></div>
-                <div class="flex items-center gap-2">
+                <div><h3 class="text-sm font-semibold t-text-main">Cuadro de Cobro Operativo</h3></div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex flex-wrap items-center gap-1.5 t-subtle border rounded-xl px-2.5 py-1.5 text-xs">
+                        <span class="text-[11px] font-medium t-text-muted">Exportar:</span>
+                        <select id="cuadroExportScope" onchange="handleCuadroScopeChange(this.value)" class="t-input border rounded-lg px-2.5 py-1 text-xs font-semibold t-text-main outline-none cursor-pointer">
+                            <option value="DATE">Solo el día</option>
+                            <option value="MONTH">Solo el mes</option>
+                            <option value="ALL">Todos los días</option>
+                        </select>
+                        <input type="date" id="cuadroExportDate" class="t-input border rounded-lg px-2.5 py-1 text-xs font-semibold outline-none tabular-nums">
+                        <input type="month" id="cuadroExportMonth" class="hidden t-input border rounded-lg px-2.5 py-1 text-xs font-semibold outline-none tabular-nums">
+                    </div>
                     <button onclick="addManualCuadroRow()" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-xl">+ Agregar Fila</button>
                     <button onclick="exportCuadroCobroExcel()" class="btn-accent text-xs font-medium px-3.5 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fas fa-file-excel text-[11px]"></i> Exportar Cuadro (.xlsx)</button>
                 </div>
@@ -911,6 +999,44 @@
         </div>
     </div>
 
+    <!-- MODAL PAID OFF (CO → CUADRO DE COBRO) -->
+    <div id="coPaidOffModal" onclick="if(event.target===this) closeCoPaidOffModal()" class="hidden ios-modal-backdrop fixed inset-0 bg-black/45 backdrop-blur-sm z-[70] flex items-center justify-center p-4">
+        <div class="ios-modal-panel t-card border rounded-3xl w-full max-w-md p-5 space-y-4">
+            <div class="flex justify-between items-start border-b t-border pb-3">
+                <div>
+                    <span class="badge-accent-soft text-[10px] font-semibold px-2 py-0.5 rounded-md uppercase">Paid Off · CO-AH</span>
+                    <h3 id="coPaidOffTitle" class="text-sm font-bold t-text-main mt-1">Register Cash-Out Payoff</h3>
+                    <p id="coPaidOffSubtitle" class="text-[11px] t-text-muted mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeCoPaidOffModal()" class="t-text-muted hover:t-text-main p-1 rounded-lg"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-medium t-text-muted mb-1">Amount USD ($)</label>
+                        <input type="number" id="coPaidOffAmount" step="0.01" class="w-full px-3 py-1.5 t-input border rounded-xl text-xs font-bold tabular-nums outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium t-text-muted mb-1">Type of Payment</label>
+                        <input type="text" id="coPaidOffPayType" value="CO" placeholder="CO / Card / Wire..." class="w-full px-3 py-1.5 t-input border rounded-xl text-xs font-medium outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-medium t-text-muted mb-1">Invoice # (optional)</label>
+                    <input type="text" id="coPaidOffInvoice" placeholder="Ej: 57251538" class="w-full px-3 py-1.5 t-input border rounded-xl text-xs font-mono outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-medium t-text-muted mb-1">Comments (for CO-AH Sheet)</label>
+                    <textarea id="coPaidOffComments" rows="3" placeholder="Write the comment for Cuadro de Cobro..." class="w-full px-3 py-2 t-input border rounded-xl text-xs outline-none"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t t-border">
+                <button type="button" onclick="closeCoPaidOffModal()" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs font-medium">Cancel</button>
+                <button type="button" onclick="confirmCoPaidOffModal()" class="btn-accent px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i class="fas fa-check text-[10px]"></i><span>Save Paid Off</span></button>
+            </div>
+        </div>
+    </div>
+
     <!-- DRAWER LATERAL DE GESTIÓN -->
     <div id="drawerOverlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/35 backdrop-blur-[3px] z-40 hidden opacity-0 overlay-transition"></div>
     <aside id="clientDrawer" class="fixed top-0 right-0 h-full w-full max-w-2xl t-card shadow-2xl border-l z-50 transform translate-x-full drawer-transition flex flex-col">
@@ -920,6 +1046,7 @@
                     <button type="button" id="drawerRefNumber" onclick="quickCopyContract(event, this.dataset.code || this.innerText)" title="Clic para copiar contrato" class="vc-copy-pill">VC-00000</button>
                     <span id="drawerAccountId" class="text-[11px] font-mono t-text-muted">#00000</span>
                     <span id="drawerBucketBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-md t-subtle border">Mora</span>
+                    <div id="drawerTagPicker" class="inline-flex items-center gap-1.5 pl-2 border-l t-border"></div>
                 </div>
                 <div class="flex flex-wrap items-baseline gap-3 mt-1.5"><h2 id="drawerClientName" class="text-lg font-bold t-text-main tracking-tight">Cliente</h2><span id="drawerCurrentBalance" class="text-sm font-semibold font-mono t-subtle px-2 py-0.5 rounded-md border tabular-nums">$0.00</span></div>
                 <div class="flex flex-wrap items-center gap-4 mt-1.5 text-xs t-text-muted"><span><i class="fas fa-phone text-[10px] mr-1"></i> <span id="drawerPhoneText">--</span></span><span><i class="fas fa-envelope text-[10px] mr-1"></i> <span id="drawerEmailText">--</span></span></div>
@@ -1057,7 +1184,7 @@
         let workbook = null, workbookSheetsState = [], detectedAgents = [];
         let selectedClientIndex = null, activeCoModalContract = null, scriptLang = 'EN', activeQuickFilter = null;
         let activeSection = 'cartera', activeCoSubTab = 'eligible', activeCopFilter = 'ALL', activeAgendaFilter = 'ALL';
-        let recoveredTodayCount = 0, isLenderSidebarCollapsed = false, sortConfig = { key:'default', dir:'desc' }, coSortConfig = { key:'default', dir:'desc' };
+        let recoveredTodayCount = 0, recoveredTodayDate = '', isLenderSidebarCollapsed = false, sortConfig = { key:'default', dir:'desc' }, coSortConfig = { key:'default', dir:'desc' };
         let lastImportStats = { excludedHold:0, excludedNonActive:0 }, lastUndoSnapshot = null, currentAgendaActions = [], currentGlobalSearchActions = [];
         let prefs = { themeMode:'light', accentColor:'carbon', agentName:'', agentRole:'Collections & Operations', viewAllAgents:true };
         let globalFilterCollectorEnabled = false, globalFilterCollectorVal = '', globalFilterActiveEnabled = true, globalFilterActiveVal = 'A';
@@ -1487,6 +1614,9 @@
                     reservationsList = Array.isArray(d.reservationsList)?d.reservationsList:[]; cancellationsList = Array.isArray(d.cancellationsList)?d.cancellationsList:[];
                     casesList = Array.isArray(d.casesList)?d.casesList:[]; cuadroCobroRows = Array.isArray(d.cuadroCobroRows)?d.cuadroCobroRows:[];
                     detectedAgents = Array.isArray(d.detectedAgents)?d.detectedAgents:[]; recoveredTodayCount = parseInt(d.recoveredTodayCount,10)||0;
+                    currentFileMeta = (d.currentFileMeta && typeof d.currentFileMeta === 'object') ? d.currentFileMeta : null;
+                    previousFileMeta = (d.previousFileMeta && typeof d.previousFileMeta === 'object') ? d.previousFileMeta : null;
+                    importHistory = Array.isArray(d.importHistory) ? d.importHistory : [];
                     if (d.prefs && typeof d.prefs === 'object') { Object.assign(prefs, d.prefs); savePrefs(); applyThemeUI(); syncProfileHeaderUI(); }
                     saveAllToStorage(); closeDataSourcesModal(); refreshAllUI(); showToast(`Respaldo restaurado (${portfolio.length} cuentas).`, 'success', true);
                 } catch(err) { showToast('Error leyendo el JSON.', 'error'); }
@@ -1618,8 +1748,14 @@
         }
 
         function recalculatePortfolioAgingByNextDue(silent = false) {
-            if (!portfolio.length) return 0;
             const today = getTodayISO();
+            if (recoveredTodayDate && recoveredTodayDate !== today) {
+                recoveredTodayCount = 0;
+                recoveredTodayDate = today;
+                saveAllToStorage();
+                refreshAllUI();
+            }
+            if (!portfolio.length) return 0;
             const todayDay = parseInt(today.slice(8, 10), 10);
             let updatedCount = 0;
 
@@ -1760,16 +1896,30 @@
             casesList = Array.isArray(d.casesList) ? d.casesList : [];
             cuadroCobroRows = Array.isArray(d.cuadroCobroRows) ? d.cuadroCobroRows : [];
             detectedAgents = Array.isArray(d.detectedAgents) ? d.detectedAgents : [];
-            recoveredTodayCount = parseInt(d.recoveredTodayCount, 10) || 0;
+            const todayIso = getTodayISO();
+            const savedRecDate = d.recoveredTodayDate || fb;
+            if (savedRecDate === todayIso) {
+                recoveredTodayCount = parseInt(d.recoveredTodayCount, 10) || 0;
+                recoveredTodayDate = savedRecDate;
+            } else {
+                recoveredTodayCount = 0;
+                recoveredTodayDate = todayIso;
+            }
             currentFileMeta = (d.currentFileMeta && typeof d.currentFileMeta === 'object') ? d.currentFileMeta : null;
             previousFileMeta = (d.previousFileMeta && typeof d.previousFileMeta === 'object') ? d.previousFileMeta : null;
             importHistory = Array.isArray(d.importHistory) ? d.importHistory : [];
         }
 
         function saveAllToStorage() {
+            const todayIso = getTodayISO();
+            if (recoveredTodayDate && recoveredTodayDate !== todayIso) {
+                recoveredTodayCount = 0;
+            }
+            recoveredTodayDate = todayIso;
             const payload = {
                 savedAt: new Date().toISOString(),
                 recoveredTodayCount,
+                recoveredTodayDate,
                 detectedAgents: [...detectedAgents],
                 portfolio: [...portfolio],
                 balanceChanges: [...balanceChanges],
@@ -1859,6 +2009,7 @@
                     activeCoSubTab: activeCoSubTab || 'eligible',
                     activeQuickFilter: activeQuickFilter || null,
                     activeCopFilter: activeCopFilter || 'ALL',
+                    activeTagFilter: activeTagFilter || 'ALL',
                     nextDueFilter: { ...nextDueFilter },
                     sortConfig: { key: sortConfig?.key || 'default', dir: sortConfig?.dir || 'desc' },
                     coSortConfig: { key: coSortConfig?.key || 'default', dir: coSortConfig?.dir || 'desc' },
@@ -1926,6 +2077,10 @@
                         day: s.nextDueFilter.day || 'ALL'
                     };
                     syncNextDueFilterButtonsUI();
+                }
+                if (['ALL', 'ANY', 'red', 'orange', 'yellow', 'green', 'blue'].includes(s.activeTagFilter)) {
+                    activeTagFilter = s.activeTagFilter;
+                    syncTagFilterUI();
                 }
                 if (['ptp_today', 'critical', 'over30'].includes(s.activeQuickFilter)) {
                     activeQuickFilter = s.activeQuickFilter;
@@ -2187,6 +2342,7 @@
                 monthlyPayment: find(['monthly payment','payment amount','monthly pmt','pmt','cuota'], ['payment','monthly','pmt']),
                 interestRate: find(['intereses','interest','interest rate','apr','rate'], ['interes','interest','rate']),
                 paymentLeft: find(['payment left','payments left','remaining payments','cuotas restantes'], ['payment left','payments left','remaining']),
+                pymtsMade: find(['pymtsmade','pymts made','payments made','payment made','pmts made','cuotas pagadas'], ['pymtsmade','pymts made','payments made','pmts made']),
                 notes: find(['notes','note','comments','notas'], ['note','comment'])
             };
         }
@@ -2221,13 +2377,14 @@
                 results.push({
                     uniqueKey: refNumber ? normalizeText(refNumber) : `${normalizeText(sheetName)}::${normalizeText(accountId||fullName)}::${idx}`,
                     portfolioName: sheetName, accountId: accountId || refNumber || `ROW-${idx+1}`, refNumber: refNumber || '',
-                    name: fullName || 'Sin Nombre', agent: map.collector ? String(row[map.collector]||'').trim() : '',
+                    name: fullName || 'Sin Nombre', lastName: map.lastName ? String(row[map.lastName]||'').trim() : (fullName || ''), agent: map.collector ? String(row[map.collector]||'').trim() : '',
                     phone: mergeUniquePhones(...(map.phoneCols?.length ? map.phoneCols.map(c => row[c]) : [map.phone ? row[map.phone] : ''])),
                     email: mergeUniqueEmails(...(map.emailCols?.length ? map.emailCols.map(c => row[c]) : [map.email ? row[map.email] : ''])),
                     lang: '', nextDue, dpd, agingBaseDate: getTodayISO(), lastDelinquentDpd: dpd > 0 ? dpd : 0, markedCurrentDate: dpd <= 0 ? getTodayISO() : '',
                     currentBalance: map.balance ? parseCurrency(row[map.balance]) : 0, prevBalance: undefined,
                     monthlyPayment: pmt, interestRate: map.interestRate ? normalizeInterestRate(row[map.interestRate], 17.5) : 17.5,
                     paymentLeft: map.paymentLeft ? parseInt(parseCurrency(row[map.paymentLeft]),10) : 0,
+                    pymtsMade: (map.pymtsMade && String(row[map.pymtsMade] ?? '').trim() !== '') ? parseInt(parseCurrency(row[map.pymtsMade]), 10) : '',
                     lateFee: getDynamicLateFee(dpd, pmt), crmStatus: dpd <= 0 ? 'Al Día / Pagado' : 'Pendiente', ptpDate: '',
                     notes: map.notes ? String(row[map.notes]||'').trim() : '', isNew: false
                 });
@@ -2284,10 +2441,13 @@
                     newChanges.push({ refNumber:inc.refNumber||inc.accountId, accountId:inc.accountId, name:inc.name, portfolioName:inc.portfolioName, prevBalance:pb, newBalance:nb, diff, changeType:ct, reason:ct==='PAYOFF'?'Liquidado ($0.00)':(diff<0?'Reducción de Balance':'Aumento de Balance') });
                     inc.prevBalance = pb;
                 }
-                inc.agent = inc.agent || prev.agent || ''; inc.phone = inc.phone || prev.phone || ''; inc.email = inc.email || prev.email || ''; inc.lang = prev.lang || inc.lang || '';
-                inc.ptpDate = prev.ptpDate || ''; inc.notes = prev.notes || inc.notes || '';
+                inc.agent = inc.agent || prev.agent || ''; inc.phone = mergeUniquePhones(prev.phone, inc.phone); inc.email = mergeUniqueEmails(prev.email, inc.email); inc.lang = prev.lang || inc.lang || '';
+                inc.ptpDate = prev.ptpDate || ''; inc.notes = prev.notes || inc.notes || ''; inc.tagColor = prev.tagColor || '';
                 inc.monthlyPayment = inc.monthlyPayment || prev.monthlyPayment || 0; inc.interestRate = inc.interestRate || prev.interestRate || 17.5;
-                inc.paymentLeft = inc.paymentLeft || prev.paymentLeft || 0; inc.coDiscount = prev.coDiscount || inc.coDiscount; inc.co10Approved = prev.co10Approved || inc.co10Approved;
+                inc.lastName = inc.lastName || prev.lastName || '';
+                inc.paymentLeft = inc.paymentLeft || prev.paymentLeft || 0;
+                inc.pymtsMade = (inc.pymtsMade !== '' && inc.pymtsMade !== undefined) ? inc.pymtsMade : (prev.pymtsMade !== undefined ? prev.pymtsMade : '');
+                inc.coDiscount = prev.coDiscount || inc.coDiscount; inc.co10Approved = prev.co10Approved || inc.co10Approved;
                 inc.nextDue = inc.nextDue || prev.nextDue || '';
                 inc.markedCurrentDate = (inc.nextDue && prev.nextDue && inc.nextDue !== prev.nextDue) ? '' : (prev.markedCurrentDate || '');
                 const wasCurr = isAccountCurrent(prev), nowCurr = inc.dpd <= 0;
@@ -2408,19 +2568,64 @@
             const tb = document.getElementById('balanceChangesBody'); if (!tb) return;
             const ft = document.getElementById('balanceChangeFilterType')?.value || 'ALL';
             const sortBy = document.getElementById('balanceChangeSortBy')?.value || 'diff_desc';
-            const list = balanceChanges.filter(c => Math.abs(parseCurrency(c.diff)) >= 0.01 && (ft === 'ALL' || c.changeType === ft));
+            const list = balanceChanges
+                .map((ch, origIdx) => ({ ch, origIdx }))
+                .filter(({ ch }) => Math.abs(parseCurrency(ch.diff)) >= 0.01 && (ft === 'ALL' || ch.changeType === ft));
 
             list.sort((a, b) => {
-                if (sortBy === 'diff_desc') return Math.abs(parseCurrency(b.diff)) - Math.abs(parseCurrency(a.diff));
-                if (sortBy === 'diff_asc') return Math.abs(parseCurrency(a.diff)) - Math.abs(parseCurrency(b.diff));
-                if (sortBy === 'new_desc') return parseCurrency(b.newBalance) - parseCurrency(a.newBalance);
-                if (sortBy === 'new_asc') return parseCurrency(a.newBalance) - parseCurrency(b.newBalance);
-                if (sortBy === 'prev_desc') return parseCurrency(b.prevBalance) - parseCurrency(a.prevBalance);
-                if (sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''));
+                if (sortBy === 'diff_desc') return Math.abs(parseCurrency(b.ch.diff)) - Math.abs(parseCurrency(a.ch.diff));
+                if (sortBy === 'diff_asc') return Math.abs(parseCurrency(a.ch.diff)) - Math.abs(parseCurrency(b.ch.diff));
+                if (sortBy === 'new_desc') return parseCurrency(b.ch.newBalance) - parseCurrency(a.ch.newBalance);
+                if (sortBy === 'new_asc') return parseCurrency(a.ch.newBalance) - parseCurrency(b.ch.newBalance);
+                if (sortBy === 'prev_desc') return parseCurrency(b.ch.prevBalance) - parseCurrency(a.ch.prevBalance);
+                if (sortBy === 'name_asc') return String(a.ch.name || '').localeCompare(String(b.ch.name || ''));
                 return 0;
             });
 
-            tb.innerHTML = list.length ? list.map(ch => `<tr class="t-row"><td class="py-2 px-4"><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(ch.refNumber)}')" class="vc-copy-pill">${escapeHTML(ch.refNumber)} <i class="far fa-copy text-[9px] opacity-70"></i></button></td><td class="py-2 px-3">${escapeHTML(ch.name)}</td><td class="py-2 px-3">${escapeHTML(ch.portfolioName)}</td><td class="py-2 px-3 text-right">${formatUSD(ch.prevBalance)}</td><td class="py-2 px-3 text-right font-semibold">${formatUSD(ch.newBalance)}</td><td class="py-2 px-3 text-right ${ch.diff<0?'text-emerald-600':'text-amber-600'}">${formatUSD(ch.diff)}</td><td class="py-2 px-4">${escapeHTML(ch.reason)}</td></tr>`).join('') : `<tr><td colspan="7" class="py-4 text-center t-text-muted">Sin cambios detectados.</td></tr>`;
+            tb.innerHTML = list.length ? list.map(({ ch, origIdx }) => `<tr class="t-row">
+                <td class="py-2 px-4"><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(ch.refNumber)}')" class="vc-copy-pill">${escapeHTML(ch.refNumber)} <i class="far fa-copy text-[9px] opacity-70"></i></button></td>
+                <td class="py-2 px-3">${escapeHTML(ch.name)}</td>
+                <td class="py-2 px-3">${escapeHTML(ch.portfolioName)}</td>
+                <td class="py-2 px-3 text-right">${formatUSD(ch.prevBalance)}</td>
+                <td class="py-2 px-3 text-right font-semibold">${formatUSD(ch.newBalance)}</td>
+                <td class="py-2 px-3 text-right ${ch.diff<0?'text-emerald-600':'text-amber-600'}">${formatUSD(ch.diff)}</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span>${escapeHTML(ch.reason)}</span>
+                        ${ch.diff < 0 ? `<button type="button" onclick="sendBalanceChangeToCuadro(${origIdx})" title="Enviar este pago al Cuadro de Cobro" class="px-2 py-0.5 rounded-md text-[10px] font-semibold badge-accent-soft shrink-0">+ Cuadro</button>` : ''}
+                    </div>
+                </td>
+            </tr>`).join('') : `<tr><td colspan="7" class="py-4 text-center t-text-muted">Sin cambios detectados.</td></tr>`;
+        }
+
+        function sendBalanceChangeToCuadro(origIdx) {
+            const ch = balanceChanges[origIdx]; if (!ch) return;
+            captureUndoSnapshot();
+            const acc = portfolio.find(a => normalizeText(a.refNumber) === normalizeText(ch.refNumber) || normalizeText(a.accountId) === normalizeText(ch.accountId));
+            const isPayoff = ch.changeType === 'PAYOFF';
+            const dpdRef = acc ? (acc.lastDelinquentDpd || getEffectiveDpd(acc) || 0) : 0;
+            const bucketGroup = isPayoff ? 'CO-AH' : (dpdRef <= 30 ? '-30' : (dpdRef <= 60 ? '+31' : '+61'));
+            const paidAmount = Number(Math.abs(parseCurrency(ch.diff)).toFixed(2));
+
+            cuadroCobroRows.unshift({
+                id: generateUniqueId(),
+                bucketGroup,
+                date: getTodayISO(),
+                account: ch.accountId || acc?.accountId || '',
+                contractNumber: ch.refNumber || ch.accountId || '',
+                memberName: ch.name || acc?.name || '',
+                typeOfPayment: isPayoff ? 'CO' : 'MP',
+                daysDelinquent: isPayoff ? 0 : dpdRef,
+                amountUsd: paidAmount,
+                additionalMp: 0,
+                invoice: '',
+                regularMp: acc ? parseCurrency(acc.monthlyPayment) : 0,
+                comments: isPayoff ? 'Payoff' : (dpdRef > 30 ? '1MP+1LF' : '1MP')
+            });
+
+            saveAllToStorage();
+            refreshAllUI();
+            showToast(`${ch.name} (${formatUSD(paidAmount)}) enviado a Cuadro de Cobro (${bucketGroup}).`, 'success', true);
         }
         function copyBalanceChangeRefs() { const r = balanceChanges.map(c=>c.refNumber).filter(Boolean); copyTextFallback(r.join('\n')); showToast(`${r.length} VC- copiados.`, 'success'); }
         function exportBalanceChangesExcel() { if (!balanceChanges.length) return; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(balanceChanges), 'Cambios_Balance'); XLSX.writeFile(wb, `Ascendant_Cambios_Balance_${getTodayISO()}.xlsx`); }
@@ -2440,15 +2645,21 @@
             document.getElementById('commProgressBar').style.width = `${Math.min(100, pct)}%`;
             document.getElementById('kpiCurrentCount').innerText = curr; document.getElementById('kpiTotalCount').innerText = `/ ${total} total`;
             document.getElementById('kpiDelinquentCount').innerText = total - curr; document.getElementById('kpiNeededNextTier').innerText = needed;
-            document.getElementById('commNextTargetText').innerText = !total ? 'Sube tu cartera' : (nextTier ? `Faltan ${needed} para ${nextTier.pct}% ($${nextTier.payout})` : 'Meta máxima (95%+)');
+            document.getElementById('commNextTargetText').innerText = !total ? 'Sube tu cartera' : (nextTier ? `Faltan ${needed} para ${nextTier.pct}%` : 'Meta máxima (95%+)');
             const mg = document.getElementById('metaRemainingGrid');
-            if (mg) mg.innerHTML = META_TARGETS.map(t => { const df = total ? ((t/100)*total)-curr : 0; return `<div class="rounded-xl border px-2.5 py-2 flex items-center justify-between ${total&&df<=0?'nav-tab-active':'t-subtle'}"><span class="text-[11px] font-semibold">${t}%</span><span class="text-xs font-bold">${df>0?'+':''}${df.toFixed(2)}</span></div>`; }).join('');
+            if (mg) mg.innerHTML = META_TARGETS.map(t => {
+                const df = total ? ((t / 100) * total) - curr : 0;
+                const done = total > 0 && df <= 0;
+                return `<div class="rounded-full px-3 py-1.5 flex items-center justify-between transition ${done ? 'nav-tab-active' : 't-subtle border border-transparent'}">
+                    <span class="text-[11px] font-semibold flex items-center gap-1">${done ? '<i class="fas fa-check text-[9px]"></i>' : ''}${t}%</span>
+                    <span class="text-[11px] font-bold tabular-nums">${df.toFixed(1)}</span>
+                </div>`;
+            }).join('');
             const today = getTodayISO();
             document.getElementById('kpiPtpToday').innerText = portfolio.filter(a => a.ptpDate===today && !isAccountCurrent(a)).length;
             document.getElementById('kpiCriticalCount').innerText = portfolio.filter(a => !isAccountCurrent(a) && getEffectiveDpd(a)>60).length;
-            document.getElementById('kpiOver30Count').innerText = portfolio.filter(a => !isAccountCurrent(a) && getEffectiveDpd(a)>30).length;
             document.getElementById('kpiRecoveredSession').innerText = recoveredTodayCount;
-            ['ptp_today','critical','over30'].forEach(k => document.getElementById(`kpiCard_${k}`)?.classList.toggle('kpi-card-active', activeQuickFilter === k));
+            ['ptp_today','critical'].forEach(k => document.getElementById(`kpiCard_${k}`)?.classList.toggle('kpi-card-active', activeQuickFilter === k));
         }
         function populatePortfolioFilterDropdown() {
             const s = document.getElementById('colFilterPortfolio'); if (!s) return;
@@ -2606,8 +2817,69 @@
             saveUIState();
         }
 
+        const TAG_COLOR_META = {
+            red: { label: 'Rojo', dot: 'bg-rose-500' },
+            orange: { label: 'Naranja', dot: 'bg-orange-500' },
+            yellow: { label: 'Amarillo', dot: 'bg-amber-400' },
+            green: { label: 'Verde', dot: 'bg-emerald-500' },
+            blue: { label: 'Azul', dot: 'bg-blue-500' }
+        };
+        let activeTagFilter = 'ALL';
+
+        function setTagFilter(color) {
+            activeTagFilter = (activeTagFilter === color) ? 'ALL' : color;
+            window._carteraRenderLimit = 100;
+            syncTagFilterUI();
+            renderTable();
+            saveUIState();
+        }
+
+        function syncTagFilterUI() {
+            document.querySelectorAll('[data-tag-filter]').forEach(btn => {
+                const key = btn.getAttribute('data-tag-filter');
+                const isAct = activeTagFilter === key;
+                if (key === 'ANY') {
+                    btn.className = `px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${isAct ? 'badge-accent-soft' : 't-text-muted hover:t-text-main'}`;
+                } else {
+                    btn.classList.toggle('ring-2', isAct);
+                    btn.classList.toggle('ring-offset-1', isAct);
+                    btn.classList.toggle('scale-110', isAct);
+                }
+            });
+            document.getElementById('clearTagFilterBtn')?.classList.toggle('hidden', activeTagFilter === 'ALL');
+        }
+
+        function setAccountTagColor(idx, color) {
+            const acc = portfolio[idx]; if (!acc) return;
+            captureUndoSnapshot();
+            // Si vuelve a tocar el mismo color o elige '', remueve el tag de esa cuenta individualmente
+            const nextColor = (!color || acc.tagColor === color) ? '' : color;
+            acc.tagColor = nextColor;
+            saveAllToStorage();
+            renderTable();
+            if (selectedClientIndex === idx) renderDrawerTagPicker();
+            showToast(nextColor ? `Tag ${TAG_COLOR_META[nextColor]?.label || ''} asignado a ${acc.name}.` : `Tag removido de ${acc.name}.`, 'info', true);
+        }
+
+        function renderDrawerTagPicker() {
+            const wrap = document.getElementById('drawerTagPicker');
+            if (!wrap || selectedClientIndex === null) return;
+            const acc = portfolio[selectedClientIndex];
+            const cur = acc?.tagColor || '';
+            const dots = Object.entries(TAG_COLOR_META).map(([key, meta]) => {
+                const active = cur === key;
+                return `<button type="button" onclick="setAccountTagColor(${selectedClientIndex},'${key}')" title="${active ? `Quitar tag ${meta.label}` : `Marcar en ${meta.label}`}" class="w-3.5 h-3.5 rounded-full ${meta.dot} transition-transform hover:scale-110 ${active ? 'ring-2 ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'}"></button>`;
+            }).join('');
+            const clearBtn = cur
+                ? `<button type="button" onclick="setAccountTagColor(${selectedClientIndex},'')" title="Quitar tag de este contrato" class="ml-0.5 text-[10px] t-text-muted hover:text-rose-500 px-1"><i class="fas fa-times"></i></button>`
+                : '';
+            wrap.innerHTML = dots + clearBtn;
+        }
+
         function resetFilters() {
             activeQuickFilter = null;
+            activeTagFilter = 'ALL';
+            syncTagFilterUI();
             nextDueFilter = { year: 'ALL', month: 'ALL', day: 'ALL' };
             syncNextDueFilterButtonsUI();
             ['searchInput','colFilterClient','colFilterContact','colFilterNotes'].forEach(id => { const e=document.getElementById(id); if(e) e.value=''; });
@@ -2632,6 +2904,8 @@
                 if (activeQuickFilter === 'ptp_today' && (acc.ptpDate !== today || isCurr)) return false;
                 if (activeQuickFilter === 'critical' && (isCurr || dpd <= 60)) return false;
                 if (activeQuickFilter === 'over30' && (isCurr || dpd <= 30)) return false;
+                if (activeTagFilter === 'ANY' && !acc.tagColor) return false;
+                if (activeTagFilter !== 'ALL' && activeTagFilter !== 'ANY' && acc.tagColor !== activeTagFilter) return false;
                 if (q && !normalizeText(`${acc.name} ${acc.refNumber} ${acc.accountId} ${acc.phone} ${acc.email} ${acc.notes}`).includes(q)) return false;
                 if (bVal === 'DELINQUENT_ONLY' && isCurr) return false;
                 if (bVal !== 'ALL' && bVal !== 'DELINQUENT_ONLY' && bCode !== bVal) return false;
@@ -2667,7 +2941,14 @@
             const minAdjOf = (a) => { if (isAccountCurrent(a)) return 0; const d=getEffectiveDpd(a); if (d<=30) return 0; const p=parseFloat(a.monthlyPayment)||0; return p+getDynamicLateFee(d,p); };
             filtered.sort((a, b) => {
                 const dA = getEffectiveDpd(a.acc), dB = getEffectiveDpd(b.acc);
-                if (sortConfig.key === 'default') { const cA=isAccountCurrent(a.acc), cB=isAccountCurrent(b.acc); if(cA!==cB) return cA?1:-1; return dB-dA; }
+                if (sortConfig.key === 'default') {
+                    const cA = isAccountCurrent(a.acc), cB = isAccountCurrent(b.acc);
+                    if (cA !== cB) return cA ? 1 : -1;
+                    const ptpOverA = !cA && Boolean(a.acc.ptpDate && a.acc.ptpDate < today);
+                    const ptpOverB = !cB && Boolean(b.acc.ptpDate && b.acc.ptpDate < today);
+                    if (ptpOverA !== ptpOverB) return ptpOverA ? -1 : 1;
+                    return dB - dA;
+                }
                 if (sortConfig.key === 'dpd') return (dA - dB) * dir;
                 if (sortConfig.key === 'bucket') return (getAgingBucket(dA).order - getAgingBucket(dB).order) * dir;
                 if (sortConfig.key === 'nextDue') return (a.acc.nextDue || (dir === 1 ? '9999-12-31' : '0000-01-01')).localeCompare(b.acc.nextDue || (dir === 1 ? '9999-12-31' : '0000-01-01')) * dir;
@@ -2684,7 +2965,7 @@
             document.querySelectorAll('[id^="sortIcon_"]').forEach(i => i.className = 'fas fa-sort text-[10px] opacity-50');
             const ai = document.getElementById(`sortIcon_${sortConfig.key}`); if (ai) ai.className = `fas fa-sort-${sortConfig.dir==='asc'?'up':'down'} text-[10px]`;
             document.getElementById('showingCountBadge').innerText = `${filtered.length} cuentas`;
-            if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="11" class="py-10 text-center t-text-muted">${portfolio.length?'Sin resultados para los filtros.':'Abre <strong>Fuentes</strong> arriba para cargar tu Excel de Cartera.'}</td></tr>`; return; }
+            if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center t-text-muted">${portfolio.length?'Sin resultados para los filtros.':'Abre <strong>Fuentes</strong> arriba para cargar tu Excel de Cartera.'}</td></tr>`; return; }
 
             const limit = window._carteraRenderLimit || 100;
             const visibleRows = filtered.slice(0, limit);
@@ -2699,7 +2980,10 @@
                 const refCode = acc.refNumber || acc.accountId;
                 return `<tr oncontextmenu="openCarteraContextMenu(event,${index})" class="t-row">
                     <td class="py-2.5 px-4 max-w-[250px]">
-                        <div class="font-semibold t-text-main truncate">${escapeHTML(acc.name)}</div>
+                        <div class="font-semibold t-text-main truncate flex items-center gap-1.5">
+                            ${acc.tagColor && TAG_COLOR_META[acc.tagColor] ? `<span title="Tag ${TAG_COLOR_META[acc.tagColor].label} (clic derecho para cambiar o quitar)" class="w-2.5 h-2.5 rounded-full ${TAG_COLOR_META[acc.tagColor].dot} shrink-0"></span>` : ''}
+                            <span class="truncate">${escapeHTML(acc.name)}</span>
+                        </div>
                         <div class="flex flex-wrap items-center gap-1.5 mt-1">
                             <button type="button" onclick="quickCopyContract(event,'${escapeJsStr(refCode)}')" title="Clic izquierdo para copiar contrato" class="vc-copy-pill">${escapeHTML(refCode)} <i class="far fa-copy text-[9px] opacity-75"></i></button>
                             <span class="text-[11px] t-text-muted truncate">${escapeHTML(acc.portfolioName)}</span>
@@ -2720,8 +3004,10 @@
                         })()}
                     </td>
                     <td class="py-2.5 px-2.5 font-mono font-semibold">${formatUSD(acc.currentBalance)}</td>
-                    <td class="py-2.5 px-2.5 font-mono font-semibold ${dpd>60?'text-rose-500':(dpd>0?'':'text-emerald-500')}">${dpd}d</td>
-                    <td class="py-2.5 px-2.5"><span class="inline-flex items-center gap-1.5 text-[11px]"><span class="w-1.5 h-1.5 rounded-full ${bucket.dot}"></span>${bucket.label}</span></td>
+                    <td class="py-3 px-2.5 whitespace-nowrap">
+                        <div class="font-mono text-xs font-bold ${dpd>60?'text-rose-500':(dpd>0?'t-text-main':'text-emerald-500')}">${dpd}d</div>
+                        <div class="inline-flex items-center gap-1 text-[10px] t-text-muted mt-0.5"><span class="w-1.5 h-1.5 rounded-full ${bucket.dot}"></span>${bucket.label}</div>
+                    </td>
                     <td class="py-2.5 px-2.5 whitespace-nowrap">
                         ${(() => {
                             const nd = getNextDueCutoffInfo(acc.nextDue);
@@ -2734,8 +3020,19 @@
                         })()}
                     </td>
                     <td class="py-2.5 px-2.5 text-[11px]">${escapeHTML(acc.crmStatus)}</td>
-                    <td class="py-2.5 px-2.5 text-[11px]">${isCurr?'<span class="t-text-faint">Al Día</span>':(dpd>30?`<strong>${formatUSD(minAdj)}</strong>`:(dpd>10?`Fee ${formatUSD(fee)}`:'En gracia'))}</td>
-                    <td class="py-2.5 px-2.5 font-mono text-[11px]">${acc.ptpDate||'—'}</td>
+                    <td class="py-2.5 px-2.5 text-[11px] whitespace-nowrap">${isCurr?'<span class="t-text-faint">Al Día</span>':(dpd>10?`<strong>${formatUSD(minAdj)}</strong>`:`<strong>${formatUSD(pmt)}</strong>`)}</td>
+                    <td class="py-2.5 px-2.5 whitespace-nowrap">
+                        ${(() => {
+                            if (!acc.ptpDate) return '<span class="font-mono text-[11px] t-text-faint">—</span>';
+                            if (!isCurr && acc.ptpDate < today) {
+                                return `<div class="font-mono text-[11px] font-semibold text-rose-500">${escapeHTML(acc.ptpDate)}</div><span class="inline-block mt-0.5 px-1.5 rounded text-[9px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30">PTP Vencida</span>`;
+                            }
+                            if (!isCurr && acc.ptpDate === today) {
+                                return `<div class="font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-400">${escapeHTML(acc.ptpDate)}</div><span class="inline-block mt-0.5 px-1.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">Hoy</span>`;
+                            }
+                            return `<span class="font-mono text-[11px]">${escapeHTML(acc.ptpDate)}</span>`;
+                        })()}
+                    </td>
                     <td class="py-2.5 px-2.5 max-w-[150px] truncate text-[11px] t-text-muted">${escapeHTML(lastNote||'—')}</td>
                     <td class="py-2.5 px-4 text-right whitespace-nowrap">
                         <div class="inline-flex gap-1">
@@ -2748,7 +3045,7 @@
             }).join('');
 
             const loadMoreRow = remaining > 0
-                ? `<tr><td colspan="11" class="py-3 px-4 text-center t-subtle">
+                ? `<tr><td colspan="10" class="py-3 px-4 text-center t-subtle">
                     <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
                         <span class="t-text-muted">Mostrando <strong>${visibleRows.length}</strong> de <strong>${filtered.length}</strong> cuentas</span>
                         <button type="button" onclick="loadMoreCarteraRows(100)" class="btn-accent px-3 py-1 rounded-lg text-[11px] font-semibold">Mostrar +100</button>
@@ -2776,11 +3073,23 @@
             else { if (acc.crmStatus==='Pendiente'||acc.crmStatus==='No Contesta') acc.crmStatus='Contactado'; acc.notes = (acc.notes?acc.notes+'\n':'') + `Se dejó mensaje de voz — [${getShortTimestamp()}]`; showToast(`${acc.name}: Voicemail registrado.`, 'info', true); }
             saveAllToStorage(); refreshAllUI();
         }
+        function advanceNextDuePastToday(iso) {
+            if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+            const today = getTodayISO();
+            let cur = iso, guard = 0;
+            while (cur <= today && guard < 36) {
+                cur = addMonthsISO(cur, 1);
+                guard++;
+            }
+            return cur;
+        }
+
         function markAccountCurrentQuick(idx) {
             const acc = portfolio[idx]; if (!acc) return; captureUndoSnapshot();
             const pd = getEffectiveDpd(acc); if (pd > 0) { acc.lastDelinquentDpd = pd; recoveredTodayCount++; registerRecoveredInCuadro(acc, pd); }
+            if (acc.nextDue && acc.nextDue <= getTodayISO()) acc.nextDue = advanceNextDuePastToday(acc.nextDue);
             acc.dpd = 0; acc.agingBaseDate = getTodayISO(); acc.markedCurrentDate = getTodayISO(); acc.crmStatus = 'Al Día / Pagado';
-            acc.notes = (acc.notes?acc.notes+'\n':'') + `Marcada al día — [${getShortTimestamp()}]`;
+            acc.notes = (acc.notes?acc.notes+'\n':'') + `Marcada al día${acc.nextDue ? ` · NextDue: ${acc.nextDue}` : ''} — [${getShortTimestamp()}]`;
             saveAllToStorage(); refreshAllUI(); showToast(`${acc.name} marcada Al Día y registrada en Cuadro de Cobro.`, 'success', true);
         }
         function markAccountDelinquentQuick(idx) {
@@ -2923,6 +3232,7 @@
             document.getElementById('drawerNewNote').value = '';
             editingDrawerNoteIdx = null;
             renderDrawerNotesHistory();
+            renderDrawerTagPicker();
 
             const alerts = getContractCrossAlerts(acc), cb = document.getElementById('drawerCrossAlertsBox'), cl = document.getElementById('drawerCrossAlertsList');
             if (cb && cl) {
@@ -3092,9 +3402,7 @@
             document.getElementById('drawerCoQuickDiscount').innerText = `-${formatUSD(discAmt)}`;
             document.getElementById('drawerCoQuickPayoff').innerText = formatUSD(payoff);
             document.getElementById('drawerCoQuickCompare').innerText = bal > 0
-                ? (coInfo.accruedInterest > 0
-                    ? `Base CO: ${formatUSD(coInfo.principal)} + ${formatUSD(coInfo.accruedInterest)} int. diario (${coInfo.days}d a ${coInfo.rate}% desde ${coInfo.prevDueDate}) = ${formatUSD(bal)} · Ahorra ${formatUSD(discAmt)}.`
-                    : `Base CO: ${formatUSD(bal)} (0d int. diario) · Ahorra ${formatUSD(discAmt)} → Paga ${formatUSD(payoff)}.`)
+                ? `Comparativa: ahorra ${formatUSD(discAmt)} frente a su Current Balance (${formatUSD(bal)} → ${formatUSD(payoff)}).`
                 : 'Sin balance pendiente para aplicar descuento Cash-Out.';
         }
         function setDrawerCoQuickPct(pct) {
@@ -3327,7 +3635,13 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             const acc = portfolio[selectedClientIndex], wasCurr = isAccountCurrent(acc), prevDpd = getEffectiveDpd(acc);
             const st = document.getElementById('drawerStatusSelect').value;
             let dpd = parseInt(document.getElementById('drawerAgingInput').value,10)||0;
-            if (st === 'Al Día / Pagado' || st === 'Ajuste Pre-Aprobado') { dpd = 0; acc.markedCurrentDate = getTodayISO(); } else { acc.markedCurrentDate = ''; }
+            if (st === 'Al Día / Pagado' || st === 'Ajuste Pre-Aprobado') {
+                dpd = 0;
+                acc.markedCurrentDate = getTodayISO();
+                if (!wasCurr && acc.nextDue && acc.nextDue <= getTodayISO()) acc.nextDue = advanceNextDuePastToday(acc.nextDue);
+            } else {
+                acc.markedCurrentDate = '';
+            }
             const p1 = (document.getElementById('drawerPhoneInput')?.value || '').trim();
             const p2 = (document.getElementById('drawerPhoneInput2')?.value || '').trim();
             const e1 = (document.getElementById('drawerEmailInput')?.value || '').trim();
@@ -3346,7 +3660,18 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
         function openCarteraContextMenu(e, idx) {
             e.preventDefault(); const acc = portfolio[idx]; if (!acc) return;
             const m = document.getElementById('customContextMenu');
+            const tagDotsHtml = Object.entries(TAG_COLOR_META).map(([key, meta]) => {
+                const isAct = acc.tagColor === key;
+                return `<button type="button" onclick="hideContextMenu();setAccountTagColor(${idx},'${key}')" title="${isAct ? `Quitar tag ${meta.label}` : `Marcar ${meta.label}`}" class="w-4 h-4 rounded-full ${meta.dot} transition-transform hover:scale-110 ${isAct ? 'ring-2 ring-offset-1 scale-110' : ''}"></button>`;
+            }).join('');
             m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(acc.name)}</div>
+                <div class="px-3 py-2 border-b t-border flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-semibold t-text-muted uppercase">Tag</span>
+                    <div class="flex items-center gap-1.5">
+                        ${tagDotsHtml}
+                        ${acc.tagColor ? `<button type="button" onclick="hideContextMenu();setAccountTagColor(${idx},'')" title="Quitar tag de este contrato" class="ml-1 text-[10px] font-semibold text-rose-500 hover:bg-rose-500/10 px-1.5 py-0.5 rounded-md"><i class="fas fa-times"></i></button>` : ''}
+                    </div>
+                </div>
                 <button onclick="hideContextMenu();openDrawer(${idx})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-sliders-h w-3.5"></i> Gestionar Cuenta</button>
                 <button onclick="hideContextMenu();quickLogCallAction(${idx},'NO_ANSWER')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-phone-slash w-3.5 t-text-muted"></i> No Contesta (1 clic)</button>
                 <button onclick="hideContextMenu();quickLogCallAction(${idx},'VOICEMAIL')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-voicemail w-3.5 t-text-muted"></i> Dejó Voicemail (1 clic)</button>
@@ -3374,7 +3699,7 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
         function handleCoContractComboInput(v) { const q = normalizeText(v); if (!q) return; const h = portfolio.find(a => normalizeText(`${a.refNumber} ${a.accountId} ${a.name}`).includes(q)); if (h) loadContractIntoPrincipalCalc(h); }
         function loadContractIntoPrincipalCalc(acc) {
             const coInfo = getCoBalanceBreakdown(acc);
-            document.getElementById('coSelectedContractLabel').innerText = `${acc.refNumber||acc.accountId} · ${acc.name}${coInfo.accruedInterest > 0 ? ` (+${formatUSD(coInfo.accruedInterest)} int. ${coInfo.days}d)` : ''}`;
+            document.getElementById('coSelectedContractLabel').innerText = `${acc.refNumber||acc.accountId} · ${acc.name}`;
             document.getElementById('coCalcBalance').value = coInfo.coBalance || 0;
             document.getElementById('coCalcPmt').value = parseCurrency(acc.monthlyPayment)||0;
             document.getElementById('coCalcLeft').value = acc.paymentLeft || Math.max(1, Math.round((coInfo.coBalance||0)/Math.max(1, parseCurrency(acc.monthlyPayment)||250)));
@@ -3468,27 +3793,180 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             if (tb) tb.innerHTML = elg.length ? elg.map(a => {
                 const coInfo = getCoBalanceBreakdown(a);
                 const bal = coInfo.coBalance, d = a.coDiscount || 5, sk = escapeJsStr(a.uniqueKey), refCode = a.refNumber || a.accountId;
-                return `<tr oncontextmenu="event.preventDefault();openCoDetailModalByKey('${sk}')" class="t-row">
+                return `<tr oncontextmenu="openCoContextMenu(event,'${sk}')" class="t-row">
                     <td class="py-2.5 px-4">
                         <div class="font-semibold t-text-main">${escapeHTML(a.name)}</div>
-                        <button type="button" onclick="quickCopyContract(event,'${escapeJsStr(refCode)}')" oncontextmenu="event.preventDefault();event.stopPropagation();openCoDetailModalByKey('${sk}')" title="Clic izq: copiar VC- · Clic der: ver detalles" class="vc-copy-pill mt-1">${escapeHTML(refCode)} <i class="far fa-copy text-[9px] opacity-75"></i></button>
+                        <button type="button" onclick="quickCopyContract(event,'${escapeJsStr(refCode)}')" oncontextmenu="openCoContextMenu(event,'${sk}')" class="vc-copy-pill mt-1">${escapeHTML(refCode)} <i class="far fa-copy text-[9px] opacity-75"></i></button>
                     </td>
                     <td class="py-2.5 px-3">${escapeHTML(a.email||'—')}</td>
-                    <td class="py-2.5 px-3 text-right font-mono">
-                        <div class="font-semibold t-text-main">${formatUSD(bal)}</div>
-                        ${coInfo.accruedInterest > 0 ? `<div class="text-[10px] t-text-muted">+${formatUSD(coInfo.accruedInterest)} int (${coInfo.days}d)</div>` : ''}
-                    </td>
+                    <td class="py-2.5 px-3 text-right font-mono font-semibold t-text-main">${formatUSD(bal)}</td>
                     <td class="py-2.5 px-3 text-right font-mono">${formatUSD(a.monthlyPayment)}</td>
                     <td class="py-2.5 px-3 text-center">${a.paymentLeft||'—'}</td>
                     <td class="py-2.5 px-3 text-center">${normalizeInterestRate(a.interestRate, 17.5)}%</td>
                     <td class="py-2.5 px-3 text-center"><select onchange="updateCoRowDiscount('${sk}',this.value)" class="t-input border rounded-lg px-1.5 py-1 text-xs font-medium"><option value="5" ${d==5?'selected':''}>5%</option><option value="8" ${d==8?'selected':''}>8%</option><option value="10" ${d==10?'selected':''}>10% (Aprob.)</option></select></td>
                     <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">${formatUSD(bal*(1-d/100))}</td>
-                    <td class="py-2.5 px-4 text-right"><button onclick="openCoDetailModalByKey('${sk}')" class="btn-accent px-2.5 py-1 rounded-lg text-[11px] font-medium">Pitch / Detalle</button></td></tr>`;
+                    <td class="py-2.5 px-4 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><button type="button" onclick="openCoPaidOffModal('${sk}',null)" class="px-2 py-1 text-[11px] text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 rounded-lg hover:bg-emerald-500/10 font-medium">Paid Off</button><button onclick="openCoDetailModalByKey('${sk}')" class="btn-accent px-2.5 py-1 rounded-lg text-[11px] font-medium">Pitch / Detalle</button></div></td></tr>`;
             }).join('') : `<tr><td colspan="9" class="py-8 text-center t-text-muted">No hay contratos al día (Aging = 0) cargados.</td></tr>`;
             renderCoProspectsTable();
         }
         function updateCoRowDiscount(k, v) { const a = portfolio.find(x => x.uniqueKey === k); if (!a) return; a.coDiscount = parseInt(v,10); saveAllToStorage(); renderCoSection(); if (a.coDiscount === 10) openCoDetailModal(a); }
         function openCoDetailModalByKey(k) { const a = portfolio.find(x => x.uniqueKey === k); if (a) openCoDetailModal(a); }
+
+        function sendQuickCoEmailByKey(k) {
+            const acc = portfolio.find(x => x.uniqueKey === k); if (!acc) return;
+            const disc = acc.coDiscount || 5;
+            if (disc === 10 && !acc.co10Approved) {
+                openCoDetailModal(acc);
+                showToast('El 10% requiere confirmar aprobación gerencial antes de enviar.', 'warning');
+                return;
+            }
+            const coInfo = getCoBalanceBreakdown(acc);
+            const bal = coInfo.coBalance;
+            const pmt = parseCurrency(acc.monthlyPayment) || 250;
+            const left = acc.paymentLeft || Math.max(1, Math.round(bal / Math.max(1, pmt)));
+            const discDollar = bal * (disc / 100);
+            const payoff = bal - discDollar;
+            const totFin = pmt * left;
+            const sav = Math.max(0, totFin - payoff);
+            const refCode = acc.refNumber || acc.accountId || '';
+
+            const body = `Dear Member(s): ${acc.name},
+
+You're currently on track to pay over ${formatUSD(totFin)} — but today, you have an opportunity to close everything for significantly less. ${refCode}
+
+🔹 Current Balance: ${formatUSD(bal)}
+
+🔹 Remaining Plan: ${left} payments × ${formatUSD(pmt)} = ${formatUSD(totFin)}
+
+🔹 Special Offer: Settle your account for just ${formatUSD(payoff)}
+
+🔹 Your Savings: ${formatUSD(sav)} in interest Plus Discount Applied.
+
+
+✅ Account paid in full
+
+✅ No more monthly payments
+
+🎁 Free 4-day / 3-night vacation certificate for two
+
+📩 Paid-in-full letter issued the same day
+
+
+This is a limited-time opportunity designed to help you resolve your account faster, save money, and eliminate future obligations.
+
+To move forward, simply reply to this email`;
+
+            triggerSafeMailto(acc.email || '', `Ascendant Holidays - Cash-Out Payoff Offer (${refCode})`, body);
+        }
+
+        function sendAccountToCoProspectByKey(k) {
+            const idx = portfolio.findIndex(x => x.uniqueKey === k);
+            if (idx >= 0) sendAccountToCoProspect(idx);
+        }
+
+        function openCoContextMenu(e, k) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            const acc = portfolio.find(x => x.uniqueKey === k); if (!acc) return;
+            const m = document.getElementById('customContextMenu'); if (!m) return;
+            const sk = escapeJsStr(acc.uniqueKey);
+            const refCode = escapeJsStr(acc.refNumber || acc.accountId || '');
+
+            m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(acc.name)}</div>
+                <button onclick="hideContextMenu();openCoPaidOffModal('${sk}',null)" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fas fa-check-circle w-3.5"></i> Paid Off → CO-AH</button>
+                <button onclick="hideContextMenu();sendQuickCoEmailByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-medium"><i class="fas fa-paper-plane w-3.5" style="color: var(--accent)"></i> Enviar Correo Rápido CO</button>
+                <button onclick="hideContextMenu();sendAccountToCoProspectByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-hand-holding-dollar w-3.5 t-text-muted"></i> Mover a CO Prospect</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();openCoDetailModalByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-sliders-h w-3.5 t-text-muted"></i> Abrir Pitch / Detalle</button>
+                <button onclick="hideContextMenu();copyTextFallback('${refCode}');showToast('Contrato copiado','success');" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="far fa-copy w-3.5 t-text-muted"></i> Copiar Contrato / VC-</button>`;
+
+            m.classList.remove('hidden');
+            const r = m.getBoundingClientRect();
+            m.style.left = `${Math.min(e.clientX, window.innerWidth - r.width - 10)}px`;
+            m.style.top = `${Math.min(e.clientY, window.innerHeight - r.height - 10)}px`;
+        }
+
+        let activePaidOffTarget = null;
+
+        function openCoPaidOffModal(uniqueKey = null, prospectId = null) {
+            const acc = uniqueKey ? portfolio.find(x => x.uniqueKey === uniqueKey) : null;
+            const prospect = prospectId ? coProspectsList.find(p => p.id === prospectId) : null;
+            const targetAcc = acc || (prospect ? portfolio.find(a => normalizeText(a.refNumber) === normalizeText(prospect.refNumber) || normalizeText(a.accountId) === normalizeText(prospect.accountId)) : null);
+            if (!targetAcc && !prospect) return;
+
+            activePaidOffTarget = { uniqueKey: targetAcc ? targetAcc.uniqueKey : null, prospectId: prospect ? prospect.id : null };
+
+            const disc = targetAcc?.coDiscount || 5;
+            const baseBal = targetAcc ? getCoBalanceBreakdown(targetAcc).coBalance : parseCurrency(prospect.balance);
+            const payoff = Number((baseBal * (1 - disc / 100)).toFixed(2));
+            const refCode = targetAcc ? (targetAcc.refNumber || targetAcc.accountId) : (prospect.refNumber || prospect.accountId);
+            const memberName = targetAcc ? targetAcc.name : prospect.name;
+
+            document.getElementById('coPaidOffTitle').innerText = `${memberName} (${refCode})`;
+            document.getElementById('coPaidOffSubtitle').innerText = `Balance: ${formatUSD(baseBal)} · ${disc}% OFF → ${formatUSD(payoff)}`;
+            document.getElementById('coPaidOffAmount').value = payoff;
+            document.getElementById('coPaidOffPayType').value = 'CO';
+            document.getElementById('coPaidOffInvoice').value = '';
+            document.getElementById('coPaidOffComments').value = '';
+
+            openAnimatedModal('coPaidOffModal');
+            setTimeout(() => document.getElementById('coPaidOffComments')?.focus(), 80);
+        }
+
+        function closeCoPaidOffModal() {
+            closeAnimatedModal('coPaidOffModal');
+            activePaidOffTarget = null;
+        }
+
+        function confirmCoPaidOffModal() {
+            if (!activePaidOffTarget) return;
+            const { uniqueKey, prospectId } = activePaidOffTarget;
+            const targetAcc = uniqueKey ? portfolio.find(x => x.uniqueKey === uniqueKey) : null;
+            const prospect = prospectId ? coProspectsList.find(p => p.id === prospectId) : null;
+            if (!targetAcc && !prospect) { closeCoPaidOffModal(); return; }
+
+            captureUndoSnapshot();
+            const disc = targetAcc?.coDiscount || 5;
+            const amountUsd = parseFloat(document.getElementById('coPaidOffAmount')?.value) || 0;
+            const payType = (document.getElementById('coPaidOffPayType')?.value || 'CO').trim() || 'CO';
+            const invoice = (document.getElementById('coPaidOffInvoice')?.value || '').trim();
+            const comments = (document.getElementById('coPaidOffComments')?.value || '').trim();
+
+            const refCode = targetAcc ? (targetAcc.refNumber || targetAcc.accountId) : (prospect.refNumber || prospect.accountId);
+            const accountNum = targetAcc ? (targetAcc.accountId || '') : (prospect.accountId || '');
+            const memberName = targetAcc ? targetAcc.name : prospect.name;
+            const regMp = targetAcc ? parseCurrency(targetAcc.monthlyPayment) : 0;
+
+            cuadroCobroRows.unshift({
+                id: generateUniqueId(),
+                bucketGroup: 'CO-AH',
+                date: getTodayISO(),
+                account: accountNum,
+                contractNumber: refCode,
+                memberName,
+                typeOfPayment: payType,
+                daysDelinquent: 0,
+                amountUsd: Number(amountUsd.toFixed(2)),
+                additionalMp: 0,
+                invoice,
+                regularMp: regMp,
+                comments: comments || `CO ${disc}% OFF`
+            });
+
+            if (targetAcc) {
+                targetAcc.currentBalance = 0;
+                targetAcc.dpd = 0;
+                targetAcc.crmStatus = 'Al Día / Pagado';
+                targetAcc.markedCurrentDate = getTodayISO();
+                targetAcc.notes = (targetAcc.notes ? targetAcc.notes + '\n' : '') + `Paid Off CO (${formatUSD(amountUsd)}${comments ? ` · ${comments}` : ''}) — [${getShortTimestamp()}]`;
+            }
+
+            coProspectsList = coProspectsList.filter(p => p.id !== prospectId && normalizeText(p.refNumber) !== normalizeText(refCode));
+
+            closeCoPaidOffModal();
+            saveAllToStorage();
+            refreshAllUI();
+            showToast(`${memberName}: Paid Off saved to CO-AH (${formatUSD(amountUsd)}).`, 'success', true);
+        }
         function openCoDetailModalForProspect(id) {
             const p = coProspectsList.find(x => x.id === id); if (!p) return;
             const hit = portfolio.find(a => normalizeText(a.refNumber) === normalizeText(p.refNumber) || normalizeText(a.accountId) === normalizeText(p.accountId));
@@ -3536,9 +4014,7 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             const bal = coInfo.coBalance, pmt = parseCurrency(acc.monthlyPayment)||250, left = acc.paymentLeft || Math.max(1, Math.round(bal/Math.max(1,pmt)));
             const discDollar = bal * (disc / 100), payoff = bal - discDollar, totFin = pmt * left, sav = Math.max(0, totFin - payoff);
 
-            document.getElementById('coModalSubtitle').innerText = coInfo.accruedInterest > 0
-                ? `Email: ${acc.email||'Sin correo'} · Principal: ${formatUSD(coInfo.principal)} + Int. Diario (${coInfo.days}d a ${coInfo.rate}%): ${formatUSD(coInfo.accruedInterest)} = Base CO: ${formatUSD(bal)}`
-                : `Email: ${acc.email||'Sin correo'} · Base CO: ${formatUSD(bal)} (0d int. diario) · Cuota: ${formatUSD(pmt)}`;
+            document.getElementById('coModalSubtitle').innerText = `Email: ${acc.email||'Sin correo'} · Balance: ${formatUSD(bal)} · Cuota: ${formatUSD(pmt)}`;
             document.getElementById('coModalNominalBadge').innerText = `${disc}% = ${formatUSD(discDollar)} de descuento`;
             document.getElementById('coModalPayoffBig').innerText = formatUSD(payoff);
             document.getElementById('coModalFinanceCompare').innerText = `${formatUSD(totFin)} (${left} cuotas x ${formatUSD(pmt)})`;
@@ -3627,7 +4103,7 @@ To move forward, simply reply to this email`;
                 <td class="py-2.5 px-3">${getFollowupBadge(p.followupDate)}</td>
                 <td class="py-2.5 px-3"><input type="date" value="${escapeHTML(p.followupDate||'')}" onchange="updateCoProspectField(${p.id},'followupDate',this.value)" class="px-2 py-1 t-input border rounded-lg text-xs"></td>
                 <td class="py-2.5 px-3"><div class="flex items-center gap-1"><input type="text" value="${escapeHTML(p.note||'')}" onchange="updateCoProspectField(${p.id},'note',this.value)" placeholder="Sin nota..." class="w-full px-2 py-1 t-input border rounded-lg text-xs">${p.note ? `<button type="button" onclick="updateCoProspectField(${p.id},'note','')" title="Borrar nota" class="p-1 text-rose-500 hover:bg-rose-500/10 rounded-md shrink-0"><i class="fas fa-times text-[10px]"></i></button>` : ''}</div></td>
-                <td class="py-2.5 px-4 text-right whitespace-nowrap"><div class="inline-flex gap-2"><button onclick="openCoDetailModalForProspect(${p.id})" class="btn-ghost px-2 py-1 rounded-lg text-[11px]">Detalle</button><button onclick="removeCoProspect(${p.id})" class="text-rose-500 hover:underline text-[11px]">Quitar</button></div></td></tr>`).join('') : `<tr><td colspan="7" class="py-8 text-center t-text-muted">No hay prospectos CO en este filtro.</td></tr>`;
+                <td class="py-2.5 px-4 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><button type="button" onclick="openCoPaidOffModal(null,${p.id})" class="px-2 py-1 text-[11px] text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 rounded-lg hover:bg-emerald-500/10 font-medium">Paid Off</button><button onclick="openCoDetailModalForProspect(${p.id})" class="btn-ghost px-2 py-1 rounded-lg text-[11px]">Detalle</button><button onclick="removeCoProspect(${p.id})" class="text-rose-500 hover:underline text-[11px]">Quitar</button></div></td></tr>`).join('') : `<tr><td colspan="7" class="py-8 text-center t-text-muted">No hay prospectos CO en este filtro.</td></tr>`;
         }
         function updateCoProspectField(id, f, v) { const x = coProspectsList.find(p=>p.id===id); if(x){ x[f]=v; saveAllToStorage(); updateAgendaBadge(); renderCoProspectsTable(); } }
         function removeCoProspect(id) { captureUndoSnapshot(); coProspectsList = coProspectsList.filter(p=>p.id!==id); saveAllToStorage(); refreshAllUI(); showToast('Prospecto eliminado de CO Prospect.', 'info', true); }
@@ -3669,6 +4145,84 @@ To move forward, simply reply to this email`;
                 if (ag) populateReservationAgentsSelect(ag);
             }
         }
+        let editingReservationId = null;
+
+        function resetReservationFormUI() {
+            editingReservationId = null;
+            document.getElementById('resContractInput').value = '';
+            document.getElementById('resGuestInput').value = '';
+            document.getElementById('resDateInput').value = '';
+            document.getElementById('resPeopleInput').value = '2';
+            document.getElementById('resHookSelect').value = 'No';
+            document.getElementById('resHookDateInput').value = '';
+            document.getElementById('resSaleSelect').value = 'No';
+            const customEl = document.getElementById('resAgentCustomInput');
+            if (customEl) customEl.value = '';
+            document.getElementById('resCancelEditBtn')?.classList.add('hidden');
+            const saveBtn = document.getElementById('resSaveBtn');
+            if (saveBtn) saveBtn.innerText = 'Guardar Reservación';
+        }
+
+        function editReservation(id) {
+            const r = reservationsList.find(x => x.id === id); if (!r) return;
+            editingReservationId = id;
+            document.getElementById('resContractInput').value = r.contract || '';
+            document.getElementById('resGuestInput').value = r.guest || '';
+            document.getElementById('resDateInput').value = r.resDate || '';
+            document.getElementById('resPeopleInput').value = r.people || 2;
+            document.getElementById('resHookSelect').value = r.hook || 'No';
+            document.getElementById('resHookDateInput').value = r.hookDate || '';
+            document.getElementById('resSaleSelect').value = r.sale || 'No';
+            populateReservationAgentsSelect(r.agent || '');
+            const sel = document.getElementById('resAgentInput');
+            if (sel && sel.value === '__CUSTOM__') {
+                const customEl = document.getElementById('resAgentCustomInput');
+                if (customEl) customEl.value = r.agent || '';
+            }
+            document.getElementById('resCancelEditBtn')?.classList.remove('hidden');
+            const saveBtn = document.getElementById('resSaveBtn');
+            if (saveBtn) saveBtn.innerText = 'Actualizar Reservación';
+            document.getElementById('resContractInput')?.focus();
+            renderReservationsTable();
+            showToast(`Editando reservación ${r.contract}.`, 'info');
+        }
+
+        function cancelEditReservation() {
+            resetReservationFormUI();
+            renderReservationsTable();
+        }
+
+        function quickToggleResField(id, field) {
+            const r = reservationsList.find(x => x.id === id); if (!r) return;
+            captureUndoSnapshot();
+            r[field] = r[field] === 'Yes' ? 'No' : 'Yes';
+            if (field === 'hook' && r.hook === 'Yes' && !r.hookDate) r.hookDate = r.resDate || getTodayISO();
+            saveAllToStorage(); refreshAllUI();
+            const label = field === 'hook' ? `Hook: ${r.hook}` : `Closed Sale: ${r.sale}`;
+            showToast(`${r.contract} actualizado (${label}).`, 'success', true);
+        }
+
+        function openReservationContextMenu(e, id) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            const r = reservationsList.find(x => x.id === id); if (!r) return;
+            const m = document.getElementById('customContextMenu'); if (!m) return;
+            const refEsc = escapeJsStr(r.contract || '');
+            m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(r.contract)} · ${escapeHTML(r.guest)}</div>
+                <button onclick="hideContextMenu();editReservation(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-medium"><i class="fas fa-pen w-3.5" style="color: var(--accent)"></i> Edit</button>
+                <button onclick="hideContextMenu();quickToggleResField(${id},'hook')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-calendar-check w-3.5 text-indigo-500"></i> ${r.hook === 'Yes' ? 'Marcar Hook: No' : 'Marcar Hook: Yes'}</button>
+                <button onclick="hideContextMenu();quickToggleResField(${id},'sale')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium"><i class="fas fa-check-circle w-3.5"></i> ${r.sale === 'Yes' ? 'Marcar Closed Sale: No' : 'Marcar Closed Sale: Yes'}</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();launchReservationEmail(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-envelope w-3.5 t-text-muted"></i> Enviar Correo</button>
+                <button onclick="hideContextMenu();openContractInCarteraFromRef('${refEsc}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-wallet w-3.5 t-text-muted"></i> Abrir en Cartera</button>
+                <button onclick="hideContextMenu();copyTextFallback('${refEsc}');showToast('Contrato copiado','success');" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="far fa-copy w-3.5 t-text-muted"></i> Copiar Contrato / VC-</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();deleteReservation(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold"><i class="fas fa-trash-alt w-3.5"></i> Remove</button>`;
+            m.classList.remove('hidden');
+            const rect = m.getBoundingClientRect();
+            m.style.left = `${Math.min(e.clientX, window.innerWidth - rect.width - 10)}px`;
+            m.style.top = `${Math.min(e.clientY, window.innerHeight - rect.height - 10)}px`;
+        }
+
         function saveReservation() {
             const c = document.getElementById('resContractInput').value.trim();
             const g = document.getElementById('resGuestInput').value.trim();
@@ -3677,8 +4231,10 @@ To move forward, simply reply to this email`;
             const customVal = (document.getElementById('resAgentCustomInput')?.value || '').trim();
             const agentFinal = selVal === '__CUSTOM__' ? (customVal || prefs.agentName || 'Agente') : (selVal || prefs.agentName || 'Agente');
             const hit = portfolio.find(a => normalizeText(`${a.refNumber} ${a.accountId}`).includes(normalizeText(c)));
-            reservationsList.unshift({
-                id: generateUniqueId(),
+
+            captureUndoSnapshot();
+            const payload = {
+                id: editingReservationId || generateUniqueId(),
                 contract: c,
                 guest: g,
                 email: hit?.email || '',
@@ -3688,16 +4244,24 @@ To move forward, simply reply to this email`;
                 hookDate: document.getElementById('resHookDateInput').value || '',
                 sale: document.getElementById('resSaleSelect').value,
                 agent: agentFinal
-            });
-            document.getElementById('resContractInput').value = '';
-            document.getElementById('resGuestInput').value = '';
-            const customEl = document.getElementById('resAgentCustomInput');
-            if (customEl) customEl.value = '';
-            saveAllToStorage(); refreshAllUI(); showToast('Reservación guardada.', 'success');
+            };
+
+            const wasEditing = Boolean(editingReservationId);
+            if (wasEditing) {
+                const idx = reservationsList.findIndex(x => x.id === editingReservationId);
+                if (idx >= 0) reservationsList[idx] = { ...reservationsList[idx], ...payload, email: payload.email || reservationsList[idx].email || '' };
+                else reservationsList.unshift(payload);
+            } else {
+                reservationsList.unshift(payload);
+            }
+            resetReservationFormUI();
+            saveAllToStorage(); refreshAllUI();
+            showToast(wasEditing ? 'Reservación actualizada.' : 'Reservación guardada.', 'success', true);
         }
         function deleteReservation(id) {
             captureUndoSnapshot();
             reservationsList = reservationsList.filter(r => r.id !== id);
+            if (editingReservationId === id) resetReservationFormUI();
             saveAllToStorage(); refreshAllUI(); showToast('Reservación eliminada.', 'info', true);
         }
         function calcReservationBonus(r) { return Math.min(80, 5 + (r.hook === 'Yes' ? 30 : 0) + (r.sale === 'Yes' ? 50 : 0)); }
@@ -3710,10 +4274,10 @@ To move forward, simply reply to this email`;
             if (st) st.innerHTML = `
                 <div class="t-subtle border rounded-xl p-2.5"><div class="text-[10px] t-text-muted">Reservas ($5)</div><div class="text-base font-bold">${reservationsList.length}</div></div>
                 <div class="t-subtle border rounded-xl p-2.5"><div class="text-[10px] t-text-muted">Hook Asist. ($30)</div><div class="text-base font-bold">${reservationsList.filter(r=>r.hook==='Yes').length}</div></div>
-                <div class="t-subtle border rounded-xl p-2.5"><div class="text-[10px] t-text-muted">Ventas ($50)</div><div class="text-base font-bold">${reservationsList.filter(r=>r.sale==='Yes').length}</div></div>
+                <div class="t-subtle border rounded-xl p-2.5"><div class="text-[10px] t-text-muted">Ventas</div><div class="text-base font-bold">${reservationsList.filter(r=>r.sale==='Yes').length}</div></div>
                 <div class="nav-tab-active rounded-xl p-2.5"><div class="text-[10px] opacity-85">Total Acumulado</div><div class="text-base font-bold">${formatUSD(reservationsList.reduce((a,r)=>a+calcReservationBonus(r),0))}</div></div>`;
-            tb.innerHTML = list.length ? list.map(r => `<tr oncontextmenu="event.preventDefault();launchReservationEmail(${r.id})" class="t-row">
-                <td class="py-2.5 px-4"><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(r.contract)}')" class="vc-copy-pill">${escapeHTML(r.contract)} <i class="far fa-copy text-[9px] opacity-75"></i></button></td>
+            tb.innerHTML = list.length ? list.map(r => `<tr oncontextmenu="openReservationContextMenu(event,${r.id})" class="t-row ${editingReservationId === r.id ? 'badge-accent-soft' : ''}">
+                <td class="py-2.5 px-4"><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(r.contract)}')" oncontextmenu="openReservationContextMenu(event,${r.id})" class="vc-copy-pill">${escapeHTML(r.contract)} <i class="far fa-copy text-[9px] opacity-75"></i></button></td>
                 <td class="py-2.5 px-3 font-medium">${escapeHTML(r.guest)}</td>
                 <td class="py-2.5 px-3">${escapeHTML(r.resDate)}</td>
                 <td class="py-2.5 px-3 text-center">${r.people}</td>
@@ -3721,7 +4285,7 @@ To move forward, simply reply to this email`;
                 <td class="py-2.5 px-3">${escapeHTML(r.hookDate || '—')}</td>
                 <td class="py-2.5 px-3 font-medium">${escapeHTML(r.agent)}</td>
                 <td class="py-2.5 px-3 text-right font-semibold text-emerald-600 dark:text-emerald-400">${formatUSD(calcReservationBonus(r))}</td>
-                <td class="py-2.5 px-4 text-right whitespace-nowrap"><div class="inline-flex gap-1.5"><button onclick="launchReservationEmail(${r.id})" class="btn-ghost px-2.5 py-1 rounded-lg text-[11px]">Correo</button><button onclick="deleteReservation(${r.id})" title="Eliminar" class="text-rose-500 hover:bg-rose-500/10 px-2 py-1 rounded-lg text-[11px]"><i class="fas fa-trash-alt"></i></button></div></td></tr>`).join('') : `<tr><td colspan="9" class="py-8 text-center t-text-muted">No hay reservaciones registradas.</td></tr>`;
+                <td class="py-2.5 px-4 text-right whitespace-nowrap"><div class="inline-flex gap-1.5"><button onclick="editReservation(${r.id})" title="Editar" class="btn-ghost px-2 py-1 rounded-lg text-[11px]"><i class="fas fa-pen text-[10px]"></i></button><button onclick="launchReservationEmail(${r.id})" class="btn-ghost px-2.5 py-1 rounded-lg text-[11px]">Correo</button><button onclick="deleteReservation(${r.id})" title="Eliminar" class="text-rose-500 hover:bg-rose-500/10 px-2 py-1 rounded-lg text-[11px]"><i class="fas fa-trash-alt"></i></button></div></td></tr>`).join('') : `<tr><td colspan="9" class="py-8 text-center t-text-muted">No hay reservaciones registradas.</td></tr>`;
         }
         function launchReservationEmail(id) {
             const r = reservationsList.find(x => x.id === id); if (!r) return;
@@ -3812,11 +4376,24 @@ To move forward, simply reply to this email`;
             showToast('Cancelación guardada en el listado.', 'success', true);
         }
 
+        function resolveMemberNameByContract(contractVal) {
+            const q = normalizeText(contractVal); if (!q) return '';
+            const hit = portfolio.find(a => normalizeText(a.refNumber) === q || normalizeText(a.accountId) === q || normalizeText(`${a.refNumber} ${a.accountId}`).includes(q));
+            return hit ? hit.name : '';
+        }
+
+        function autofillCaseFromContract(val) {
+            const nameEl = document.getElementById('caseFormMember');
+            if (!nameEl || nameEl.value.trim()) return;
+            const foundName = resolveMemberNameByContract(val);
+            if (foundName) nameEl.value = foundName;
+        }
+
         function addManualCase() {
             caseEditorState = {
                 isNew: true,
                 id: null,
-                data: { contract:'', typeOfCase:'', followupDate:getTodayISO(), resolution:'No', followUpNote:'', category:'Servicios' }
+                data: { contract:'', memberName:'', typeOfCase:'', followupDate:getTodayISO(), resolution:'No', followUpNote:'', category:'Servicios' }
             };
             renderCancelAndCases();
             setTimeout(() => document.getElementById('caseFormContract')?.focus(), 40);
@@ -3825,7 +4402,7 @@ To move forward, simply reply to this email`;
         function openCaseDetail(id) {
             const found = casesList.find(cs => cs.id === id);
             if (!found) return;
-            caseEditorState = { isNew: false, id: found.id, data: { ...found } };
+            caseEditorState = { isNew: false, id: found.id, data: { ...found, memberName: found.memberName || resolveMemberNameByContract(found.contract) } };
             renderCancelAndCases();
         }
 
@@ -3837,14 +4414,17 @@ To move forward, simply reply to this email`;
         function saveCaseEditor() {
             if (!caseEditorState) return;
             const contract = (document.getElementById('caseFormContract')?.value || '').trim();
+            const rawMember = (document.getElementById('caseFormMember')?.value || '').trim();
+            const memberName = rawMember || resolveMemberNameByContract(contract) || 'Sin Nombre';
             const typeOfCase = (document.getElementById('caseFormType')?.value || '').trim();
-            if (!contract && !typeOfCase) {
-                showToast('Ingresa al menos el contrato o el tipo de caso.', 'warning');
+            if (!contract && !typeOfCase && !rawMember) {
+                showToast('Ingresa al menos el contrato, el socio o el tipo de caso.', 'warning');
                 return;
             }
             const payload = {
                 id: caseEditorState.isNew ? generateUniqueId() : caseEditorState.id,
                 contract: contract || 'VC-CASE',
+                memberName,
                 category: document.getElementById('caseFormCategory')?.value || 'Servicios',
                 typeOfCase: typeOfCase || 'Caso sin título',
                 followupDate: document.getElementById('caseFormDate')?.value || getTodayISO(),
@@ -3878,6 +4458,80 @@ To move forward, simply reply to this email`;
             casesList = casesList.filter(x => x.id !== id);
             if (caseEditorState && caseEditorState.id === id) caseEditorState = null;
             saveAllToStorage(); refreshAllUI(); showToast('Case eliminado.', 'info', true);
+        }
+
+        function openContractInCarteraFromRef(contractVal) {
+            const q = normalizeText(contractVal); if (!q) return;
+            const idx = portfolio.findIndex(a => normalizeText(a.refNumber) === q || normalizeText(a.accountId) === q || normalizeText(`${a.refNumber} ${a.accountId}`).includes(q));
+            if (idx >= 0) {
+                switchSection('cartera');
+                openDrawer(idx);
+            } else {
+                showToast(`No se encontró ${contractVal} en la cartera actual.`, 'warning');
+            }
+        }
+
+        function quickSetCancelDecision(id, decision) {
+            const item = cancellationsList.find(c => c.id === id); if (!item) return;
+            captureUndoSnapshot();
+            item.decision = decision;
+            if (cancelEditorState && cancelEditorState.id === id) cancelEditorState.data.decision = decision;
+            saveAllToStorage(); refreshAllUI();
+            showToast(`${item.contract} marcado como ${decision}.`, 'success', true);
+        }
+
+        function quickToggleCaseResolution(id) {
+            const item = casesList.find(cs => cs.id === id); if (!item) return;
+            captureUndoSnapshot();
+            item.resolution = item.resolution === 'Yes' ? 'No' : 'Yes';
+            if (caseEditorState && caseEditorState.id === id) caseEditorState.data.resolution = item.resolution;
+            saveAllToStorage(); refreshAllUI();
+            showToast(`${item.contract} marcado como ${item.resolution === 'Yes' ? 'Resuelto' : 'Abierto'}.`, 'success', true);
+        }
+
+        function openCancelContextMenu(e, id) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            const c = cancellationsList.find(x => x.id === id); if (!c) return;
+            const m = document.getElementById('customContextMenu'); if (!m) return;
+            const refEsc = escapeJsStr(c.contract || '');
+            m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(c.contract)} · ${escapeHTML(c.memberName)}</div>
+                <button onclick="hideContextMenu();openCancelDetail(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-medium"><i class="fas fa-pen w-3.5" style="color: var(--accent)"></i> Edit</button>
+                <div class="px-3 py-1.5 border-y t-border flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-semibold t-text-muted">Decisión:</span>
+                    <div class="flex items-center gap-1">
+                        <button onclick="hideContextMenu();quickSetCancelDecision(${id},'Approved')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Approved</button>
+                        <button onclick="hideContextMenu();quickSetCancelDecision(${id},'Denied')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300">Denied</button>
+                        <button onclick="hideContextMenu();quickSetCancelDecision(${id},'Pending')" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">Pending</button>
+                    </div>
+                </div>
+                <button onclick="hideContextMenu();openContractInCarteraFromRef('${refEsc}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-wallet w-3.5 t-text-muted"></i> Abrir en Cartera</button>
+                <button onclick="hideContextMenu();copyTextFallback('${refEsc}');showToast('Contrato copiado','success');" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="far fa-copy w-3.5 t-text-muted"></i> Copiar Contrato / VC-</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();deleteCancellationItem(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold"><i class="fas fa-trash-alt w-3.5"></i> Remove</button>`;
+            m.classList.remove('hidden');
+            const r = m.getBoundingClientRect();
+            m.style.left = `${Math.min(e.clientX, window.innerWidth - r.width - 10)}px`;
+            m.style.top = `${Math.min(e.clientY, window.innerHeight - r.height - 10)}px`;
+        }
+
+        function openCaseContextMenu(e, id) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            const cs = casesList.find(x => x.id === id); if (!cs) return;
+            const m = document.getElementById('customContextMenu'); if (!m) return;
+            const refEsc = escapeJsStr(cs.contract || '');
+            const displayName = cs.memberName || resolveMemberNameByContract(cs.contract) || 'Sin Nombre';
+            const isRes = cs.resolution === 'Yes';
+            m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(cs.contract)} · ${escapeHTML(displayName)}</div>
+                <button onclick="hideContextMenu();openCaseDetail(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-medium"><i class="fas fa-pen w-3.5" style="color: var(--accent)"></i> Edit</button>
+                <button onclick="hideContextMenu();quickToggleCaseResolution(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium"><i class="fas ${isRes ? 'fa-rotate-left' : 'fa-check-circle'} w-3.5"></i> ${isRes ? 'Reabrir Case' : 'Marcar Resuelto'}</button>
+                <button onclick="hideContextMenu();openContractInCarteraFromRef('${refEsc}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-wallet w-3.5 t-text-muted"></i> Abrir en Cartera</button>
+                <button onclick="hideContextMenu();copyTextFallback('${refEsc}');showToast('Contrato copiado','success');" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="far fa-copy w-3.5 t-text-muted"></i> Copiar Contrato / VC-</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();deleteCaseItem(${id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold"><i class="fas fa-trash-alt w-3.5"></i> Remove</button>`;
+            m.classList.remove('hidden');
+            const r = m.getBoundingClientRect();
+            m.style.left = `${Math.min(e.clientX, window.innerWidth - r.width - 10)}px`;
+            m.style.top = `${Math.min(e.clientY, window.innerHeight - r.height - 10)}px`;
         }
 
         function renderCancelAndCases() {
@@ -3951,7 +4605,7 @@ To move forward, simply reply to this email`;
                         const isSelected = cancelEditorState && cancelEditorState.id === c.id;
                         const decCls = c.decision === 'Approved' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
                             : (c.decision === 'Denied' ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30');
-                        return `<button type="button" onclick="openCancelDetail(${c.id})" class="w-full text-left px-3.5 py-2.5 t-row flex items-center justify-between gap-3 text-xs ${isSelected ? 'badge-accent-soft' : ''}">
+                        return `<button type="button" onclick="openCancelDetail(${c.id})" oncontextmenu="openCancelContextMenu(event,${c.id})" class="w-full text-left px-3.5 py-2.5 t-row flex items-center justify-between gap-3 text-xs ${isSelected ? 'badge-accent-soft' : ''}">
                             <div class="min-w-0 flex-grow">
                                 <div class="flex items-center gap-2">
                                     <span class="font-mono font-semibold text-[11px] px-1.5 py-0.5 rounded t-subtle border shrink-0">${escapeHTML(c.contract)}</span>
@@ -3988,7 +4642,11 @@ To move forward, simply reply to this email`;
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-[10px] font-semibold t-text-muted mb-1">Contrato / VC-</label>
-                                <input type="text" id="caseFormContract" value="${escapeHTML(cs.contract)}" placeholder="Ej: VC-12345" class="w-full font-mono font-semibold px-2.5 py-1.5 t-input border rounded-lg outline-none">
+                                <input type="text" id="caseFormContract" oninput="autofillCaseFromContract(this.value)" value="${escapeHTML(cs.contract)}" placeholder="Ej: VC-12345" class="w-full font-mono font-semibold px-2.5 py-1.5 t-input border rounded-lg outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold t-text-muted mb-1">Nombre del Socio</label>
+                                <input type="text" id="caseFormMember" value="${escapeHTML(cs.memberName || '')}" placeholder="Nombre completo..." class="w-full font-semibold px-2.5 py-1.5 t-input border rounded-lg outline-none">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-semibold t-text-muted mb-1">Categoría</label>
@@ -4033,14 +4691,15 @@ To move forward, simply reply to this email`;
                     html += `<div class="divide-y t-border border rounded-2xl overflow-hidden t-card">` + casesList.map(cs => {
                         const isSelected = caseEditorState && caseEditorState.id === cs.id;
                         const isRes = cs.resolution === 'Yes';
-                        return `<button type="button" onclick="openCaseDetail(${cs.id})" class="w-full text-left px-3.5 py-2.5 t-row flex items-center justify-between gap-3 text-xs ${isSelected ? 'badge-accent-soft' : ''}">
+                        const displayName = cs.memberName || resolveMemberNameByContract(cs.contract) || 'Sin Nombre';
+                        return `<button type="button" onclick="openCaseDetail(${cs.id})" oncontextmenu="openCaseContextMenu(event,${cs.id})" class="w-full text-left px-3.5 py-2.5 t-row flex items-center justify-between gap-3 text-xs ${isSelected ? 'badge-accent-soft' : ''}">
                             <div class="min-w-0 flex-grow">
                                 <div class="flex items-center gap-2">
                                     <span class="font-mono font-semibold text-[11px] px-1.5 py-0.5 rounded t-subtle border shrink-0">${escapeHTML(cs.contract)}</span>
+                                    <span class="font-semibold t-text-main truncate">${escapeHTML(displayName)}</span>
                                     <span class="badge-accent-soft px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0">${escapeHTML(cs.category)}</span>
-                                    <span class="font-medium t-text-main truncate">${escapeHTML(cs.typeOfCase || 'Sin descripción')}</span>
                                 </div>
-                                <div class="text-[11px] t-text-muted truncate mt-0.5">${escapeHTML(cs.followUpNote || 'Clic para ver o editar detalle...')}</div>
+                                <div class="text-[11px] t-text-muted truncate mt-0.5">${escapeHTML(cs.typeOfCase || cs.followUpNote || 'Clic para ver o editar detalle...')}</div>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
                                 <span class="text-[10px] font-mono t-text-muted hidden sm:inline">${escapeHTML(cs.followupDate || '—')}</span>
@@ -4062,38 +4721,145 @@ To move forward, simply reply to this email`;
             const pmt = parseCurrency(acc.monthlyPayment), fee = getDynamicLateFee(dpd, pmt);
             cuadroCobroRows.unshift({ id:generateUniqueId(), bucketGroup:grp, date:getTodayISO(), account:acc.accountId||'', contractNumber:acc.refNumber||acc.accountId, memberName:acc.name, typeOfPayment:'Regular Payment', daysDelinquent:dpd, amountUsd:Number((pmt+fee).toFixed(2)), additionalMp:0, invoice:'', regularMp:pmt, comments:dpd>30?'1MP+1LF':'1MP' });
         }
-        function addManualCuadroRow() { cuadroCobroRows.unshift({ id:generateUniqueId(), bucketGroup:'-30', date:getTodayISO(), account:'', contractNumber:'VC-', memberName:'Nuevo Registro', typeOfPayment:'Card', daysDelinquent:15, amountUsd:0, additionalMp:0, invoice:'', regularMp:0, comments:'1MP' }); saveAllToStorage(); refreshAllUI(); }
-        function updateCuadroField(id, f, v) { const r = cuadroCobroRows.find(x => x.id === id); if (r) { r[f] = v; saveAllToStorage(); } }
+        function addManualCuadroRow(bucketKey = '-30') {
+            const defaultDpd = bucketKey === '+31' ? 35 : (bucketKey === '+61' ? 65 : (bucketKey === 'CO-AH' ? 0 : 15));
+            const defaultType = bucketKey === 'CO-AH' ? 'CO' : 'MP';
+            const defaultComment = bucketKey === 'CO-AH' ? 'CO' : (bucketKey === '-30' ? '1MP' : '1MP+1LF');
+            cuadroCobroRows.unshift({
+                id: generateUniqueId(),
+                bucketGroup: bucketKey,
+                date: getTodayISO(),
+                account: '',
+                contractNumber: 'VC-',
+                memberName: 'Nuevo Registro',
+                typeOfPayment: defaultType,
+                daysDelinquent: defaultDpd,
+                amountUsd: 0,
+                additionalMp: 0,
+                invoice: '',
+                regularMp: 0,
+                comments: defaultComment
+            });
+            saveAllToStorage();
+            refreshAllUI();
+        }
+        function updateCuadroField(id, f, v) {
+            const r = cuadroCobroRows.find(x => x.id === id);
+            if (!r) return;
+            r[f] = v;
+            saveAllToStorage();
+            if (f === 'amountUsd' || f === 'additionalMp' || f === 'regularMp') renderCuadroCobro();
+        }
         function deleteCuadroRow(id) { captureUndoSnapshot(); cuadroCobroRows = cuadroCobroRows.filter(x => x.id !== id); saveAllToStorage(); refreshAllUI(); showToast('Registro eliminado del Cuadro de Cobro.', 'info', true); }
+        function handleCuadroScopeChange(scope) {
+            document.getElementById('cuadroExportDate')?.classList.toggle('hidden', scope !== 'DATE');
+            document.getElementById('cuadroExportMonth')?.classList.toggle('hidden', scope !== 'MONTH');
+        }
+
         function renderCuadroCobro() {
+            const todayIso = getTodayISO();
+            const expDateEl = document.getElementById('cuadroExportDate');
+            if (expDateEl && !expDateEl.value) expDateEl.value = todayIso;
+            const expMonthEl = document.getElementById('cuadroExportMonth');
+            if (expMonthEl && !expMonthEl.value) expMonthEl.value = todayIso.slice(0, 7);
             const c = document.getElementById('cuadroCobroTablesContainer'); if (!c) return;
             const groups = [{ key:'-30', title:'Bucket -30 Días' }, { key:'+31', title:'Bucket +31 Días' }, { key:'+61', title:'Bucket +61 Días' }, { key:'CO-AH', title:'CO-AH Cash Outs' }];
             c.innerHTML = groups.map(g => {
                 const rows = cuadroCobroRows.filter(r => r.bucketGroup === g.key);
-                return `<div class="t-card rounded-2xl border overflow-hidden"><div class="px-4 py-2.5 t-subtle border-b flex justify-between items-center"><h4 class="text-xs font-semibold t-text-main">${g.title}</h4><span class="text-[11px] font-semibold badge-accent-soft px-2 py-0.5 rounded-md">${rows.length} registros</span></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px] tabular-nums"><thead><tr class="border-b t-border t-text-muted"><th class="py-2 px-2">DATE</th><th class="py-2 px-2">ACCOUNT #</th><th class="py-2 px-2">Contract Number</th><th class="py-2 px-2">MEMBER NAME</th><th class="py-2 px-2">Type of Payment</th><th class="py-2 px-2">Days Delq</th><th class="py-2 px-2">AMOUNT USD$</th><th class="py-2 px-2">ADDITIONAL M/P</th><th class="py-2 px-2">INVOICE #</th><th class="py-2 px-2">Regular M/P</th><th class="py-2 px-2">Comments</th><th class="py-2 px-2 text-right"></th></tr></thead><tbody class="divide-y t-border">${rows.length ? rows.map(r => `<tr><td class="py-1.5 px-2"><input type="date" value="${escapeHTML(r.date)}" onchange="updateCuadroField(${r.id},'date',this.value)" class="t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.account)}" onchange="updateCuadroField(${r.id},'account',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2 font-mono"><input type="text" value="${escapeHTML(r.contractNumber)}" onchange="updateCuadroField(${r.id},'contractNumber',this.value)" class="w-24 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.memberName)}" onchange="updateCuadroField(${r.id},'memberName',this.value)" class="w-32 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.typeOfPayment)}" onchange="updateCuadroField(${r.id},'typeOfPayment',this.value)" class="w-24 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="number" value="${r.daysDelinquent}" onchange="updateCuadroField(${r.id},'daysDelinquent',this.value)" class="w-14 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="number" step="0.01" value="${r.amountUsd}" onchange="updateCuadroField(${r.id},'amountUsd',this.value)" class="w-20 t-input border rounded px-1 py-0.5 font-semibold"></td><td class="py-1.5 px-2"><input type="number" step="0.01" value="${r.additionalMp}" onchange="updateCuadroField(${r.id},'additionalMp',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.invoice)}" onchange="updateCuadroField(${r.id},'invoice',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="number" step="0.01" value="${r.regularMp}" onchange="updateCuadroField(${r.id},'regularMp',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2">${g.key==='CO-AH'?`<input type="text" value="${escapeHTML(r.comments)}" onchange="updateCuadroField(${r.id},'comments',this.value)" class="w-28 t-input border rounded px-1 py-0.5">`:`<input list="cuadroCommentOpts" value="${escapeHTML(r.comments)}" onchange="updateCuadroField(${r.id},'comments',this.value)" class="w-24 t-input border rounded px-1 py-0.5">`}</td><td class="py-1.5 px-2 text-right"><button onclick="deleteCuadroRow(${r.id})" title="Eliminar fila" class="text-rose-500 hover:bg-rose-500/10 px-1.5 py-0.5 rounded"><i class="fas fa-trash-alt text-[10px]"></i></button></td></tr>`).join('') : `<tr><td colspan="12" class="py-3 text-center t-text-muted">Sin registros en ${g.title}</td></tr>`}</tbody></table></div></div>`;
+                const totalAmount = rows.reduce((sum, r) => sum + (parseCurrency(r.amountUsd) || 0), 0);
+                const totalAddMp = rows.reduce((sum, r) => sum + (parseCurrency(r.additionalMp) || 0), 0);
+                const totalRegMp = rows.reduce((sum, r) => sum + (parseCurrency(r.regularMp) || 0), 0);
+                return `<div class="t-card rounded-2xl border overflow-hidden">
+                    <div class="px-4 py-2.5 t-subtle border-b flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center gap-2">
+                            <h4 class="text-xs font-semibold t-text-main">${g.title}</h4>
+                            <span class="text-[11px] font-semibold badge-accent-soft px-2 py-0.5 rounded-md tabular-nums">${rows.length} registros</span>
+                        </div>
+                        <button type="button" onclick="addManualCuadroRow('${g.key}')" class="btn-ghost text-[11px] font-semibold px-2.5 py-1 rounded-lg">+ Add Row</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-[11px] tabular-nums">
+                            <thead>
+                                <tr class="border-b t-border t-text-muted">
+                                    <th class="py-2 px-2">DATE</th><th class="py-2 px-2">ACCOUNT #</th><th class="py-2 px-2">Contract Number</th><th class="py-2 px-2">MEMBER NAME</th><th class="py-2 px-2">Type of Payment</th><th class="py-2 px-2">Days Delq</th><th class="py-2 px-2">AMOUNT</th><th class="py-2 px-2">ADDITIONAL M/P</th><th class="py-2 px-2">INVOICE #</th><th class="py-2 px-2">Regular M/P</th><th class="py-2 px-2">Comments</th><th class="py-2 px-2 text-right"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y t-border">${rows.length ? rows.map(r => `<tr><td class="py-1.5 px-2"><input type="date" value="${escapeHTML(r.date)}" onchange="updateCuadroField(${r.id},'date',this.value)" class="t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.account)}" onchange="updateCuadroField(${r.id},'account',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2 font-mono"><input type="text" value="${escapeHTML(r.contractNumber)}" onchange="updateCuadroField(${r.id},'contractNumber',this.value)" class="w-24 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.memberName)}" onchange="updateCuadroField(${r.id},'memberName',this.value)" class="w-32 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.typeOfPayment)}" onchange="updateCuadroField(${r.id},'typeOfPayment',this.value)" class="w-24 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="number" value="${r.daysDelinquent}" onchange="updateCuadroField(${r.id},'daysDelinquent',this.value)" class="w-14 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="number" step="0.01" value="${r.amountUsd}" onchange="updateCuadroField(${r.id},'amountUsd',this.value)" class="w-20 t-input border rounded px-1 py-0.5 font-semibold"></td><td class="py-1.5 px-2"><input type="number" step="0.01" value="${r.additionalMp}" onchange="updateCuadroField(${r.id},'additionalMp',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="text" value="${escapeHTML(r.invoice)}" onchange="updateCuadroField(${r.id},'invoice',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2"><input type="number" step="0.01" value="${r.regularMp}" onchange="updateCuadroField(${r.id},'regularMp',this.value)" class="w-20 t-input border rounded px-1 py-0.5"></td><td class="py-1.5 px-2">${g.key==='CO-AH'?`<input type="text" value="${escapeHTML(r.comments)}" onchange="updateCuadroField(${r.id},'comments',this.value)" class="w-28 t-input border rounded px-1 py-0.5">`:`<input list="cuadroCommentOpts" value="${escapeHTML(r.comments)}" onchange="updateCuadroField(${r.id},'comments',this.value)" class="w-24 t-input border rounded px-1 py-0.5">`}</td><td class="py-1.5 px-2 text-right"><button onclick="deleteCuadroRow(${r.id})" title="Eliminar fila" class="text-rose-500 hover:bg-rose-500/10 px-1.5 py-0.5 rounded"><i class="fas fa-trash-alt text-[10px]"></i></button></td></tr>`).join('') : `<tr><td colspan="12" class="py-3 text-center t-text-muted">Sin registros en ${g.title}</td></tr>`}</tbody>
+                            <tfoot>
+                                <tr class="t-subtle border-t-2 t-border font-bold t-text-main">
+                                    <td colspan="6" class="py-2 px-3"></td>
+                                    <td class="py-2 px-2 font-mono text-emerald-600 dark:text-emerald-400">${formatUSD(totalAmount)}</td>
+                                    <td class="py-2 px-2 font-mono">${formatUSD(totalAddMp)}</td>
+                                    <td class="py-2 px-2"></td>
+                                    <td class="py-2 px-2 font-mono">${formatUSD(totalRegMp)}</td>
+                                    <td colspan="2" class="py-2 px-2"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>`;
             }).join('') + `<datalist id="cuadroCommentOpts"><option value="1MP"></option><option value="1MP+1LF"></option><option value="2MP"></option><option value="2MP+LF"></option></datalist>`;
         }
         async function exportCuadroCobroExcel() {
+            const scope = document.getElementById('cuadroExportScope')?.value || 'DATE';
+            const todayIso = getTodayISO();
+            const targetDate = (document.getElementById('cuadroExportDate')?.value || todayIso).trim();
+            const targetMonth = (document.getElementById('cuadroExportMonth')?.value || todayIso.slice(0, 7)).trim();
+
+            let filteredCuadroRows = cuadroCobroRows;
+            let fileDateTag = `Completo_${todayIso}`;
+            let scopeLabel = 'Todos los días';
+
+            if (scope === 'DATE') {
+                filteredCuadroRows = cuadroCobroRows.filter(r => String(r.date || '').trim() === targetDate);
+                fileDateTag = targetDate;
+                scopeLabel = targetDate;
+                if (!filteredCuadroRows.length) {
+                    showToast(`No hay cobros registrados para el día ${targetDate}.`, 'warning');
+                    return;
+                }
+            } else if (scope === 'MONTH') {
+                filteredCuadroRows = cuadroCobroRows.filter(r => String(r.date || '').trim().startsWith(targetMonth));
+                const [yr, mo] = targetMonth.split('-');
+                const monthName = (typeof MONTHS_ES !== 'undefined' && MONTHS_ES[mo]) ? MONTHS_ES[mo] : mo;
+                fileDateTag = `${monthName}_${yr}`;
+                scopeLabel = `${monthName} ${yr}`;
+                if (!filteredCuadroRows.length) {
+                    showToast(`No hay cobros registrados para ${scopeLabel}.`, 'warning');
+                    return;
+                }
+            }
+
             const formatDateUS = (iso) => {
                 if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return String(iso || '');
                 const [y, m, d] = String(iso).split('-');
                 return `${m}/${d}/${y}`;
             };
 
-            // Respaldo automático con SheetJS si ExcelJS no cargó (ej. sin internet)
+            const buckets = ['-30', '+31', '+61', 'CO-AH'];
+
+            // Respaldo automático con SheetJS si ExcelJS no cargó (todo en 1 sola hoja)
             if (typeof ExcelJS === 'undefined') {
                 const wb = XLSX.utils.book_new();
-                ['-30', '+31', '+61', 'CO-AH'].forEach(k => {
-                    const rows = cuadroCobroRows.filter(r => r.bucketGroup === k).map(r => ({
-                        'DATE': formatDateUS(r.date), 'ACCOUNT # ResortAPP': r.account, 'Contract Number': r.contractNumber,
-                        'MEMBER NAME': r.memberName, 'Type of Payment': r.typeOfPayment, 'Days Delinquent': r.daysDelinquent,
-                        'AMOUNT USD$': Number(r.amountUsd) || 0, 'ADDITIONAL M/P': Number(r.additionalMp) > 0 ? Number(r.additionalMp) : 'N/A',
-                        'INVOICE #': r.invoice, 'Regular M/P': Number(r.regularMp) || 0, 'Comments': r.comments
-                    }));
-                    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'DATE':'', 'ACCOUNT # ResortAPP':'', 'Contract Number':'', 'MEMBER NAME':'', 'Type of Payment':'', 'Days Delinquent':'', 'AMOUNT USD$':'', 'ADDITIONAL M/P':'', 'INVOICE #':'', 'Regular M/P':'', 'Comments':'' }]), k);
+                const aoa = [];
+                buckets.forEach((k, idx) => {
+                    if (idx > 0) aoa.push([], [], []);
+                    aoa.push([k]);
+                    aoa.push(['DATE', 'ACCOUNT # ResortAPP', 'Contract Number', 'MEMBER NAME', 'Type of Payment', 'Days Delinquent', 'AMOUNT', 'ADDITIONAL M/P', 'INVOICE #', 'Regular M/P', 'Comments']);
+                    const rows = filteredCuadroRows.filter(r => r.bucketGroup === k);
+                    if (rows.length) {
+                        rows.forEach(r => aoa.push([formatDateUS(r.date), r.account, r.contractNumber, String(r.memberName || '').toUpperCase(), r.typeOfPayment, Number(r.daysDelinquent) || 0, Number(r.amountUsd) || 0, Number(r.additionalMp) > 0 ? Number(r.additionalMp) : 'N/A', r.invoice, Number(r.regularMp) || 0, r.comments]));
+                    } else {
+                        aoa.push(['', '', '', '', '', '', '', '', '', '', '']);
+                    }
+                    const sumAmt = rows.reduce((s, r) => s + (Number(r.amountUsd) || 0), 0);
+                    const sumAdd = rows.reduce((s, r) => s + (Number(r.additionalMp) || 0), 0);
+                    const sumReg = rows.reduce((s, r) => s + (Number(r.regularMp) || 0), 0);
+                    aoa.push(['', '', '', '', '', 'TOTAL', sumAmt, sumAdd > 0 ? sumAdd : 'N/A', '', sumReg, '']);
                 });
-                XLSX.writeFile(wb, `Ascendant_Cuadro_de_Cobro_${getTodayISO()}.xlsx`);
-                showToast('Cuadro de Cobro exportado a Excel.', 'success');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Cuadro de Cobro');
+                XLSX.writeFile(wb, `Ascendant_Cuadro_de_Cobro_${fileDateTag}.xlsx`);
+                showToast(`Cuadro de Cobro exportado (${filteredCuadroRows.length} registros · ${scopeLabel}).`, 'success');
                 return;
             }
 
@@ -4102,27 +4868,35 @@ To move forward, simply reply to this email`;
                 workbook.creator = prefs.agentName || 'Ascendant Holidays CRM';
                 workbook.created = new Date();
 
+                const ws = workbook.addWorksheet('Cuadro de Cobro');
                 const headers = [
                     'DATE', 'ACCOUNT #\nResortAPP', 'Contract\nNumber', 'MEMBER\nNAME',
-                    'Type of\nPayment', 'Days\nDelinquent', 'AMOUNT USD$',
+                    'Type of\nPayment', 'Days\nDelinquent', 'AMOUNT',
                     'ADDITIONAL M/P', 'INVOICE #', 'Regular\nM/P', 'Comments'
                 ];
                 const colWidths = [13, 16, 15, 32, 14, 13, 16, 17, 15, 15, 22];
+                colWidths.forEach((w, idx) => { ws.getColumn(idx + 1).width = w; });
+
                 const thinBlack = { style: 'thin', color: { argb: 'FF000000' } };
                 const fullBorder = { top: thinBlack, left: thinBlack, bottom: thinBlack, right: thinBlack };
                 const headerFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFC4BD97' } };
                 const accountingFmt = '"$ "* #,##0.00;("$ "* #,##0.00);"-"';
 
-                ['-30', '+31', '+61', 'CO-AH'].forEach(bucketKey => {
-                    const ws = workbook.addWorksheet(bucketKey);
+                buckets.forEach((bucketKey, bucketIdx) => {
+                    // 3 filas vacías de separación entre cada tabla
+                    if (bucketIdx > 0) {
+                        ws.addRow([]);
+                        ws.addRow([]);
+                        ws.addRow([]);
+                    }
 
-                    // Fila 1: Etiqueta del Bucket (-30, +31, +61, CO-AH)
+                    // Etiqueta del Bucket (-30, +31, +61, CO-AH)
                     const titleRow = ws.addRow([bucketKey]);
                     titleRow.height = 20;
                     titleRow.getCell(1).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF000000' } };
                     titleRow.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
 
-                    // Fila 2: Encabezados con color beige/oliva y bordes negros
+                    // Encabezados con color beige/oliva y bordes negros
                     const headerRow = ws.addRow(headers);
                     headerRow.height = 32;
                     headerRow.eachCell((cell) => {
@@ -4132,11 +4906,8 @@ To move forward, simply reply to this email`;
                         cell.border = fullBorder;
                     });
 
-                    // Anchos de columna
-                    colWidths.forEach((w, idx) => { ws.getColumn(idx + 1).width = w; });
-
                     // Filas de datos
-                    const rows = cuadroCobroRows.filter(r => r.bucketGroup === bucketKey);
+                    const rows = filteredCuadroRows.filter(r => r.bucketGroup === bucketKey);
                     const dataList = rows.length ? rows : [{
                         date: '', account: '', contractNumber: '', memberName: '', typeOfPayment: '',
                         daysDelinquent: '', amountUsd: '', additionalMp: '', invoice: '', regularMp: '', comments: ''
@@ -4168,13 +4939,26 @@ To move forward, simply reply to this email`;
                             cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF000000' } };
                             cell.alignment = { horizontal: 'center', vertical: 'middle' };
                             cell.border = fullBorder;
-                            if ((colNumber === 7 || colNumber === 10) && typeof cell.value === 'number') {
-                                cell.numFmt = accountingFmt;
-                            }
-                            if (colNumber === 8 && typeof cell.value === 'number') {
+                            if ((colNumber === 7 || colNumber === 8 || colNumber === 10) && typeof cell.value === 'number') {
                                 cell.numFmt = accountingFmt;
                             }
                         });
+                    });
+
+                    // Fila de TOTAL al final de cada tabla (-30, +31, +61, CO-AH)
+                    const sumAmt = rows.reduce((s, r) => s + (Number(r.amountUsd) || 0), 0);
+                    const sumAdd = rows.reduce((s, r) => s + (Number(r.additionalMp) || 0), 0);
+                    const sumReg = rows.reduce((s, r) => s + (Number(r.regularMp) || 0), 0);
+                    const totalRow = ws.addRow(['', '', '', '', '', '', sumAmt, sumAdd > 0 ? sumAdd : '', '', sumReg, '']);
+                    totalRow.height = 22;
+                    totalRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+                        cell.fill = headerFill;
+                        cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF000000' } };
+                        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+                        cell.border = fullBorder;
+                        if ((colNumber === 7 || colNumber === 8 || colNumber === 10) && typeof cell.value === 'number') {
+                            cell.numFmt = accountingFmt;
+                        }
                     });
                 });
 
@@ -4183,21 +4967,123 @@ To move forward, simply reply to this email`;
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `Ascendant_Cuadro_de_Cobro_${getTodayISO()}.xlsx`;
+                a.download = `Ascendant_Cuadro_de_Cobro_${fileDateTag}.xlsx`;
                 a.click();
                 setTimeout(() => URL.revokeObjectURL(url), 250);
-                showToast('Cuadro de Cobro exportado con formato oficial.', 'success');
+                showToast(`Cuadro de Cobro exportado (${filteredCuadroRows.length} registros · ${scopeLabel}).`, 'success');
             } catch (err) {
                 console.error('Error exportando Cuadro de Cobro:', err);
                 showToast('Error al exportar el Cuadro de Cobro.', 'error');
             }
         }
 
-        // EXPORTAR EXCEL Y REFRESCO GENERAL
-        function exportUpdatedExcel() {
+        // EXPORTAR EXCEL (1 hoja por Lender con las 6 columnas hasta Aging, sin color verde)
+        async function exportUpdatedExcel() {
             if (!portfolio.length) { showToast('No hay cuentas cargadas.', 'warning'); return; }
-            const rows = portfolio.map(a => { const d=getEffectiveDpd(a), f=getDynamicLateFee(d, a.monthlyPayment); return { 'Lender':a.portfolioName, 'Agente':a.agent||'', 'Ref # (VC-)':a.refNumber, 'Account ID':a.accountId, 'Cliente':a.name, 'Teléfono':a.phone, 'Correo':a.email, 'Current Balance':parseCurrency(a.currentBalance), 'Aging (DPD)':d, 'Bucket':getAgingBucket(d).label, 'NextDue':a.nextDue||'', 'Estado Gestión':a.crmStatus, 'Monthly Payment':a.monthlyPayment, 'Late Fee (Dinámico)':f, 'Mín. Ajuste (>30d)':d>30?(a.monthlyPayment+f):0, 'Fecha PTP':a.ptpDate, 'Notas CRM':a.notes }; });
-            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Cartera_Actualizada'); XLSX.writeFile(wb, `Ascendant_Cartera_${getTodayISO()}.xlsx`);
+
+            // Agrupar contratos por Lender manteniendo el orden en que aparecen
+            const groups = new Map();
+            portfolio.forEach(a => {
+                const lender = String(a.portfolioName || 'General').trim() || 'General';
+                if (!groups.has(lender)) groups.set(lender, []);
+                groups.get(lender).push(a);
+            });
+
+            const usedNames = new Set();
+            const safeSheetName = (raw) => {
+                let name = String(raw || 'Hoja').replace(/[\\\/\?\*\[\]\:]/g, ' ').trim().slice(0, 31) || 'Hoja';
+                let finalName = name, n = 2;
+                while (usedNames.has(finalName.toLowerCase())) {
+                    const suffix = `_${n++}`;
+                    finalName = name.slice(0, 31 - suffix.length) + suffix;
+                }
+                usedNames.add(finalName.toLowerCase());
+                return finalName;
+            };
+
+            const sortLenderAccounts = (arr) => [...arr].sort((a, b) => {
+                const dDiff = getEffectiveDpd(a) - getEffectiveDpd(b);
+                if (dDiff !== 0) return dDiff;
+                return parseCurrency(a.currentBalance) - parseCurrency(b.currentBalance);
+            });
+
+            // Respaldo con SheetJS si ExcelJS no estuviera disponible
+            if (typeof ExcelJS === 'undefined') {
+                const wb = XLSX.utils.book_new();
+                groups.forEach((accs, lender) => {
+                    const rows = sortLenderAccounts(accs).map(a => ({
+                        'Cross Ref': a.refNumber || a.accountId || '',
+                        'Last Name': a.lastName || a.name || '',
+                        'Agentes': a.agent || '',
+                        'CurrentBalance': parseCurrency(a.currentBalance),
+                        'PymtsMade': (a.pymtsMade !== '' && a.pymtsMade !== undefined) ? Number(a.pymtsMade) : '',
+                        'Aging': getEffectiveDpd(a)
+                    }));
+                    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), safeSheetName(lender));
+                });
+                XLSX.writeFile(wb, `Ascendant_Cartera_${getTodayISO()}.xlsx`);
+                showToast(`Cartera exportada (${groups.size} hojas de Lenders).`, 'success');
+                return;
+            }
+
+            try {
+                const wb = new ExcelJS.Workbook();
+                wb.creator = prefs.agentName || 'Ascendant Holidays CRM';
+                wb.created = new Date();
+
+                const headers = ['Cross Ref', 'Last Name', 'Agentes', 'CurrentBalance', 'PymtsMade', 'Aging'];
+                const colWidths = [16, 22, 18, 16, 13, 10];
+                const thinBlack = { style: 'thin', color: { argb: 'FF000000' } };
+                const fullBorder = { top: thinBlack, left: thinBlack, bottom: thinBlack, right: thinBlack };
+
+                groups.forEach((accs, lender) => {
+                    const ws = wb.addWorksheet(safeSheetName(lender));
+
+                    const headerRow = ws.addRow(headers);
+                    headerRow.height = 22;
+                    headerRow.eachCell(cell => {
+                        cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF000000' } };
+                        cell.alignment = { horizontal: 'left', vertical: 'middle' };
+                        cell.border = fullBorder;
+                    });
+
+                    colWidths.forEach((w, idx) => { ws.getColumn(idx + 1).width = w; });
+
+                    sortLenderAccounts(accs).forEach(a => {
+                        const pymtsVal = (a.pymtsMade !== '' && a.pymtsMade !== undefined && !isNaN(Number(a.pymtsMade))) ? Number(a.pymtsMade) : '';
+                        const row = ws.addRow([
+                            String(a.refNumber || a.accountId || ''),
+                            String(a.lastName || a.name || ''),
+                            String(a.agent || ''),
+                            parseCurrency(a.currentBalance),
+                            pymtsVal,
+                            getEffectiveDpd(a)
+                        ]);
+                        row.height = 19;
+                        row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+                            cell.font = { name: 'Calibri', size: 11, color: { argb: 'FF000000' } };
+                            cell.alignment = { horizontal: 'left', vertical: 'middle' };
+                            cell.border = fullBorder;
+                            if (colNumber === 4) cell.numFmt = '#,##0.00';
+                        });
+                    });
+
+                    ws.autoFilter = 'A1:F1';
+                });
+
+                const buffer = await wb.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Ascendant_Cartera_${getTodayISO()}.xlsx`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 250);
+                showToast(`Cartera exportada (${groups.size} hojas de Lenders).`, 'success');
+            } catch (err) {
+                console.error('Error exportando Cartera:', err);
+                showToast('Error al exportar la cartera.', 'error');
+            }
         }
         function toggleImportHistoryPanel() {
             const panel = document.getElementById('importHistoryPanel');
@@ -4488,6 +5374,237 @@ To move forward, simply reply to this email`;
                 try { refreshAllUI(); } catch (_) {}
                 showToast('El CRM inició en modo seguro tras detectar un error al cargar.', 'warning');
             }
+        });
+
+        // Motor de Traducción Automática ES / EN (1 bloque centralizado)
+        const UI_DICT_ES_EN = {
+            'Buscar': 'Search', 'Agenda Hoy': "Today's Agenda", 'Fuentes': 'Data Sources', 'Exportar': 'Export',
+            'Cambios': 'Changes', 'Control Rápido': 'Quick Controls', 'Perfil y Firma': 'Profile & Signature',
+            'Recordatorios': 'Reminders', 'Recordatorios: ON': 'Reminders: ON', 'Diagnóstico Excel': 'Excel Diagnostics',
+            'Apariencia': 'Appearance', 'Claro': 'Light', 'Oscuro': 'Dark', 'Color de Acento': 'Accent Color',
+            'Carbón': 'Carbon', 'Azul': 'Blue', 'Índigo': 'Indigo', 'Verde': 'Green', 'Ámbar': 'Amber', 'Vino': 'Wine',
+            'Cartera': 'Portfolio', 'Reservaciones': 'Reservations', 'Cuadro de Cobro': 'Collections Sheet',
+            'Actual': 'Current', 'ACTUAL': 'CURRENT', 'ANTERIOR': 'PREVIOUS', 'Subir nuevo': 'Upload New',
+            'Sin historial aún': 'No history yet', 'Rendimiento y Comisiones': 'Performance & Commissions',
+            'cartera al día': 'current portfolio', 'Comisión actual': 'Current Commission', 'Próximo nivel': 'Next Tier',
+            'Sube tu cartera': 'Upload portfolio', 'Meta máxima (95%+)': 'Max Tier (95%+)',
+            'en atraso': 'delinquent', 'Faltan para próximo tier': 'Needed for next tier', 'cuentas': 'accounts',
+            'Restante para meta': 'Remaining to goal', 'Promesas Hoy': 'PTPs Today', 'Clic para filtrar': 'Click to filter',
+            'Mora Crítica (+60d)': 'Critical Past Due (+60d)', 'Prioridad alta': 'High priority',
+            'Recuperadas Hoy': 'Recovered Today', 'cuentas puestas al día': 'accounts brought current',
+            'Aging: Todos': 'Aging: All', 'Solo En Atraso (>0d)': 'Delinquent Only (>0d)', 'Al Día (0d)': 'Current (0d)',
+            '1 - 30 días': '1 - 30 days', '31 - 60 días': '31 - 60 days', '61 - 90 días': '61 - 90 days', '+90 días': '+90 days',
+            'Estado: Todos': 'Status: All', 'Pendiente': 'Pending', 'Contactado': 'Contacted',
+            'Promesa de Pago (PTP)': 'Promise to Pay (PTP)', 'Promesa de Pago': 'Promise to Pay', 'Promesa': 'PTP',
+            'Abono Parcial': 'Partial Payment', 'Abono': 'Partial', 'Ajuste Pre-Aprobado': 'Pre-Approved Adjustment',
+            'Ajuste Pre-Aprobado (Al Día)': 'Pre-Approved Adjustment (Current)', 'Ajuste': 'Adjustment',
+            'Al Día / Pagado': 'Current / Paid', 'Al Día / Pagado (Al Día)': 'Current / Paid', 'Al Día': 'Current',
+            'No Contesta': 'No Answer', 'Número Incorrecto': 'Wrong Number', 'Núm. Malo': 'Wrong #',
+            'En Disputa': 'In Dispute', 'Disputa': 'Dispute', 'En Atraso': 'Delinquent', 'Parcial': 'Partial',
+            'Orden: Prioridad Mora': 'Sort: Delinquency Priority', 'Aging: Menor a Mayor': 'Aging: Low to High',
+            'Aging: Mayor a Menor': 'Aging: High to Low', 'Balance: Menor a Mayor': 'Balance: Low to High',
+            'Balance: Mayor a Menor': 'Balance: High to Low', 'Mín. Ajuste: Menor a Mayor': 'Min. Adj: Low to High',
+            'Mín. Ajuste: Mayor a Menor': 'Min. Adj: High to Low', 'Cliente: A → Z': 'Client: A → Z',
+            'Cliente: Z → A': 'Client: Z → A', 'PTP: Más próxima': 'PTP: Soonest',
+            'Marcados': 'Tagged', 'Filtros por columna': 'Column Filters', 'Limpiar': 'Clear', 'Todos': 'All',
+            'Ocultar': 'Hide', 'Todos los Lenders': 'All Lenders', 'Resumen Total': 'Total Summary',
+            'Cliente · Ref': 'Client · Ref', 'Contacto': 'Contact', 'Aging · Rango': 'Aging · Bucket',
+            'Estado': 'Status', 'Mín. Ajuste': 'Min. Adj.', 'Nota': 'Note', 'Acciones': 'Actions',
+            'Lender: Todos': 'Lender: All', 'Aging: Todos': 'Aging: All', 'Rango: Todos': 'Bucket: All',
+            'Sin Mín.': 'No Min.', 'Hoy': 'Today', 'Con PTP': 'Has PTP', 'Sin PTP': 'No PTP',
+            'Gestionar': 'Manage', 'Sin correo': 'No email', 'Sin tel.': 'No phone', 'Sin teléfono': 'No phone',
+            'Filtrar NextDue': 'Filter NextDue', 'Año': 'Year', 'Mes': 'Month', 'Fecha de Corte': 'Cutoff Date',
+            'Corte 1': '1st Cutoff', 'Corte 15': '15th Cutoff', 'Vencidos': 'Overdue', 'Otro': 'Other',
+            'Selección Rápida (Año-Mes-Corte)': 'Quick Pick (Year-Month-Cutoff)', 'Limpiar NextDue': 'Clear NextDue', 'Listo': 'Done',
+            'Enero': 'January', 'Febrero': 'February', 'Marzo': 'March', 'Abril': 'April', 'Mayo': 'May', 'Junio': 'June',
+            'Julio': 'July', 'Agosto': 'August', 'Septiembre': 'September', 'Octubre': 'October', 'Noviembre': 'November', 'Diciembre': 'December',
+            'Contratos CO (Al Día)': 'CO Contracts (Current)', 'Cargar / Crear CO': 'Load / Create CO',
+            'Calculadora de Abono a Principal': 'Principal Paydown Calculator', 'Sin contrato seleccionado': 'No contract selected',
+            'Simula un abono extra al capital y visualiza al instante intereses ahorrados, cuotas reducidas y nuevo balance.': 'Simulate an extra principal payment and instantly see saved interest, reduced payments, and new balance.',
+            'Cuota ($)': 'Payment ($)', 'Cuotas Rest.': 'Pmts Left', 'Interés (%)': 'Interest (%)',
+            'Abono Extra a Principal ($)': 'Extra Principal Payment ($)', 'Intereses Ahorrados': 'Interest Saved',
+            'Cuotas Reducidas': 'Payments Reduced', 'Nuevo Balance': 'New Balance', 'Saldo tras el abono': 'Balance after paydown',
+            'Orden: Predeterminado': 'Sort: Default', 'Liquidación: Mayor a Menor': 'Payoff: High to Low',
+            'Liquidación: Menor a Mayor': 'Payoff: Low to High', 'Cuota: Mayor a Menor': 'Payment: High to Low',
+            'Cuota: Menor a Mayor': 'Payment: Low to High', 'Interés': 'Interest', 'Descuento CO': 'CO Discount',
+            'Liquidación': 'Payoff', 'Pitch / Detalle': 'Pitch / Detail', 'Próximos 7 días': 'Next 7 days',
+            'Orden: Fecha Follow-up': 'Sort: Follow-up Date', 'Monto: Mayor a Menor': 'Amount: High to Low',
+            'Monto: Menor a Mayor': 'Amount: Low to High', 'Desde:': 'From:', 'Hasta:': 'To:',
+            'Seguimiento CO Prospect': 'CO Prospect Follow-up', 'Estado Follow-up': 'Follow-up Status',
+            'Fecha Follow-up': 'Follow-up Date', 'Nota de Seguimiento': 'Follow-up Note', 'Detalle': 'Detail', 'Quitar': 'Remove',
+            'Vencido (Overdue)': 'Overdue', 'Hoy (Due Today)': 'Due Today', 'Próximo (Upcoming)': 'Upcoming', 'Sin fecha': 'No date',
+            'Registrar / Actualizar Reservación': 'Add / Update Reservation', 'Contrato / VC-': 'Contract / VC-',
+            '¿Cerró Venta?': 'Closed Sale?', 'Guardar Reservación': 'Save Reservation', 'Desglose de Bonos Hook': 'Hook Bonus Breakdown',
+            'Reservas ($5)': 'Reservations ($5)', 'Hook Asist. ($30)': 'Hook Attended ($30)', 'Ventas ($50)': 'Sales ($50)',
+            'Total Acumulado': 'Total Earned', 'Hook: Todos': 'Hook: All', 'Contrato': 'Contract', 'Personas': 'Guests',
+            'Agente': 'Agent', 'Bono USD': 'Bonus USD', 'Correo': 'Email',
+            'Enviadas con clic derecho desde Cartera o registradas aquí.': 'Sent via right-click from Portfolio or added here.',
+            '+ Nueva': '+ New', '+ Nuevo Case': '+ New Case', 'Guardar': 'Save', 'Cancelar': 'Cancel', 'Eliminar': 'Delete',
+            'Nombre del Socio': 'Member Name', 'Razón de Cancelación': 'Cancellation Reason', 'Último Seguimiento': 'Last Follow-up',
+            'Decisión': 'Decision', 'Tipo de Reembolso': 'Refund Type', 'Sin reembolso': 'No refund', 'Con reembolso': 'With refund',
+            'Monto de Reembolso (USD $)': 'Refund Amount (USD $)', 'Razón de Aprobación / Negación': 'Approval / Denial Reason',
+            'Categoría': 'Category', 'Tipo de Caso': 'Case Type', 'Fecha Seguimiento': 'Follow-up Date', '¿Resuelto?': 'Resolved?',
+            'No (Abierto)': 'No (Open)', 'Yes (Resuelto)': 'Yes (Resolved)', 'Abierto': 'Open', 'Resuelto': 'Resolved',
+            'Cuadro de Cobro Operativo': 'Collections Sheet', 'Exportar:': 'Export:', 'Solo el día': 'Single Day',
+            'Solo el mes': 'Single Month', 'Todos los días': 'All Days', '+ Agregar Fila': '+ Add Row',
+            'Exportar Cuadro (.xlsx)': 'Export Sheet (.xlsx)', 'Llamar Cliente': 'Call Client', 'Enviar Correo': 'Send Email',
+            'Regla de Negociación': 'Negotiation Rule', 'Mín. Ajuste (>30d)': 'Min. Adj. (>30d)',
+            'Vista Rápida Cash-Out': 'Quick Cash-Out View', 'Abrir CO →': 'Open CO →', 'Pagaría Hoy': 'Payoff Today',
+            'Plantilla Profesional': 'Email Template', 'Copiar': 'Copy', 'Registrar Gestión y Promesa de Pago': 'Log Activity & Promise to Pay',
+            'Teléfono 1': 'Phone 1', 'Teléfono 2': 'Phone 2', 'Correo 1': 'Email 1', 'Correo 2': 'Email 2',
+            'Aging (Días)': 'Aging (Days)', 'Fecha Promesa (PTP)': 'Promise Date (PTP)', 'Avisar': 'Alert',
+            'Nueva Nota (fecha automática al final)': 'New Note (auto-timestamped)', 'Historial de Notas': 'Notes History',
+            'Borrar todas': 'Clear all', 'Sin notas previas.': 'No previous notes.', 'Guardar Gestión': 'Save Activity',
+            'Fuentes de Datos y Respaldo': 'Data Sources & Backup', 'Arrastra y suelta tu Excel de Cartera aquí': 'Drag & drop your Portfolio Excel here',
+            'Cargar Cartera (.xlsx / .csv)': 'Load Portfolio (.xlsx / .csv)', 'Cruzar File CSV': 'Merge CSV File',
+            'Respaldo': 'Backup', 'Exportar .json': 'Export .json', 'Restaurar': 'Restore', 'Importar .json': 'Import .json',
+            'Datos Demo': 'Demo Data', 'Cargar prueba': 'Load sample', 'Limpiar Cartera': 'Clear Portfolio',
+            'Agenda del Día (Todos los Módulos)': "Today's Agenda (All Modules)", 'Solo Hoy': 'Today Only',
+            'Promesas de Pago, Follow-ups CO, Hooks y Cases vencidos o para hoy.': 'Overdue or due-today PTPs, CO follow-ups, Hooks, and Cases.',
+            'Cambios en Current Balance': 'Current Balance Changes', 'Todos los cambios': 'All changes',
+            'Solo Liquidados ($0 / Salió)': 'Payoffs Only ($0 / Removed)', 'Solo Reducciones': 'Decreases Only',
+            'Solo Aumentos': 'Increases Only', 'Cambio: Mayor a Menor': 'Change: High to Low', 'Cambio: Menor a Mayor': 'Change: Low to High',
+            'Balance Nuevo: Mayor a Menor': 'New Balance: High to Low', 'Balance Nuevo: Menor a Mayor': 'New Balance: Low to High',
+            'Balance Anterior: Mayor a Menor': 'Prev Balance: High to Low', 'Copiar VC-': 'Copy VC-',
+            'Balance Anterior': 'Prev Balance', 'Balance Nuevo': 'New Balance', 'Diferencia': 'Difference', 'Movimiento': 'Movement',
+            'Gestionar Cuenta': 'Manage Account', 'No Contesta (1 clic)': 'No Answer (1-click)', 'Dejó Voicemail (1 clic)': 'Left Voicemail (1-click)',
+            'Enviar Correo Rápido': 'Quick Email', 'Enviar Correo Rápido CO': 'Quick CO Email', 'Mover a CO Prospect': 'Move to CO Prospect',
+            'Abrir Pitch / Detalle': 'Open Pitch / Detail', 'Copiar Contrato / VC-': 'Copy Contract / VC-', 'Abrir en Cartera': 'Open in Portfolio',
+            'Marcar Resuelto': 'Mark Resolved', 'Reabrir Case': 'Reopen Case', 'Perfil del Agente y Firma': 'Agent Profile & Signature',
+            'Aplicar Perfil': 'Apply Profile', 'Cerrar': 'Close', 'Guardar en CO Prospect': 'Save to CO Prospect',
+            'Registrar Liquidación en Cuadro de Cobro': 'Log Payoff in Collections Sheet', 'Oferta y Descuento Cash-Out': 'Cash-Out Offer & Discount',
+            'Certificados Complementarios & Pitch': 'Complimentary Certificates & Pitch', 'Seguimiento (CO Prospect) y Registro': 'Follow-up (CO Prospect) & Log',
+            'Copiar Pitch': 'Copy Pitch', 'Monto a Liquidar Hoy': 'Payoff Today', 'Total Financiado Restante': 'Total Remaining Financed',
+            'Ahorro Total Estimado': 'Estimated Total Savings', 'Recordatorio de Respaldo Semanal': 'Weekly Backup Reminder',
+            'Descargar Respaldo (.json)': 'Download Backup (.json)', 'Recordar mañana': 'Remind tomorrow',
+            'Todos los Agentes': 'All Agents', 'Sin resultados para los filtros.': 'No results match your filters.'
+        };
+
+        const UI_REGEX_ES_EN = [
+            [/^(\d+)\s+cuentas$/i, '$1 accounts'],
+            [/^(\d+)\s+registros$/i, '$1 records'],
+            [/^(\d+)\s+detectados$/i, '$1 detected'],
+            [/^(\d+)\s+pendientes?$/i, '$1 pending'],
+            [/^\/\s*(\d+)\s+total$/i, '/ $1 total'],
+            [/^Faltan\s+(\d+)\s+para\s+(\d+%)$/i, '$1 needed for $2'],
+            [/^(\d+)\s+días de atraso$/i, '$1 days past due'],
+            [/^Cargado:\s*(.+?)\s*·\s*(\d+)\s+cuentas$/i, 'Loaded: $1 · $2 accounts'],
+            [/^Corte 1\.º$/i, '1st Cutoff'],
+            [/^Corte 15$/i, '15th Cutoff'],
+            [/^Día (\d+)$/i, 'Day $1'],
+            [/^Restaurar \((\d+)\)$/i, 'Restore ($1)'],
+            [/^Mostrar \+100$/i, 'Show +100'],
+            [/^Ver todas \((\d+) restantes\)$/i, 'Show all ($1 left)'],
+            [/^Descuento \((\d+%)\)$/i, 'Discount ($1)'],
+            [/^(\d+%)\s*=\s*(.+?)\s+de descuento$/i, '$1 = $2 off'],
+            [/^Liquidación:\s*(.+)$/i, 'Payoff: $1'],
+            [/^(-?\d+)\s+cuotas$/i, '$1 payments'],
+            [/^(\d+)\s+Cuotas?$/i, '$1 Payment(s)'],
+            [/^Agente:\s*$/i, 'Agent: '],
+            [/^Sin registros en (.+)$/i, 'No records in $1'],
+            [/^Todas las carteras \((\d+)\)$/i, 'All portfolios ($1)']
+        ];
+
+        const _origTextMap = new WeakMap();
+        const _origPlaceholderMap = new WeakMap();
+        let _uiLangObserver = null;
+        let _isTranslatingDom = false;
+
+        function translateStringToEN(str) {
+            if (!str || typeof str !== 'string') return str;
+            const trimmed = str.trim();
+            if (!trimmed) return str;
+            let translated = UI_DICT_ES_EN[trimmed];
+            if (!translated) {
+                for (const [rx, rep] of UI_REGEX_ES_EN) {
+                    if (rx.test(trimmed)) { translated = trimmed.replace(rx, rep); break; }
+                }
+            }
+            if (!translated) return str;
+            const lead = str.match(/^\s*/)[0], trail = str.match(/\s*$/)[0];
+            return lead + translated + trail;
+        }
+
+        function applyUiLanguageToNode(root) {
+            if (!root || _isTranslatingDom) return;
+            const toEN = prefs.uiLang === 'EN';
+            _isTranslatingDom = true;
+            try {
+                const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+                    acceptNode(node) {
+                        const p = node.parentElement;
+                        if (!p) return NodeFilter.FILTER_REJECT;
+                        const tag = p.tagName;
+                        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+                        if (p.closest('#drawerNotesHistory, #drawerScriptBox, #coModalPitchBox')) return NodeFilter.FILTER_REJECT;
+                        return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                    }
+                });
+                let n;
+                while ((n = walker.nextNode())) {
+                    if (!_origTextMap.has(n)) _origTextMap.set(n, n.nodeValue);
+                    const orig = _origTextMap.get(n);
+                    const targetVal = toEN ? translateStringToEN(orig) : orig;
+                    if (n.nodeValue !== targetVal) n.nodeValue = targetVal;
+                }
+                if (root.querySelectorAll) {
+                    root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+                        if (!_origPlaceholderMap.has(el)) _origPlaceholderMap.set(el, el.getAttribute('placeholder') || '');
+                        const orig = _origPlaceholderMap.get(el);
+                        const phDict = {
+                            'Buscar cliente, VC-, # cuenta, teléfono o correo...': 'Search client, VC-, account #, phone, or email...',
+                            'Cliente, VC-...': 'Client, VC-...', 'Correo o tel...': 'Email or phone...', 'Notas...': 'Notes...',
+                            'Buscar o escribir VC-, contrato o cliente...': 'Search or type VC-, contract, or client...',
+                            'Escribe la gestión realizada...': 'Write activity note...',
+                            'Filtrar por contrato, guest o agente...': 'Filter by contract, guest, or agent...',
+                            'Buscar cliente, VC-, # cuenta, correo o teléfono en los 5 módulos...': 'Search client, VC-, account #, email, or phone across all 5 modules...'
+                        };
+                        const nextPh = toEN ? (phDict[orig] || translateStringToEN(orig)) : orig;
+                        if (el.getAttribute('placeholder') !== nextPh) el.setAttribute('placeholder', nextPh);
+                    });
+                }
+            } finally {
+                _isTranslatingDom = false;
+            }
+        }
+
+        function updateUiLangButtons() {
+            const lang = prefs.uiLang === 'EN' ? 'EN' : 'ES';
+            document.documentElement.lang = lang.toLowerCase();
+            document.getElementById('uiLangBtnES')?.classList.toggle('badge-accent-soft', lang === 'ES');
+            document.getElementById('uiLangBtnEN')?.classList.toggle('badge-accent-soft', lang === 'EN');
+        }
+
+        function setUiLanguage(lang) {
+            prefs.uiLang = lang === 'EN' ? 'EN' : 'ES';
+            savePrefs();
+            updateUiLangButtons();
+            if (prefs.uiLang === 'ES') {
+                applyUiLanguageToNode(document.body);
+                refreshAllUI();
+            } else {
+                applyUiLanguageToNode(document.body);
+            }
+        }
+
+        function initUiLanguageEngine() {
+            updateUiLangButtons();
+            if (prefs.uiLang === 'EN') applyUiLanguageToNode(document.body);
+            if (_uiLangObserver) _uiLangObserver.disconnect();
+            _uiLangObserver = new MutationObserver((mutations) => {
+                if (prefs.uiLang !== 'EN' || _isTranslatingDom) return;
+                mutations.forEach(m => {
+                    m.addedNodes.forEach(node => {
+                        if (node.nodeType === 1) applyUiLanguageToNode(node);
+                        else if (node.nodeType === 3 && node.parentElement) applyUiLanguageToNode(node.parentElement);
+                    });
+                });
+            });
+            _uiLangObserver.observe(document.body, { childList: true, subtree: true });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(initUiLanguageEngine, 80);
         });
     </script>
 </body>
