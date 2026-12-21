@@ -3875,12 +3875,78 @@ To move forward, simply reply to this email`;
             const refCode = escapeJsStr(acc.refNumber || acc.accountId || '');
 
             m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(acc.name)}</div>
+                <button onclick="hideContextMenu();sendQuickCoEmailByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-semibold"><i class="fas fa-paper-plane w-3.5" style="color: var(--accent)"></i> Quick Email</button>
                 <button onclick="hideContextMenu();openCoPaidOffModal('${sk}',null)" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fas fa-check-circle w-3.5"></i> Paid Off → CO-AH</button>
-                <button onclick="hideContextMenu();sendQuickCoEmailByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-medium"><i class="fas fa-paper-plane w-3.5" style="color: var(--accent)"></i> Enviar Correo Rápido CO</button>
                 <button onclick="hideContextMenu();sendAccountToCoProspectByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-hand-holding-dollar w-3.5 t-text-muted"></i> Mover a CO Prospect</button>
                 <div class="border-t t-border my-1"></div>
                 <button onclick="hideContextMenu();openCoDetailModalByKey('${sk}')" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-sliders-h w-3.5 t-text-muted"></i> Abrir Pitch / Detalle</button>
                 <button onclick="hideContextMenu();copyTextFallback('${refCode}');showToast('Contrato copiado','success');" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="far fa-copy w-3.5 t-text-muted"></i> Copiar Contrato / VC-</button>`;
+
+            m.classList.remove('hidden');
+            const r = m.getBoundingClientRect();
+            m.style.left = `${Math.min(e.clientX, window.innerWidth - r.width - 10)}px`;
+            m.style.top = `${Math.min(e.clientY, window.innerHeight - r.height - 10)}px`;
+        }
+
+        function sendQuickCoEmailForProspect(prospectId) {
+            const p = coProspectsList.find(x => x.id === prospectId); if (!p) return;
+            const hit = portfolio.find(a => normalizeText(a.refNumber) === normalizeText(p.refNumber) || normalizeText(a.accountId) === normalizeText(p.accountId));
+            if (hit) {
+                sendQuickCoEmailByKey(hit.uniqueKey);
+                return;
+            }
+            const bal = parseCurrency(p.balance);
+            const disc = 5;
+            const pmt = 250;
+            const left = Math.max(1, Math.round(bal / pmt));
+            const payoff = bal * (1 - disc / 100);
+            const totFin = pmt * left;
+            const sav = Math.max(0, totFin - payoff);
+            const refCode = p.refNumber || p.accountId || '';
+
+            const body = `Dear Member(s): ${p.name},
+
+You're currently on track to pay over ${formatUSD(totFin)} — but today, you have an opportunity to close everything for significantly less. ${refCode}
+
+🔹 Current Balance: ${formatUSD(bal)}
+
+🔹 Remaining Plan: ${left} payments × ${formatUSD(pmt)} = ${formatUSD(totFin)}
+
+🔹 Special Offer: Settle your account for just ${formatUSD(payoff)}
+
+🔹 Your Savings: ${formatUSD(sav)} in interest Plus Discount Applied.
+
+
+✅ Account paid in full
+
+✅ No more monthly payments
+
+🎁 Free 4-day / 3-night vacation certificate for two
+
+📩 Paid-in-full letter issued the same day
+
+
+This is a limited-time opportunity designed to help you resolve your account faster, save money, and eliminate future obligations.
+
+To move forward, simply reply to this email`;
+
+            triggerSafeMailto(p.email || '', `Ascendant Holidays - Exclusive Offer Opportunity (${refCode})`, body);
+        }
+
+        function openCoProspectContextMenu(e, prospectId) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            const p = coProspectsList.find(x => x.id === prospectId); if (!p) return;
+            const m = document.getElementById('customContextMenu'); if (!m) return;
+            const refCode = escapeJsStr(p.refNumber || p.accountId || '');
+
+            m.innerHTML = `<div class="px-3 py-1.5 border-b t-border font-semibold t-text-main truncate">${escapeHTML(p.name)}</div>
+                <button onclick="hideContextMenu();sendQuickCoEmailForProspect(${p.id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 font-semibold"><i class="fas fa-paper-plane w-3.5" style="color: var(--accent)"></i> Quick Email</button>
+                <button onclick="hideContextMenu();openCoPaidOffModal(null,${p.id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fas fa-check-circle w-3.5"></i> Paid Off → CO-AH</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();openCoDetailModalForProspect(${p.id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="fas fa-sliders-h w-3.5 t-text-muted"></i> Abrir Pitch / Detalle</button>
+                <button onclick="hideContextMenu();copyTextFallback('${refCode}');showToast('Contrato copiado','success');" class="w-full text-left px-3 py-2 t-row flex items-center gap-2"><i class="far fa-copy w-3.5 t-text-muted"></i> Copiar Contrato / VC-</button>
+                <div class="border-t t-border my-1"></div>
+                <button onclick="hideContextMenu();removeCoProspect(${p.id})" class="w-full text-left px-3 py-2 t-row flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold"><i class="fas fa-trash-alt w-3.5"></i> Quitar</button>`;
 
             m.classList.remove('hidden');
             const r = m.getBoundingClientRect();
@@ -4099,8 +4165,8 @@ To move forward, simply reply to this email`;
             else if (sortVal === 'balance:asc') list.sort((a,b) => parseCurrency(a.balance) - parseCurrency(b.balance));
             else list.sort((a,b) => (a.followupDate||'9999-12-31').localeCompare(b.followupDate||'9999-12-31'));
 
-            tb.innerHTML = list.length ? list.map(p => `<tr oncontextmenu="event.preventDefault();openCoDetailModalForProspect(${p.id})" class="t-row">
-                <td class="py-2.5 px-4"><div class="font-semibold t-text-main">${escapeHTML(p.name)}</div><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(p.refNumber)}')" oncontextmenu="event.preventDefault();event.stopPropagation();openCoDetailModalForProspect(${p.id})" title="Clic izq: copiar VC- · Clic der: ver detalles" class="vc-copy-pill mt-1">${escapeHTML(p.refNumber)} <i class="far fa-copy text-[9px] opacity-75"></i></button></td>
+            tb.innerHTML = list.length ? list.map(p => `<tr oncontextmenu="openCoProspectContextMenu(event,${p.id})" class="t-row">
+                <td class="py-2.5 px-4"><div class="font-semibold t-text-main">${escapeHTML(p.name)}</div><button type="button" onclick="quickCopyContract(event,'${escapeJsStr(p.refNumber)}')" oncontextmenu="openCoProspectContextMenu(event,${p.id})" class="vc-copy-pill mt-1">${escapeHTML(p.refNumber)} <i class="far fa-copy text-[9px] opacity-75"></i></button></td>
                 <td class="py-2.5 px-3 text-[11px]">${escapeHTML(p.email||p.phone||'—')}</td>
                 <td class="py-2.5 px-3 text-right font-mono font-semibold">${formatUSD(p.balance)}</td>
                 <td class="py-2.5 px-3">${getFollowupBadge(p.followupDate)}</td>
