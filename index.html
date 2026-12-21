@@ -3633,10 +3633,12 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             if (selectedClientIndex === null) return;
             captureUndoSnapshot();
             const acc = portfolio[selectedClientIndex], wasCurr = isAccountCurrent(acc), prevDpd = getEffectiveDpd(acc);
-            const st = document.getElementById('drawerStatusSelect').value;
+            let st = document.getElementById('drawerStatusSelect').value;
             let dpd = parseInt(document.getElementById('drawerAgingInput').value,10)||0;
-            if (st === 'Al Día / Pagado' || st === 'Ajuste Pre-Aprobado') {
+            const isNowCurrent = st === 'Al Día / Pagado' || st === 'Ajuste Pre-Aprobado' || dpd <= 0;
+            if (isNowCurrent) {
                 dpd = 0;
+                if (st !== 'Ajuste Pre-Aprobado') st = 'Al Día / Pagado';
                 acc.markedCurrentDate = getTodayISO();
                 if (!wasCurr && acc.nextDue && acc.nextDue <= getTodayISO()) acc.nextDue = advanceNextDuePastToday(acc.nextDue);
             } else {
@@ -3648,7 +3650,8 @@ Por favor responda a este correo indicándonos el mejor horario para llamarle y 
             const e2 = (document.getElementById('drawerEmailInput2')?.value || '').trim();
             acc.phone = mergeUniquePhones(p1, p2) || [p1, p2].filter(Boolean).join(' / ');
             acc.email = mergeUniqueEmails(e1, e2) || [e1, e2].filter(Boolean).join(', ');
-            acc.crmStatus = st; acc.dpd = dpd; acc.agingBaseDate = getTodayISO(); acc.ptpDate = document.getElementById('drawerPtpDate').value || '';
+            acc.crmStatus = st; acc.dpd = dpd; acc.agingBaseDate = getTodayISO();
+            acc.ptpDate = isNowCurrent ? '' : (document.getElementById('drawerPtpDate').value || '');
             acc.monthlyPayment = parseFloat(document.getElementById('drawerMonthlyPmt').value)||0; acc.lateFee = parseFloat(document.getElementById('drawerLateFee').value)||0;
             const note = (document.getElementById('drawerNewNote')?.value || '').trim();
             if (note) acc.notes = (acc.notes?acc.notes+'\n':'') + `${note} — [${getShortTimestamp()}]`;
@@ -3856,7 +3859,7 @@ This is a limited-time opportunity designed to help you resolve your account fas
 
 To move forward, simply reply to this email`;
 
-            triggerSafeMailto(acc.email || '', `Ascendant Holidays - Cash-Out Payoff Offer (${refCode})`, body);
+            triggerSafeMailto(acc.email || '', `Ascendant Holidays - Exclusive Offer Opportunity (${refCode})`, body);
         }
 
         function sendAccountToCoProspectByKey(k) {
@@ -4061,7 +4064,7 @@ To move forward, simply reply to this email`;
         function sendCoModalEmail() {
             if (!activeCoModalContract) return;
             if ((parseInt(document.getElementById('coModalDiscountSelect').value,10)||5) === 10 && !document.getElementById('coModalApprovedChk').checked) { showToast('El 10% requiere confirmar la aprobación gerencial antes de enviar.', 'warning'); return; }
-            triggerSafeMailto(activeCoModalContract.email, `Ascendant Holidays - Cash-Out Payoff Offer (${activeCoModalContract.refNumber||activeCoModalContract.accountId})`, document.getElementById('coModalPitchBox').value);
+            triggerSafeMailto(activeCoModalContract.email, `Ascendant Holidays - Exclusive Offer Opportunity (${activeCoModalContract.refNumber||activeCoModalContract.accountId})`, document.getElementById('coModalPitchBox').value);
         }
         function saveCoDetailModal() {
             if (!activeCoModalContract) return;
